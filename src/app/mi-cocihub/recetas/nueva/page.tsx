@@ -1,10 +1,11 @@
+import { PublicHeader } from "@/components/layout/public-header";
+
 import {
   ArrowLeft,
   Camera,
   CheckCircle2,
   Plus,
   Sparkles,
-  UserRound,
 } from "lucide-react";
 
 import Image from "next/image";
@@ -33,83 +34,6 @@ type ProfileRow = {
   avatar_url:
     string | null;
 };
-
-
-function normalizeExternalUrl(
-  value:
-    unknown,
-) {
-  if (
-    typeof value !==
-      "string" ||
-    !value
-  ) {
-    return null;
-  }
-
-
-  try {
-    const url =
-      new URL(
-        value,
-      );
-
-
-    if (
-      url.protocol !==
-        "https:" &&
-      url.protocol !==
-        "http:"
-    ) {
-      return null;
-    }
-
-
-    return value;
-
-  } catch {
-    return null;
-  }
-}
-
-
-function getMetadataAvatar(
-  claims:
-    Record<
-      string,
-      unknown
-    >,
-) {
-  const metadata =
-    claims.user_metadata;
-
-
-  if (
-    !metadata ||
-    typeof metadata !==
-      "object"
-  ) {
-    return null;
-  }
-
-
-  const values =
-    metadata as
-      Record<
-        string,
-        unknown
-      >;
-
-
-  return (
-    normalizeExternalUrl(
-      values.avatar_url,
-    ) ??
-    normalizeExternalUrl(
-      values.picture,
-    )
-  );
-}
 
 
 export default async function NewRecipePage() {
@@ -212,67 +136,6 @@ export default async function NewRecipePage() {
 
 
   // =======================================================
-  // AVATAR
-  // =======================================================
-
-  const storedAvatar =
-    profile
-      .avatar_url
-      ?.trim() ||
-    null;
-
-
-  let profileAvatarUrl:
-    string | null =
-      null;
-
-
-  if (
-    storedAvatar
-  ) {
-    const externalAvatar =
-      normalizeExternalUrl(
-        storedAvatar,
-      );
-
-
-    if (
-      externalAvatar
-    ) {
-      profileAvatarUrl =
-        externalAvatar;
-
-    } else {
-      profileAvatarUrl =
-        supabase
-          .storage
-          .from(
-            "profile-avatars",
-          )
-          .getPublicUrl(
-            storedAvatar,
-          )
-          .data
-          .publicUrl;
-    }
-  }
-
-
-  const avatarUrl =
-    profileAvatarUrl ??
-    getMetadataAvatar(
-      claims,
-    );
-
-
-  const displayName =
-    profile
-      .display_name
-      ?.trim() ||
-    profile.username;
-
-
-  // =======================================================
   // RENDER
   // =======================================================
 
@@ -282,104 +145,7 @@ export default async function NewRecipePage() {
           PERSONAL NAVIGATION
       =================================================== */}
 
-      <header className="border-b border-border bg-surface/95 shadow-sm">
-        <div className="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-3"
-          >
-            <Image
-              src="/brand/cocihub-logo.png"
-              alt="CociHub"
-              width={154}
-              height={54}
-              priority
-              className="h-auto w-[142px]"
-            />
-          </Link>
-
-
-          <nav
-            className="hidden items-center rounded-2xl border border-border bg-surface px-2 py-1 shadow-sm lg:flex"
-            aria-label="Navegación principal"
-          >
-            <Link
-              href="/"
-              className="rounded-xl px-4 py-2 text-sm font-semibold transition hover:bg-page-muted hover:text-brand"
-            >
-              Inicio
-            </Link>
-
-            <Link
-              href="/recipes"
-              className="rounded-xl px-4 py-2 text-sm font-semibold transition hover:bg-page-muted hover:text-brand"
-            >
-              Recetas
-            </Link>
-
-            <Link
-              href="/categories"
-              className="rounded-xl px-4 py-2 text-sm font-semibold transition hover:bg-page-muted hover:text-brand"
-            >
-              Categorías
-            </Link>
-
-            <Link
-              href="/about"
-              className="rounded-xl px-4 py-2 text-sm font-semibold transition hover:bg-page-muted hover:text-brand"
-            >
-              Sobre CociHub
-            </Link>
-          </nav>
-
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/mi-cocihub/recetas"
-              className="hidden items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold shadow-sm transition hover:bg-page-muted sm:inline-flex"
-            >
-              Mis recetas
-            </Link>
-
-
-            <Link
-              href="/mi-cocihub/perfil"
-              className="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2 shadow-sm transition hover:bg-page-muted"
-            >
-              <span className="flex size-8 items-center justify-center overflow-hidden rounded-full border border-border bg-page-muted">
-                {avatarUrl ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={
-                      avatarUrl
-                    }
-                    alt=""
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <UserRound
-                    className="size-4 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                )}
-              </span>
-
-
-              <span className="hidden text-left sm:block">
-                <span className="block text-[10px] leading-none text-muted-foreground">
-                  Hola,
-                </span>
-
-                <span className="mt-0.5 block max-w-28 truncate text-sm font-semibold leading-none">
-                  {
-                    displayName
-                  }
-                </span>
-              </span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
 
 
       {/* ===================================================

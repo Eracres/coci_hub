@@ -1,3 +1,5 @@
+import { AutoClosingDetails } from "@/components/layout/auto-closing-details";
+
 import {
   BookOpen,
   ChevronDown,
@@ -560,7 +562,7 @@ export async function PublicHeader() {
               </Link>
 
 
-              <details className="group relative">
+              <AutoClosingDetails className="group relative">
                 <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl border border-border bg-surface py-1.5 pl-1.5 pr-3 shadow-sm transition hover:border-brand/30 hover:bg-page-muted [&::-webkit-details-marker]:hidden">
                   <Avatar
                     avatarUrl={
@@ -711,7 +713,7 @@ export async function PublicHeader() {
                     </form>
                   </div>
                 </div>
-              </details>
+              </AutoClosingDetails>
             </div>
           )}
         </div>
@@ -721,7 +723,7 @@ export async function PublicHeader() {
             MOBILE
         ================================================= */}
 
-        <details className="group relative md:hidden">
+        <AutoClosingDetails className="group relative md:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-center rounded-xl border border-border bg-surface p-2.5 text-foreground shadow-sm transition hover:border-brand/30 hover:bg-page-muted [&::-webkit-details-marker]:hidden">
             <span className="sr-only">
               Abrir menú de navegación
@@ -932,7 +934,7 @@ export async function PublicHeader() {
               </div>
             )}
           </div>
-        </details>
+        </AutoClosingDetails>
 
       </Container>
     </header>

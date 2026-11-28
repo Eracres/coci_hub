@@ -40,6 +40,9 @@ type RecipeReviewFormProps = {
   recipeTitle:
     string;
 
+  recipeSlug:
+    string;
+
   submittedAt:
     string | null;
 };
@@ -76,6 +79,7 @@ function formatDateTime(
 export function RecipeReviewForm({
   recipeId,
   recipeTitle,
+  recipeSlug,
   submittedAt,
 }: RecipeReviewFormProps) {
   const router =
@@ -171,7 +175,7 @@ export function RecipeReviewForm({
         );
 
 
-        router.refresh();
+        router.replace(`/recipes/${encodeURIComponent(recipeSlug)}`);
       }
 
     } finally {

@@ -534,6 +534,9 @@ export default async function EditRecipePage({
               recipeTitle={
                 recipe.title
               }
+              recipeSlug={
+                recipe.slug
+              }
               submittedAt={
                 reviewInfo
                   .submitted_at

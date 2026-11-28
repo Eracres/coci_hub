@@ -488,6 +488,7 @@ export function ClassificationForm({
     register,
     handleSubmit,
     setValue,
+    getValues,
     setError,
     clearErrors,
     reset,
@@ -626,6 +627,39 @@ export function ClassificationForm({
   // =======================================================
   // CATEGORY HELPERS
   // =======================================================
+
+  function updateSelection(
+    field: "categoryIds" | "tagIds",
+    itemId: string,
+    checked: boolean,
+  ) {
+    const currentIds = getValues(field) ?? [];
+
+    if (
+      field === "tagIds" &&
+      checked &&
+      !currentIds.includes(itemId) &&
+      currentIds.length >= 10
+    ) {
+      return;
+    }
+
+    const nextIds = checked
+      ? [...new Set([...currentIds, itemId])]
+      : currentIds.filter((id) => id !== itemId);
+
+    setValue(
+      field,
+      nextIds,
+      {
+        shouldDirty: true,
+        shouldValidate: true,
+      },
+    );
+
+    setMessage(null);
+  }
+
 
   function removeCategory(
     categoryId:
@@ -1512,17 +1546,14 @@ export function ClassificationForm({
                                                   value={
                                                     category.id
                                                   }
-                                                  {...register(
-                                                    "categoryIds",
-                                                    {
-                                                      onChange:
-                                                        () => {
-                                                          setMessage(
-                                                            null,
-                                                          );
-                                                        },
-                                                    },
-                                                  )}
+                                                  checked={selected}
+                                                  onChange={(event) =>
+                                                    updateSelection(
+                                                      "categoryIds",
+                                                      category.id,
+                                                      event.target.checked,
+                                                    )
+                                                  }
                                                   className="sr-only"
                                                 />
 
@@ -1650,17 +1681,14 @@ export function ClassificationForm({
                                     value={
                                       category.id
                                     }
-                                    {...register(
-                                      "categoryIds",
-                                      {
-                                        onChange:
-                                          () => {
-                                            setMessage(
-                                              null,
-                                            );
-                                          },
-                                      },
-                                    )}
+                                    checked={selected}
+                                    onChange={(event) =>
+                                      updateSelection(
+                                        "categoryIds",
+                                        category.id,
+                                        event.target.checked,
+                                      )
+                                    }
                                     className="sr-only"
                                   />
 
@@ -1837,17 +1865,14 @@ export function ClassificationForm({
                               disabled={
                                 limitReached
                               }
-                              {...register(
-                                "tagIds",
-                                {
-                                  onChange:
-                                    () => {
-                                      setMessage(
-                                        null,
-                                      );
-                                    },
-                                },
-                              )}
+                              checked={selected}
+                              onChange={(event) =>
+                                updateSelection(
+                                  "tagIds",
+                                  tag.id,
+                                  event.target.checked,
+                                )
+                              }
                               className="sr-only"
                             />
 

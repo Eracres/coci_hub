@@ -1,7 +1,3 @@
-import type {
-  EmailOtpType,
-} from "@supabase/supabase-js";
-
 import {
   cookies,
 } from "next/headers";
@@ -12,6 +8,7 @@ import {
 } from "next/server";
 
 import {
+  getAppOrigin,
   PENDING_CONFIRMATION_EMAIL_COOKIE,
 } from "@/lib/auth/email-confirmation";
 
@@ -20,50 +17,35 @@ import {
 } from "@/lib/supabase/server";
 
 
-function getHomeUrl(
-  request:
-    NextRequest,
+function confirmationRedirect(
+  origin: string,
+  success: boolean,
 ) {
-  const url =
-    request.nextUrl.clone();
+  const destination = success
+    ? "/"
+    : "/register/check-email?error=invalid-or-expired";
 
+  const response = NextResponse.redirect(
+    new URL(destination, origin),
+  );
 
-  url.pathname =
-    "/";
+  response.headers.set(
+    "Cache-Control",
+    "no-store",
+  );
 
+  response.headers.set(
+    "Referrer-Policy",
+    "no-referrer",
+  );
 
-  url.search =
-    "";
-
-
-  return url;
-}
-
-
-function getConfirmationErrorUrl(
-  request:
-    NextRequest,
-) {
-  const url =
-    request.nextUrl.clone();
-
-
-  url.pathname =
-    "/register/check-email";
-
-
-  url.search =
-    "?error=invalid-or-expired";
-
-
-  return url;
+  return response;
 }
 
 
 async function clearPendingConfirmationEmail() {
   const cookieStore =
     await cookies();
-
 
   cookieStore.delete(
     PENDING_CONFIRMATION_EMAIL_COOKIE,
@@ -72,163 +54,98 @@ async function clearPendingConfirmationEmail() {
 
 
 export async function GET(
-  request:
-    NextRequest,
+  request: NextRequest,
 ) {
-  const tokenHash =
-    request.nextUrl
-      .searchParams
-      .get(
-        "token_hash",
-      );
 
+  // =====================================================
+  // TRUSTED APPLICATION ORIGIN
+  // =====================================================
+
+  const origin =
+    await getAppOrigin();
+
+
+  // =====================================================
+  // VALIDATE CONFIRMATION PARAMETERS
+  // =====================================================
+
+  const searchParams =
+    request.nextUrl.searchParams;
+
+  const tokenHash =
+    searchParams.get("token_hash");
 
   const type =
-    request.nextUrl
-      .searchParams
-      .get(
-        "type",
-      ) as
-        EmailOtpType |
-        null;
+    searchParams.get("type");
 
+
+  if (
+    searchParams.getAll("token_hash").length !== 1 ||
+    searchParams.getAll("type").length !== 1 ||
+    !tokenHash ||
+    tokenHash.length > 512 ||
+    /\s/.test(tokenHash) ||
+    (
+      type !== "email" &&
+      type !== "signup"
+    )
+  ) {
+    return confirmationRedirect(
+      origin,
+      false,
+    );
+  }
+
+
+  // =====================================================
+  // VERIFY EMAIL TOKEN
+  // =====================================================
 
   const supabase =
     await createClient();
 
-
-  // =======================================================
-  // MALFORMED LINK
-  // =======================================================
-
-  if (
-    !tokenHash ||
-    !type
-  ) {
-    const {
-      data:
-        claimsData,
-    } =
-      await supabase.auth
-        .getClaims();
-
-
-    /*
-     * Si el usuario ya está autenticado,
-     * un enlace antiguo o incompleto no necesita
-     * mostrar ningún error.
-     */
-
-    if (
-      claimsData
-        ?.claims
-        ?.sub
-    ) {
-      await clearPendingConfirmationEmail();
-
-
-      return NextResponse.redirect(
-        getHomeUrl(
-          request,
-        ),
-      );
-    }
-
-
-    return NextResponse.redirect(
-      getConfirmationErrorUrl(
-        request,
-      ),
-    );
-  }
-
-
-  // =======================================================
-  // VERIFY EMAIL TOKEN
-  // =======================================================
-
   const {
-    error:
-      verificationError,
-  } =
-    await supabase.auth
-      .verifyOtp({
-        type,
-
-        token_hash:
-          tokenHash,
-      });
+    data,
+    error,
+  } = await supabase.auth.verifyOtp({
+    type,
+    token_hash: tokenHash,
+  });
 
 
-  // =======================================================
-  // SUCCESS
-  // =======================================================
+  // =====================================================
+  // REJECT FAILED CONFIRMATION
+  // =====================================================
 
   if (
-    !verificationError
+    error ||
+    !data.user ||
+    !data.session
   ) {
-    await clearPendingConfirmationEmail();
+    console.warn(
+      "EMAIL CONFIRMATION FAILED",
+      {
+        code:
+          error?.code ??
+          "missing-confirmed-session",
+      },
+    );
 
-
-    return NextResponse.redirect(
-      getHomeUrl(
-        request,
-      ),
+    return confirmationRedirect(
+      origin,
+      false,
     );
   }
 
 
-  console.error(
-    "EMAIL CONFIRMATION ERROR:",
-    verificationError,
-  );
+  // =====================================================
+  // SUCCESSFUL CONFIRMATION
+  // =====================================================
 
+  await clearPendingConfirmationEmail();
 
-  // =======================================================
-  // TOKEN ALREADY USED BUT SESSION EXISTS
-  // =======================================================
-  //
-  // Un enlace de confirmación es de un solo uso.
-  //
-  // Si el usuario vuelve a pulsarlo después de haber
-  // confirmado correctamente su cuenta, verifyOtp()
-  // fallará porque el token ya está consumido.
-  //
-  // Pero si CociHub ya tiene una sesión válida,
-  // no mostramos un falso error de confirmación.
-  // =======================================================
-
-  const {
-    data:
-      claimsData,
-  } =
-    await supabase.auth
-      .getClaims();
-
-
-  if (
-    claimsData
-      ?.claims
-      ?.sub
-  ) {
-    await clearPendingConfirmationEmail();
-
-
-    return NextResponse.redirect(
-      getHomeUrl(
-        request,
-      ),
-    );
-  }
-
-
-  // =======================================================
-  // REAL INVALID / EXPIRED LINK
-  // =======================================================
-
-  return NextResponse.redirect(
-    getConfirmationErrorUrl(
-      request,
-    ),
+  return confirmationRedirect(
+    origin,
+    true,
   );
 }

@@ -1,13 +1,58 @@
-import type { NextRequest } from "next/server";
+import {
+  NextResponse,
+  type NextRequest,
+} from "next/server";
 
-import { updateSession } from "@/lib/supabase/proxy";
+import {
+  updateSession,
+} from "@/lib/supabase/proxy";
+
+
+/* =========================================================
+   INTERNAL NOTIFICATION WORKER
+========================================================= */
+
+const NOTIFICATION_WORKER_PATH =
+  "/api/internal/notifications/process";
+
+
+/* =========================================================
+   REQUEST PROXY
+========================================================= */
 
 export async function proxy(request: NextRequest) {
+
+  // This endpoint uses independent server-to-server
+  // authorization instead of user session cookies.
+
+  if (
+
+    request.nextUrl.pathname ===
+
+      NOTIFICATION_WORKER_PATH
+
+  ) {
+
+    return NextResponse.next();
+
+  }
+
+
   return await updateSession(request);
+
 }
 
+
+/* =========================================================
+   PROXY MATCHER
+========================================================= */
+
 export const config = {
+
   matcher: [
+
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+
   ],
+
 };

@@ -1,10 +1,5 @@
 import "server-only";
 
-import {
-  getResendClient,
-  getTransactionalEmailSender,
-} from "@/lib/email/resend";
-
 
 type RecipeSubmittedToAdminNotification = {
   recipeId:
@@ -482,67 +477,11 @@ function createEmailHtml(
 
 
 /* =========================================================
-   SEND EMAIL
-========================================================= */
-
-async function sendTransactionalEmail(
-  input: {
-    to:
-      string;
-
-    subject:
-      string;
-
-    text:
-      string;
-
-    html:
-      string;
-  },
-) {
-  const resend =
-    getResendClient();
-
-
-  const from =
-    getTransactionalEmailSender();
-
-
-  const {
-    error,
-  } =
-    await resend.emails.send({
-      from,
-
-      to:
-        input.to,
-
-      subject:
-        input.subject,
-
-      text:
-        input.text,
-
-      html:
-        input.html,
-    });
-
-
-  if (error) {
-    throw new Error(
-      `Resend could not send the transactional email: ${error.message}`,
-    );
-  }
-}
-
-
-/* =========================================================
    RECIPE SUBMITTED → ADMIN
 ========================================================= */
 
-export async function sendRecipeSubmittedToAdminNotification(
-  input:
-    RecipeSubmittedToAdminNotification,
+export function buildRecipeSubmittedToAdminNotification(
+  input: RecipeSubmittedToAdminNotification,
 ) {
   const authorText =
     input.authorUsername
@@ -573,7 +512,7 @@ export async function sendRecipeSubmittedToAdminNotification(
       : "Un miembro de la comunidad ha enviado una receta para que sea revisada por el equipo de CociHub.";
 
 
-  await sendTransactionalEmail({
+  return {
     to:
       getAdminEmail(),
 
@@ -628,7 +567,7 @@ export async function sendRecipeSubmittedToAdminNotification(
         buttonUrl:
           input.adminRecipeUrl,
       }),
-  });
+  };
 }
 
 
@@ -636,11 +575,10 @@ export async function sendRecipeSubmittedToAdminNotification(
    RECIPE RETURNED → AUTHOR
 ========================================================= */
 
-export async function sendRecipeReturnedToAuthorNotification(
-  input:
-    RecipeReturnedToAuthorNotification,
+export function buildRecipeReturnedToAuthorNotification(
+  input: RecipeReturnedToAuthorNotification,
 ) {
-  await sendTransactionalEmail({
+  return {
     to:
       input.authorEmail,
 
@@ -692,7 +630,7 @@ export async function sendRecipeReturnedToAuthorNotification(
         buttonUrl:
           input.editRecipeUrl,
       }),
-  });
+  };
 }
 
 
@@ -700,11 +638,10 @@ export async function sendRecipeReturnedToAuthorNotification(
    RECIPE APPROVED → AUTHOR
 ========================================================= */
 
-export async function sendRecipeApprovedToAuthorNotification(
-  input:
-    RecipeApprovedToAuthorNotification,
+export function buildRecipeApprovedToAuthorNotification(
+  input: RecipeApprovedToAuthorNotification,
 ) {
-  await sendTransactionalEmail({
+  return {
     to:
       input.authorEmail,
 
@@ -751,5 +688,5 @@ export async function sendRecipeApprovedToAuthorNotification(
         buttonUrl:
           input.publicRecipeUrl,
       }),
-  });
+  };
 }

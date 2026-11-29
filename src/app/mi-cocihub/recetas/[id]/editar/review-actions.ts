@@ -1,16 +1,6 @@
 "use server";
 
-import {
-  revalidatePath,
-} from "next/cache";
-
-import {
-  getAppOrigin,
-} from "@/lib/auth/email-confirmation";
-
-import {
-  sendRecipeSubmittedToAdminNotification,
-} from "@/lib/email/recipe-notifications";
+import { revalidatePath } from "next/cache";
 
 import {
   errorHasCode,
@@ -28,93 +18,6 @@ export type SubmitRecipeReviewResult = {
 
 
 /* =========================================================
-   NOTIFY ADMIN
-========================================================= */
-
-async function notifyAdminAboutSubmittedRecipe(
-  recipeId: string,
-  userId: string,
-  submissionType: "new" | "resubmission",
-) {
-
-  const supabase =
-    await createClient();
-
-  const [
-    {
-      data: recipe,
-      error: recipeError,
-    },
-    {
-      data: profile,
-      error: profileError,
-    },
-  ] = await Promise.all([
-
-    supabase
-      .from("recipes")
-      .select("id, title")
-      .eq("id", recipeId)
-      .eq("author_id", userId)
-      .single(),
-
-    supabase
-      .from("profiles")
-      .select("display_name, username")
-      .eq("id", userId)
-      .single(),
-
-  ]);
-
-
-  if (recipeError || !recipe) {
-    throw new Error(
-      `Could not load submitted recipe for email notification: ${
-        recipeError?.message ??
-        "recipe not found"
-      }`,
-    );
-  }
-
-
-  if (profileError || !profile) {
-    throw new Error(
-      `Could not load recipe author for email notification: ${
-        profileError?.message ??
-        "profile not found"
-      }`,
-    );
-  }
-
-
-  const origin =
-    await getAppOrigin();
-
-
-  await sendRecipeSubmittedToAdminNotification({
-    recipeId,
-
-    recipeTitle:
-      recipe.title,
-
-    authorDisplayName:
-      profile.display_name ??
-      profile.username ??
-      "Usuario de CociHub",
-
-    authorUsername:
-      profile.username,
-
-    adminRecipeUrl:
-      `${origin}/admin/recipes/${recipeId}/edit`,
-
-    submissionType,
-  });
-
-}
-
-
-/* =========================================================
    SUBMIT COMMUNITY RECIPE FOR REVIEW
 ========================================================= */
 
@@ -122,49 +25,60 @@ export async function submitMyRecipeForReviewAction(
   recipeId: string,
 ): Promise<SubmitRecipeReviewResult> {
 
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
+
+  /* =======================================================
+     AUTHENTICATION
+  ======================================================= */
 
   const {
     data: claimsData,
     error: claimsError,
   } = await supabase.auth.getClaims();
 
-
-  const userId =
-    claimsData?.claims?.sub;
-
+  const userId = claimsData?.claims?.sub;
 
   if (claimsError || !userId) {
+
     return {
+
       success: false,
+
       message:
         "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+
     };
+
   }
 
 
-  // =======================================================
-  // DETECT FIRST SUBMISSION OR RESUBMISSION
-  // =======================================================
+  /* =======================================================
+     REVIEW HISTORY
+
+     Used only for the user-facing success message.
+     PostgreSQL independently determines the notification
+     submission type inside its transaction.
+  ======================================================= */
 
   const {
     data: recipeBeforeSubmission,
     error: recipeBeforeSubmissionError,
   } = await supabase
+
     .rpc(
       "get_recipe_review_info",
       {
         p_recipe_id: recipeId,
       },
     )
+
     .maybeSingle();
 
 
   if (
-    recipeBeforeSubmissionError ||
-    !recipeBeforeSubmission
+    recipeBeforeSubmissionError
+    || !recipeBeforeSubmission
   ) {
 
     console.error(
@@ -173,35 +87,32 @@ export async function submitMyRecipeForReviewAction(
     );
 
     return {
+
       success: false,
+
       message:
         "No se pudo comprobar la información de revisión de la receta.",
+
     };
 
   }
 
 
-  const reviewInfo =
-    recipeBeforeSubmission as {
-      review_notes: string | null;
-    };
+  const reviewInfo = recipeBeforeSubmission as {
+    review_notes: string | null;
+  };
+
+  const submissionType =
+    reviewInfo.review_notes?.trim()
+      ? "resubmission"
+      : "new";
 
 
-  const submissionType:
-    | "new"
-    | "resubmission" =
-      reviewInfo.review_notes?.trim()
-        ? "resubmission"
-        : "new";
+  /* =======================================================
+     SUBMIT RECIPE
+  ======================================================= */
 
-
-  // =======================================================
-  // SUBMIT RECIPE
-  // =======================================================
-
-  const {
-    error,
-  } = await supabase.rpc(
+  const { error } = await supabase.rpc(
     "submit_my_recipe_for_review",
     {
       p_recipe_id: recipeId,
@@ -212,29 +123,44 @@ export async function submitMyRecipeForReviewAction(
   if (error) {
 
     if (errorHasCode(error, "42501")) {
+
       return {
+
         success: false,
+
         message:
           "No tienes permiso para enviar esta receta a revisión.",
+
       };
+
     }
 
 
     if (errorHasCode(error, "P0002")) {
+
       return {
+
         success: false,
+
         message:
           "No se encontró la receta.",
+
       };
+
     }
 
 
     if (errorHasCode(error, "22023")) {
+
       return {
+
         success: false,
+
         message:
           "La receta todavía no cumple todos los requisitos para enviarse a revisión.",
+
       };
+
     }
 
 
@@ -244,64 +170,46 @@ export async function submitMyRecipeForReviewAction(
     );
 
     return {
+
       success: false,
+
       message:
         "No se pudo enviar la receta a revisión.",
+
     };
 
   }
 
 
-  // =======================================================
-  // ADMIN NOTIFICATION
-  // =======================================================
+  /* =======================================================
+     CACHE
 
-  try {
-
-    await notifyAdminAboutSubmittedRecipe(
-      recipeId,
-      userId,
-      submissionType,
-    );
-
-  } catch (notificationError) {
-
-    console.error(
-      "RECIPE REVIEW ADMIN EMAIL ERROR:",
-      notificationError,
-    );
-
-  }
-
-
-  // =======================================================
-  // CACHE
-  // =======================================================
+     The notification has already been registered
+     in the database transaction.
+  ======================================================= */
 
   revalidatePath(
     `/mi-cocihub/recetas/${recipeId}/editar`,
   );
 
-  revalidatePath(
-    "/mi-cocihub/recetas",
-  );
+  revalidatePath("/mi-cocihub/recetas");
 
-  revalidatePath(
-    "/mi-cocihub",
-  );
+  revalidatePath("/mi-cocihub");
 
 
-  // =======================================================
-  // RESULT
-  // =======================================================
+  /* =======================================================
+     RESULT
+  ======================================================= */
 
   return {
+
     success: true,
 
     message:
       submissionType === "resubmission"
         ? "La receta corregida se ha enviado de nuevo a revisión."
         : "La receta se ha enviado a revisión.",
+
   };
 
 }

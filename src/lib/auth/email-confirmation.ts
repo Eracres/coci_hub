@@ -1,88 +1,40 @@
 import "server-only";
 
 import {
-  headers,
-} from "next/headers";
+  resolveAppOrigin,
+} from "@/lib/auth/app-origin";
 
 
 export const PENDING_CONFIRMATION_EMAIL_COOKIE =
   "cocihub_pending_confirmation_email";
 
 
-function isLocalHost(
-  host:
-    string,
-) {
-  return (
-    host.startsWith(
-      "localhost",
-    ) ||
-    host.startsWith(
-      "127.0.0.1",
-    )
-  );
-}
-
-
 export async function getAppOrigin() {
-  const headerStore =
-    await headers();
+  return resolveAppOrigin({
+    NODE_ENV:
+      process.env.NODE_ENV,
 
+    NEXT_PUBLIC_SITE_URL:
+      process.env.NEXT_PUBLIC_SITE_URL,
 
-  const origin =
-    headerStore.get(
-      "origin",
-    );
+    CODESPACE_NAME:
+      process.env.CODESPACE_NAME,
 
+    GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:
+      process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN,
 
-  if (origin) {
-    return origin;
-  }
+    VERCEL_ENV:
+      process.env.VERCEL_ENV,
 
-
-  const host =
-    headerStore.get(
-      "x-forwarded-host",
-    ) ??
-    headerStore.get(
-      "host",
-    );
-
-
-  if (!host) {
-    return (
-      process.env
-        .NEXT_PUBLIC_SITE_URL ??
-      "http://localhost:3000"
-    );
-  }
-
-
-  const forwardedProtocol =
-    headerStore.get(
-      "x-forwarded-proto",
-    );
-
-
-  const protocol =
-    forwardedProtocol ??
-    (
-      isLocalHost(
-        host,
-      )
-        ? "http"
-        : "https"
-    );
-
-
-  return `${protocol}://${host}`;
+    VERCEL_URL:
+      process.env.VERCEL_URL,
+  });
 }
 
 
 export async function getEmailConfirmationRedirectUrl() {
   const origin =
     await getAppOrigin();
-
 
   return `${origin}/auth/confirm`;
 }

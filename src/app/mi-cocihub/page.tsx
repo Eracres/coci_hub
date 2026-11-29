@@ -768,6 +768,9 @@ export default async function MiCociHubPage() {
       automaticHeroImageUrl;
 
 
+  let heroImageIsPrivate = false;
+
+
   let heroPresetBackground:
     string | null =
       null;
@@ -887,6 +890,8 @@ export default async function MiCociHubPage() {
         heroImageUrl =
           signedHeroData
             .signedUrl;
+
+        heroImageIsPrivate = true;
 
 
         heroPresetBackground =
@@ -1039,6 +1044,7 @@ export default async function MiCociHubPage() {
                     src={
                       heroImageUrl
                     }
+                    unoptimized={heroImageIsPrivate}
                     alt=""
                     fill
                     sizes="320px"

@@ -3,6 +3,10 @@ import {
 } from "@/lib/supabase/server";
 
 import {
+  downloadRecipeImage,
+} from "@/lib/supabase/recipe-image-reader";
+
+import {
   handleRecipeImageRequest,
 } from "@/lib/recipes/recipe-image-delivery";
 
@@ -18,19 +22,19 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 
-const RECIPE_IMAGES_BUCKET =
-  "recipe-images";
-
-
 /* =========================================================
    AUTHORIZED IMAGE DELIVERY
+
+   AUD-143.6.2.2.E
+
+   Authorization: current application user.
+   Download: restricted technical server identity.
 ========================================================= */
 
 export async function GET(request: Request) {
 
   let client:
     ReturnType<typeof createClient> | undefined;
-
 
   function getClient() {
 
@@ -40,27 +44,17 @@ export async function GET(request: Request) {
 
   }
 
-
   return handleRecipeImageRequest(
 
     request,
 
     {
 
-      /* ===================================================
-         VERIFY CURRENT RECIPE VISIBILITY
-      =================================================== */
-
       async authorize(path) {
 
-        const supabase =
-          await getClient();
+        const supabase = await getClient();
 
-
-        const {
-          data,
-          error,
-        } = await supabase.rpc(
+        const { data, error } = await supabase.rpc(
 
           "can_read_recipe_image_object",
 
@@ -70,67 +64,21 @@ export async function GET(request: Request) {
 
         );
 
-
         if (error) {
 
           throw new Error(
-            "Recipe image authorization failed.",
+            "Recipe image authorization failed."
           );
 
         }
-
 
         return data === true;
 
       },
 
-
-      /* ===================================================
-         DOWNLOAD WITH CURRENT USER PERMISSIONS
-      =================================================== */
-
       async download(path) {
 
-        const supabase =
-          await getClient();
-
-
-        const {
-          data,
-          error,
-        } = await supabase.storage
-
-          .from(RECIPE_IMAGES_BUCKET)
-
-          .download(
-
-            path,
-
-            {},
-
-            {
-
-              cache: "no-store",
-
-              signal: AbortSignal.timeout(
-                10_000,
-              ),
-
-            },
-
-          );
-
-
-        if (error) {
-
-          throw new Error(
-            "Recipe image download failed.",
-          );
-
-        }
-
-
-        return data;
+        return downloadRecipeImage(path);
 
       },
 

@@ -333,6 +333,7 @@ export default async function RecipePage({
                 <div className="absolute inset-0 lg:hidden">
                   {recipe.imageUrl ? (
                     <Image
+                      unoptimized
                       src={
                         recipe.imageUrl
                       }
@@ -397,6 +398,7 @@ export default async function RecipePage({
                 >
                   {recipe.imageUrl ? (
                     <Image
+                      unoptimized
                       src={
                         recipe.imageUrl
                       }
@@ -1226,6 +1228,7 @@ export default async function RecipePage({
                         <div className="relative bg-page-muted">
                           {relatedRecipe.imageUrl ? (
                             <Image
+                              unoptimized
                               src={
                                 relatedRecipe.imageUrl
                               }

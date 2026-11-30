@@ -2,6 +2,10 @@ import {
   createClient,
 } from "@/lib/supabase/client";
 
+import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
 
 const BUCKET =
   "recipe-images";
@@ -86,7 +90,7 @@ export async function uploadRecipeImage(
             true,
 
           cacheControl:
-            "3600",
+            "0",
 
           contentType:
             file.type,
@@ -109,37 +113,12 @@ export function getRecipeImageUrl(
   path: string,
   version?: number,
 ) {
-  const supabase =
-    createClient();
 
+  return buildRecipeImageUrl(
+    path,
+    version,
+  );
 
-  const {
-    data,
-  } =
-    supabase.storage
-      .from(
-        BUCKET,
-      )
-      .getPublicUrl(
-        path,
-      );
-
-
-  /*
-   * El parámetro v evita que el navegador/CDN
-   * muestre una versión antigua cuando
-   * sustituimos un archivo manteniendo la
-   * misma ruta.
-   */
-  if (
-    version ===
-    undefined
-  ) {
-    return data.publicUrl;
-  }
-
-
-  return `${data.publicUrl}?v=${version}`;
 }
 
 

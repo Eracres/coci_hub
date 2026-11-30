@@ -1,5 +1,19 @@
 import type { NextConfig } from "next";
 
+import {
+  assertPublicSupabaseKey,
+} from "./src/lib/supabase/public-key";
+
+
+/* =========================================================
+   PUBLIC CREDENTIAL SECURITY
+   AUD-143.3.1
+========================================================= */
+
+assertPublicSupabaseKey(
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+);
+
 /* =========================================================
    SUPABASE REMOTE IMAGES
 ========================================================= */
@@ -26,7 +40,7 @@ if (supabaseUrl) {
 
     port: parsedSupabaseUrl.port,
 
-    pathname: "/storage/v1/object/public/**",
+    pathname: "/storage/v1/object/public/profile-avatars/**",
   });
 }
 
@@ -42,8 +56,8 @@ const codespaceDomain =
 
 const codespaceOrigin =
   process.env.NODE_ENV === "development" &&
-  codespaceName &&
-  codespaceDomain
+    codespaceName &&
+    codespaceDomain
     ? `${codespaceName}-3000.${codespaceDomain}`
     : undefined;
 
@@ -70,6 +84,13 @@ const nextConfig: NextConfig = {
       "image/webp",
     ],
 
+    localPatterns: [
+      {
+        pathname: "/**",
+        search: "",
+      },
+    ],
+
     remotePatterns,
   },
 
@@ -79,10 +100,10 @@ const nextConfig: NextConfig = {
 
   ...(codespaceOrigin
     ? {
-        allowedDevOrigins: [
-          codespaceOrigin,
-        ],
-      }
+      allowedDevOrigins: [
+        codespaceOrigin,
+      ],
+    }
     : {}),
 
   /* =======================================================
@@ -106,11 +127,11 @@ const nextConfig: NextConfig = {
 
       ...(codespaceOrigin
         ? {
-            allowedOrigins: [
-              codespaceOrigin,
-              "localhost:3000",
-            ],
-          }
+          allowedOrigins: [
+            codespaceOrigin,
+            "localhost:3000",
+          ],
+        }
         : {}),
     },
   },

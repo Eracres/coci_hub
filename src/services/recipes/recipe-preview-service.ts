@@ -1,6 +1,6 @@
 import {
-  createClient,
-} from "@/lib/supabase/server";
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
 
 import {
   getAdminRecipeById,
@@ -61,55 +61,11 @@ export async function getRecipePreview(
      IMAGE
   ===================================================== */
 
-  let imageUrl:
-    string | null = null;
-
-
-  if (
-    recipe.image_path
-  ) {
-    const supabase =
-      await createClient();
-
-
-    const {
-      data,
-    } =
-      supabase.storage
-        .from(
-          "recipe-images",
-        )
-        .getPublicUrl(
-          recipe.image_path,
-        );
-
-
-    /*
-     * Cache busting.
-     *
-     * La imagen principal mantiene normalmente
-     * una ruta estable:
-     *
-     * recipes/{recipeId}/main.jpg
-     *
-     * Si sustituimos el archivo por otro manteniendo
-     * la misma ruta, navegador/CDN podrían seguir
-     * mostrando la versión anterior.
-     *
-     * Añadimos un parámetro dinámico únicamente
-     * para la vista previa administrativa.
-     */
-    const separator =
-      data.publicUrl.includes(
-        "?",
-      )
-        ? "&"
-        : "?";
-
-
-    imageUrl =
-      `${data.publicUrl}${separator}v=${Date.now()}`;
-  }
+  const imageUrl =
+    buildRecipeImageUrl(
+      recipe.image_path,
+      Date.now(),
+    );
 
 
   /* =====================================================

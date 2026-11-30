@@ -121,10 +121,7 @@ export function RecipeImageUploader({
     imageVersion,
     setImageVersion,
   ] =
-    useState(
-      () =>
-        Date.now(),
-    );
+    useState<number>(0);
 
 
   const [

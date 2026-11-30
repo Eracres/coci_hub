@@ -17,6 +17,10 @@ import {
 } from "@/lib/supabase/server";
 
 import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
+import {
   AvatarForm,
 } from "./avatar-form";
 
@@ -27,10 +31,6 @@ import {
 import {
   ProfileForm,
 } from "./profile-form";
-
-
-const RECIPE_IMAGES_BUCKET =
-  "recipe-images";
 
 
 const PROFILE_HERO_IMAGES_BUCKET =
@@ -462,56 +462,28 @@ export default async function MyProfilePage() {
 
 
   const heroRecipeOptions =
-    heroRecipeRows
-      .filter(
-        (
-          recipe,
-        ) =>
-          Boolean(
-            recipe.image_path,
-          ),
-      )
-      .map(
-        (
-          recipe,
-        ) => {
-          const imagePath =
-            recipe
-              .image_path as
-              string;
+    heroRecipeRows.flatMap((recipe) => {
 
+      const imageUrl =
+        buildRecipeImageUrl(
+          recipe.image_path,
+        );
 
-          const externalUrl =
-            normalizeExternalUrl(
-              imagePath,
-            );
+      if (!imageUrl) {
 
+        return [];
 
-          const imageUrl =
-            externalUrl ??
-            supabase
-              .storage
-              .from(
-                RECIPE_IMAGES_BUCKET,
-              )
-              .getPublicUrl(
-                imagePath,
-              )
-              .data
-              .publicUrl;
+      }
 
-
-          return {
-            id:
-              recipe.id,
-
-            title:
-              recipe.title,
-
-            imageUrl,
-          };
+      return [
+        {
+          id: recipe.id,
+          title: recipe.title,
+          imageUrl,
         },
-      );
+      ];
+
+    });
 
 
   const automaticRecipeImageUrl =

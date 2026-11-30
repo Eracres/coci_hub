@@ -6,6 +6,10 @@ import {
   createClient,
 } from "@/lib/supabase/server";
 
+import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
 import type {
   PublicRecipeAllergen,
   PublicRecipeAllergenPresence,
@@ -20,10 +24,6 @@ import type {
   PublicRecipeTag,
   PublicRecipeType,
 } from "@/types/public-recipe";
-
-
-const RECIPE_IMAGES_BUCKET =
-  "recipe-images";
 
 
 type PublishedRecipeRow = {
@@ -214,38 +214,6 @@ function calculateTotalMinutes(
 }
 
 
-function getPublicRecipeImageUrl(
-  imagePath: string | null,
-  supabase: Awaited<
-    ReturnType<
-      typeof createClient
-    >
-  >,
-) {
-  if (!imagePath) {
-    return null;
-  }
-
-
-  const {
-    data,
-  } =
-    supabase.storage
-      .from(
-        RECIPE_IMAGES_BUCKET,
-      )
-      .getPublicUrl(
-        imagePath,
-      );
-
-
-  return (
-    data.publicUrl ??
-    null
-  );
-}
-
-
 function mapRecipeListItem(
   recipe: PublishedRecipeRow,
   imageUrl: string | null,
@@ -384,10 +352,7 @@ export async function getPublishedRecipes(): Promise<
     ) =>
       mapRecipeListItem(
         recipe,
-        getPublicRecipeImageUrl(
-          recipe.image_path,
-          supabase,
-        ),
+        buildRecipeImageUrl(recipe.image_path),
       ),
   );
 }
@@ -961,10 +926,7 @@ export const getPublishedRecipeBySlug =
       const listItem =
         mapRecipeListItem(
           recipe,
-          getPublicRecipeImageUrl(
-            recipe.image_path,
-            supabase,
-          ),
+          buildRecipeImageUrl(recipe.image_path),
         );
 
 

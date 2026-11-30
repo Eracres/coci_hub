@@ -27,12 +27,12 @@ import {
 } from "@/lib/supabase/server";
 
 import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
+import {
   reopenPublishedRecipeForEditing,
 } from "./reopen-recipe-actions";
-
-
-const RECIPE_IMAGES_BUCKET =
-  "recipe-images";
 
 
 type RecipeStatus =
@@ -256,42 +256,6 @@ function isRecipeStatus(
     value ===
       "archived"
   );
-}
-
-
-function normalizeExternalUrl(
-  value:
-    string | null | undefined,
-) {
-  if (
-    !value
-  ) {
-    return null;
-  }
-
-
-  try {
-    const url =
-      new URL(
-        value,
-      );
-
-
-    if (
-      url.protocol !==
-        "https:" &&
-      url.protocol !==
-        "http:"
-    ) {
-      return null;
-    }
-
-
-    return value;
-
-  } catch {
-    return null;
-  }
 }
 
 
@@ -579,43 +543,6 @@ export default async function MyRecipesPage({
   // =======================================================
   // IMAGE
   // =======================================================
-
-  function getRecipeImageUrl(
-    imagePath:
-      string | null,
-  ) {
-    if (
-      !imagePath
-    ) {
-      return null;
-    }
-
-
-    const externalImage =
-      normalizeExternalUrl(
-        imagePath,
-      );
-
-
-    if (
-      externalImage
-    ) {
-      return externalImage;
-    }
-
-
-    return supabase
-      .storage
-      .from(
-        RECIPE_IMAGES_BUCKET,
-      )
-      .getPublicUrl(
-        imagePath,
-      )
-      .data
-      .publicUrl;
-  }
-
 
   return (
     <main className="min-h-screen bg-page text-foreground">
@@ -941,7 +868,7 @@ export default async function MyRecipesPage({
 
 
                   const imageUrl =
-                    getRecipeImageUrl(
+                    buildRecipeImageUrl(
                       recipe.image_path,
                     );
 
@@ -971,6 +898,7 @@ export default async function MyRecipesPage({
                         <div className="relative min-h-48 overflow-hidden bg-page-muted lg:min-h-full">
                           {imageUrl ? (
                             <Image
+                              unoptimized
                               src={
                                 imageUrl
                               }

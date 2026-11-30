@@ -558,7 +558,7 @@ export async function saveMyRecipeImageAction(
               .contentType,
 
           cacheControl:
-            "3600",
+            "0",
         },
       );
 

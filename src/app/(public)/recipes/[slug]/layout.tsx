@@ -216,7 +216,7 @@ function createRecipeJsonLd(
     image:
       recipe.imageUrl
         ? [
-            recipe.imageUrl,
+            absoluteUrl(recipe.imageUrl),
           ]
         : undefined,
 
@@ -353,7 +353,7 @@ export async function generateMetadata({
       ? [
           {
             url:
-              recipe.imageUrl,
+              absoluteUrl(recipe.imageUrl),
 
             alt:
               recipe.imageAlt ??
@@ -408,7 +408,7 @@ export async function generateMetadata({
       images:
         recipe.imageUrl
           ? [
-              recipe.imageUrl,
+              absoluteUrl(recipe.imageUrl),
             ]
           : undefined,
     },

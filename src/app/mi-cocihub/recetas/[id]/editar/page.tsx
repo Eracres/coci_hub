@@ -24,6 +24,10 @@ import {
 } from "@/lib/supabase/server";
 
 import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
+import {
   getMyRecipeForEditor,
 } from "@/services/recipes/community-recipe-service";
 
@@ -265,12 +269,10 @@ export default async function EditMyRecipePage({
      IMAGE URL
   ======================================================= */
 
-  const imageUrl = recipe.image_path
-    ? supabase.storage
-        .from("recipe-images")
-        .getPublicUrl(recipe.image_path)
-        .data.publicUrl
-    : null;
+  const imageUrl =
+    buildRecipeImageUrl(
+      recipe.image_path,
+    );
 
   /* =======================================================
      REAL COMPLETION

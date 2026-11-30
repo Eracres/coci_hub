@@ -31,12 +31,12 @@ import {
 } from "@/lib/supabase/server";
 
 import {
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
+import {
   logout,
 } from "./actions";
-
-
-const RECIPE_IMAGES_BUCKET =
-  "recipe-images";
 
 
 const PROFILE_HERO_IMAGES_BUCKET =
@@ -663,43 +663,6 @@ export default async function MiCociHubPage() {
   // RECIPE IMAGES
   // =======================================================
 
-  function getRecipeImageUrl(
-    imagePath:
-      string | null,
-  ) {
-    if (
-      !imagePath
-    ) {
-      return null;
-    }
-
-
-    const externalImage =
-      normalizeExternalUrl(
-        imagePath,
-      );
-
-
-    if (
-      externalImage
-    ) {
-      return externalImage;
-    }
-
-
-    return supabase
-      .storage
-      .from(
-        RECIPE_IMAGES_BUCKET,
-      )
-      .getPublicUrl(
-        imagePath,
-      )
-      .data
-      .publicUrl;
-  }
-
-
   const recentRecipes =
     recipeList
       .slice(
@@ -713,7 +676,7 @@ export default async function MiCociHubPage() {
           ...recipe,
 
           imageUrl:
-            getRecipeImageUrl(
+            buildRecipeImageUrl(
               recipe.image_path,
             ),
         }),
@@ -749,14 +712,12 @@ export default async function MiCociHubPage() {
       (
         recipe,
       ) =>
-        Boolean(
-          recipe.image_path,
-        ),
+        Boolean(buildRecipeImageUrl(recipe.image_path)),
     );
 
 
   const automaticHeroImageUrl =
-    getRecipeImageUrl(
+    buildRecipeImageUrl(
       automaticHeroRecipe
         ?.image_path ??
         null,
@@ -766,9 +727,6 @@ export default async function MiCociHubPage() {
   let heroImageUrl:
     string | null =
       automaticHeroImageUrl;
-
-
-  let heroImageIsPrivate = false;
 
 
   let heroPresetBackground:
@@ -817,9 +775,7 @@ export default async function MiCociHubPage() {
           recipe.id ===
             profile
               .dashboard_hero_value &&
-          Boolean(
-            recipe.image_path,
-          ),
+          Boolean(buildRecipeImageUrl(recipe.image_path)),
       );
 
 
@@ -827,7 +783,7 @@ export default async function MiCociHubPage() {
       selectedRecipe
     ) {
       heroImageUrl =
-        getRecipeImageUrl(
+        buildRecipeImageUrl(
           selectedRecipe
             .image_path,
         );
@@ -890,9 +846,6 @@ export default async function MiCociHubPage() {
         heroImageUrl =
           signedHeroData
             .signedUrl;
-
-        heroImageIsPrivate = true;
-
 
         heroPresetBackground =
           null;
@@ -1044,7 +997,7 @@ export default async function MiCociHubPage() {
                     src={
                       heroImageUrl
                     }
-                    unoptimized={heroImageIsPrivate}
+                    unoptimized
                     alt=""
                     fill
                     sizes="320px"
@@ -1385,6 +1338,7 @@ export default async function MiCociHubPage() {
                         <div className="relative overflow-hidden bg-page-muted">
                           {recipe.imageUrl ? (
                             <Image
+                              unoptimized
                               src={
                                 recipe.imageUrl
                               }

@@ -144,11 +144,22 @@ export function FoodCatalogEditor({
     foodItem?.isActive ?? true,
   );
 
-  const [markReviewed, setMarkReviewed] = useState(
-    foodItem
-      ? foodItem.allergenReviewedAt !== null
-      : true,
-  );
+  const [markReviewed, setMarkReviewed] = useState(false);
+
+  const currentReviewSnapshot = JSON.stringify({
+    name,
+    aliasesText,
+    keywordsText,
+    allergenIds: [...selectedAllergenIds].sort(),
+    isActive,
+  });
+
+  const [savedReviewSnapshot, setSavedReviewSnapshot] =
+    useState(currentReviewSnapshot);
+
+  const canConfirmReview =
+    foodItem !== null &&
+    currentReviewSnapshot === savedReviewSnapshot;
 
   const [message, setMessage] =
     useState<EditorMessage | null>(null);
@@ -165,14 +176,15 @@ export function FoodCatalogEditor({
     keywordsText,
     allergenIds: [...selectedAllergenIds].sort(),
     isActive,
-    markReviewed,
   });
 
   const [savedSnapshot, setSavedSnapshot] = useState(
     currentSnapshot,
   );
 
-  const isDirty = currentSnapshot !== savedSnapshot;
+  const isDirty =
+    currentSnapshot !== savedSnapshot ||
+    markReviewed;
 
 
   useEffect(() => {
@@ -347,6 +359,7 @@ export function FoodCatalogEditor({
 
   function handleNameChange(value: string) {
     setName(value);
+    setMarkReviewed(false);
 
     if (!slugTouched) {
       setSlug(createSlug(value));
@@ -355,6 +368,7 @@ export function FoodCatalogEditor({
 
 
   function toggleAllergen(allergenId: string) {
+    setMarkReviewed(false);
     setSelectedAllergenIds((current) =>
       current.includes(allergenId)
         ? current.filter((id) => id !== allergenId)
@@ -381,6 +395,7 @@ export function FoodCatalogEditor({
     const keywords = parseLines(keywordsText);
 
     const submittedSnapshot = currentSnapshot;
+    const submittedReviewSnapshot = currentReviewSnapshot;
 
     startTransition(async () => {
       try {
@@ -392,7 +407,8 @@ export function FoodCatalogEditor({
           keywords,
           allergenIds: selectedAllergenIds,
           isActive,
-          markAllergensReviewed: markReviewed,
+          markAllergensReviewed:
+            markReviewed && canConfirmReview,
         });
 
         if (!result.success) {
@@ -405,6 +421,8 @@ export function FoodCatalogEditor({
         }
 
         setSavedSnapshot(submittedSnapshot);
+        setSavedReviewSnapshot(submittedReviewSnapshot);
+        setMarkReviewed(false);
 
         setMessage({
           type: "success",
@@ -587,6 +605,7 @@ export function FoodCatalogEditor({
             disabled={isPending}
             onChange={(event) => {
               setAliasesText(event.target.value);
+                setMarkReviewed(false);
             }}
             rows={5}
             className="w-full rounded-xl border border-border bg-page px-3 py-3 text-sm text-foreground outline-none transition focus:border-brand"
@@ -615,6 +634,7 @@ export function FoodCatalogEditor({
             disabled={isPending}
             onChange={(event) => {
               setKeywordsText(event.target.value);
+                setMarkReviewed(false);
             }}
             rows={5}
             className="w-full rounded-xl border border-border bg-page px-3 py-3 text-sm text-foreground outline-none transition focus:border-brand"
@@ -689,6 +709,7 @@ export function FoodCatalogEditor({
               disabled={isPending}
               onChange={(event) => {
                 setIsActive(event.target.checked);
+                setMarkReviewed(false);
               }}
               className="mt-1 size-4"
             />
@@ -708,8 +729,8 @@ export function FoodCatalogEditor({
           <label className="flex items-start gap-3">
             <input
               type="checkbox"
-              checked={markReviewed}
-              disabled={isPending}
+              checked={markReviewed && canConfirmReview}
+              disabled={isPending || !canConfirmReview}
               onChange={(event) => {
                 setMarkReviewed(event.target.checked);
               }}
@@ -723,13 +744,15 @@ export function FoodCatalogEditor({
                   aria-hidden="true"
                 />
 
-                Mapeo de alérgenos revisado
+                Confirmar revisión de alérgenos
               </span>
 
               <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                También puede marcarse cuando, tras revisarlo,
-                el alimento no tiene ningún alérgeno determinista
-                del catálogo.
+                {canConfirmReview
+                  ? foodItem?.allergenReviewedAt
+                    ? "El alimento tiene una revisión registrada. Marca esta opción únicamente si has vuelto a comprobar sus datos."
+                    : "Marca esta opción únicamente después de comprobar la clasificación alimentaria guardada."
+                  : "Guarda primero el alimento o los cambios relevantes antes de confirmar su revisión."}
               </span>
             </span>
           </label>

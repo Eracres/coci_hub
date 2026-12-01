@@ -626,7 +626,7 @@ export function FoodCatalogEditor({
 
         <label className="block space-y-2">
           <span className="text-sm font-semibold text-foreground">
-            Keywords seguras
+            Keywords de coincidencia exacta
           </span>
 
           <textarea
@@ -642,10 +642,11 @@ export function FoodCatalogEditor({
           />
 
           <p className="text-xs leading-5 text-muted-foreground">
-            Una keyword o frase por línea. Úsalas solo cuando sean
-            términos inequívocos que puedan reconocerse dentro de
-            un ingrediente más largo. Evita palabras genéricas como
-            queso, leche, crema, harina, pan o nata.
+            Una keyword o frase por línea. Solo se reconoce
+            automáticamente cuando coincide con el ingrediente
+            completo tras la normalización. Utiliza términos
+            inequívocos y evita asociar alimentos diferentes
+            mediante expresiones genéricas.
           </p>
         </label>
 

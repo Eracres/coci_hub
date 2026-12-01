@@ -33,6 +33,10 @@ export const recipeAllergensSchema =
       allergens:
         z.array(
           recipeAllergenSchema,
+        )
+        .max(
+          64,
+          "No se permiten más de 64 declaraciones de alérgenos.",
         ),
     })
     .superRefine(
@@ -50,7 +54,7 @@ export const recipeAllergensSchema =
           ) => {
             if (
               seen.has(
-                allergen.allergenId,
+                allergen.allergenId.toLowerCase(),
               )
             ) {
               context.addIssue({
@@ -69,7 +73,7 @@ export const recipeAllergensSchema =
             }
 
             seen.add(
-              allergen.allergenId,
+              allergen.allergenId.toLowerCase(),
             );
           },
         );

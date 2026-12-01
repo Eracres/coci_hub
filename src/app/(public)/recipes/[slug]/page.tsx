@@ -50,6 +50,15 @@ import {
   getPublishedRecipeBySlug,
 } from "@/services/recipes/public-recipe-service";
 
+import {
+  getPublicAllergenCoverage,
+} from "@/services/recipes/public-allergen-coverage-service";
+
+import {
+  ALLERGEN_SAFETY_NOTICE,
+  getAllergenCoverageMessage,
+} from "@/lib/recipes/allergen-coverage";
+
 import type {
   PublicRecipeDetail,
   PublicRecipeDifficulty,
@@ -257,10 +266,28 @@ export default async function RecipePage({
   }
 
 
-  const relatedRecipes =
-    await getRelatedPublishedRecipes(
-      recipe,
-      3,
+  const [relatedRecipes, allergenCoverage] =
+    await Promise.all([
+      getRelatedPublishedRecipes(recipe, 3),
+      getPublicAllergenCoverage(recipe.id),
+    ]);
+
+  const displayedIngredientCount =
+    recipe.ingredientGroups.reduce(
+      (total, group) =>
+        total + group.ingredients.length,
+      0,
+    );
+
+  const verifiedCoverage =
+    allergenCoverage?.total === displayedIngredientCount
+      ? allergenCoverage
+      : null;
+
+  const allergenCoverageMessage =
+    getAllergenCoverageMessage(
+      verifiedCoverage,
+      displayedIngredientCount,
     );
 
 
@@ -719,8 +746,6 @@ export default async function RecipePage({
                 ) : null}
 
 
-                {recipe.allergens.length >
-                0 ? (
                   <div className="mt-4 border-t border-border pt-4">
                     <div className="flex items-center gap-2">
                       <TriangleAlert
@@ -732,6 +757,52 @@ export default async function RecipePage({
                         Alérgenos
                       </p>
                     </div>
+
+                    <p className="mt-3 text-xs font-medium leading-5 text-foreground">
+                      {allergenCoverageMessage}
+                    </p>
+
+                    {verifiedCoverage &&
+                    verifiedCoverage.total > 0 ? (
+                      <dl className="mt-3 space-y-1 text-xs text-muted-foreground">
+
+                        <div className="flex justify-between gap-3">
+                          <dt>Identificados y revisados</dt>
+                          <dd>{verifiedCoverage.matchedReviewed}</dd>
+                        </div>
+
+                        <div className="flex justify-between gap-3">
+                          <dt>Pendientes de revisión</dt>
+                          <dd>{verifiedCoverage.matchedPendingReview}</dd>
+                        </div>
+
+                        <div className="flex justify-between gap-3">
+                          <dt>Desconocidos</dt>
+                          <dd>{verifiedCoverage.unknown}</dd>
+                        </div>
+
+                        {verifiedCoverage.ambiguous > 0 ? (
+                          <div className="flex justify-between gap-3">
+                            <dt>Ambiguos</dt>
+                            <dd>{verifiedCoverage.ambiguous}</dd>
+                          </div>
+                        ) : null}
+
+                        {verifiedCoverage.invalid > 0 ? (
+                          <div className="flex justify-between gap-3">
+                            <dt>Entradas inválidas</dt>
+                            <dd>{verifiedCoverage.invalid}</dd>
+                          </div>
+                        ) : null}
+
+                      </dl>
+                    ) : null}
+
+                    {recipe.allergens.length === 0 ? (
+                      <p className="mt-3 text-xs text-muted-foreground">
+                        No hay alérgenos registrados.
+                      </p>
+                    ) : null}
 
 
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -764,15 +835,10 @@ export default async function RecipePage({
                     </div>
 
 
-                    <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
-                      Información
-                      orientativa.
-                      Comprueba siempre
-                      el etiquetado de
-                      los productos.
+                    <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                      {ALLERGEN_SAFETY_NOTICE}
                     </p>
                   </div>
-                ) : null}
               </div>
             </section>
           </aside>

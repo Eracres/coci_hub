@@ -15,31 +15,17 @@ import {
 
 import {
   getAdminFoodCatalogData,
-  type AdminFoodCatalogItem,
 } from "@/services/ingredients/admin-food-catalog-service";
+
+import {
+  parseCatalogSearchParams,
+  type CatalogSearchParams,
+} from "@/schemas/admin-food-catalog-query-schema";
 
 
 type AdminIngredientsPageProps = {
-  searchParams: Promise<{
-    q?: string | string[];
-    status?: string | string[];
-    edit?: string | string[];
-  }>;
+  searchParams: Promise<CatalogSearchParams>;
 };
-
-
-function firstParam(
-  value: string | string[] | undefined,
-) {
-  return Array.isArray(value)
-    ? value[0] ?? ""
-    : value ?? "";
-}
-
-
-function normalizeSearch(value: string) {
-  return value.trim().toLocaleLowerCase("es");
-}
 
 
 /* =========================================================
@@ -50,6 +36,7 @@ function getCatalogHref(
   status: string,
   query: string,
   edit?: string,
+  page = 1,
 ) {
   const params = new URLSearchParams();
 
@@ -59,6 +46,10 @@ function getCatalogHref(
 
   if (status !== "all") {
     params.set("status", status);
+  }
+
+  if (page > 1) {
+    params.set("page", String(page));
   }
 
   if (edit) {
@@ -86,26 +77,6 @@ function formatReviewDate(value: string) {
 }
 
 
-function matchesStatus(
-  item: AdminFoodCatalogItem,
-  status: string,
-) {
-  if (status === "pending") {
-    return item.allergenReviewedAt === null;
-  }
-
-  if (status === "reviewed") {
-    return item.allergenReviewedAt !== null;
-  }
-
-  if (status === "inactive") {
-    return item.isActive === false;
-  }
-
-  return true;
-}
-
-
 /* =========================================================
    ADMIN INGREDIENTS PAGE
 ========================================================= */
@@ -113,58 +84,25 @@ function matchesStatus(
 export default async function AdminIngredientsPage({
   searchParams,
 }: AdminIngredientsPageProps) {
-  const params = await searchParams;
+  const request = parseCatalogSearchParams(
+    await searchParams,
+  );
 
-  const query = firstParam(params.q);
+  const { query, status, editId } = request;
 
-  const requestedStatus = firstParam(params.status);
+  const {
+    items: filteredItems,
+    selectedItem,
+    allergens,
+    statistics,
+    filteredTotal,
+    page,
+    pageSize,
+    pageCount,
+  } = await getAdminFoodCatalogData(request);
 
-  const status = [
-    "all",
-    "pending",
-    "reviewed",
-    "inactive",
-  ].includes(requestedStatus)
-    ? requestedStatus
-    : "all";
-
-  const editId = firstParam(params.edit);
-
-  const { items, allergens } =
-    await getAdminFoodCatalogData();
-
-  const normalizedQuery = normalizeSearch(query);
-
-  const filteredItems = items.filter((item) => {
-    if (!matchesStatus(item, status)) {
-      return false;
-    }
-
-    if (!normalizedQuery) {
-      return true;
-    }
-
-    const searchable = [
-      item.name,
-      item.slug,
-      ...item.aliases,
-    ]
-      .join(" ")
-      .toLocaleLowerCase("es");
-
-    return searchable.includes(normalizedQuery);
-  });
-
-  const selectedItem =
-    items.find((item) => item.id === editId) ?? null;
-
-  const pendingCount = items.filter(
-    (item) => item.allergenReviewedAt === null,
-  ).length;
-
-  const inactiveCount = items.filter(
-    (item) => !item.isActive,
-  ).length;
+  const pendingCount = statistics.pending;
+  const inactiveCount = statistics.inactive;
 
   const allergenNamesById = new Map(
     allergens.map((allergen) => [
@@ -173,12 +111,13 @@ export default async function AdminIngredientsPage({
     ]),
   );
 
-  const catalogHref = getCatalogHref(status, query);
+  const catalogHref = getCatalogHref(status, query, undefined, page);
 
   const newIngredientHref = getCatalogHref(
     status,
     query,
     "new",
+    page,
   );
 
   const editorKey = JSON.stringify([
@@ -186,6 +125,7 @@ export default async function AdminIngredientsPage({
     editId,
     query,
     status,
+    page,
   ]);
 
 
@@ -233,7 +173,7 @@ export default async function AdminIngredientsPage({
           </p>
 
           <p className="mt-2 font-serif text-3xl font-bold text-foreground">
-            {items.length}
+            {statistics.total}
           </p>
 
           <p className="mt-1 text-sm text-muted-foreground">
@@ -294,7 +234,8 @@ export default async function AdminIngredientsPage({
               type="search"
               name="q"
               defaultValue={query}
-              placeholder="Buscar por nombre, slug o alias..."
+              maxLength={160}
+              placeholder="Buscar por nombre, slug, alias o keyword..."
               className="min-h-11 w-full rounded-xl border border-border bg-page pl-10 pr-3 text-sm text-foreground outline-none transition focus:border-brand"
             />
           </label>
@@ -356,8 +297,8 @@ export default async function AdminIngredientsPage({
               </h2>
 
               <p className="mt-1 text-xs text-muted-foreground">
-                {filteredItems.length}{" "}
-                {filteredItems.length === 1
+                {filteredTotal}{" "}
+                {filteredTotal === 1
                   ? "resultado"
                   : "resultados"}
               </p>
@@ -472,6 +413,7 @@ export default async function AdminIngredientsPage({
                           status,
                           query,
                           item.id,
+                          page,
                         )}
                         className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-muted-foreground transition hover:border-brand/40 hover:text-brand"
                       >
@@ -488,6 +430,63 @@ export default async function AdminIngredientsPage({
               })}
             </div>
           )}
+
+          {filteredTotal > 0 ? (
+            <nav
+              aria-label="Paginación del catálogo"
+              className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"
+            >
+              <p className="text-xs text-muted-foreground">
+                Mostrando {(page - 1) * pageSize + 1}
+                {"–"}
+                {Math.min(page * pageSize, filteredTotal)}
+                {" de "}
+                {filteredTotal}
+              </p>
+
+              <div className="flex items-center gap-3">
+                {page > 1 ? (
+                  <Link
+                    href={getCatalogHref(
+                      status, query, undefined, page - 1,
+                    )}
+                    className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:text-brand"
+                  >
+                    Anterior
+                  </Link>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className="px-3 py-2 text-sm text-muted-foreground opacity-50"
+                  >
+                    Anterior
+                  </span>
+                )}
+
+                <span className="text-sm text-muted-foreground">
+                  {page} / {pageCount}
+                </span>
+
+                {page < pageCount ? (
+                  <Link
+                    href={getCatalogHref(
+                      status, query, undefined, page + 1,
+                    )}
+                    className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:text-brand"
+                  >
+                    Siguiente
+                  </Link>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className="px-3 py-2 text-sm text-muted-foreground opacity-50"
+                  >
+                    Siguiente
+                  </span>
+                )}
+              </div>
+            </nav>
+          ) : null}
         </section>
 
         <FoodCatalogEditor

@@ -40,16 +40,31 @@ function isValidWebUrl(
     return true;
   }
 
+  const webUrlPattern = new RegExp(
+    String.raw`^https?://(?:[\p{L}\p{N}][\p{L}\p{N}.-]*|\[[0-9a-f:.]+\])(?::[0-9]{1,5})?(?:[/?#]|$)`,
+    "iu",
+  );
+
+  if (
+    !webUrlPattern.test(value) ||
+    /[\s\u0000-\u001f\u007f-\u009f\\]/u.test(value)
+  ) {
+    return false;
+  }
+
   try {
-    const url =
-      new URL(value);
+    const url = new URL(value);
 
     return (
-      url.protocol ===
-        "http:" ||
-      url.protocol ===
-        "https:"
+      (
+        url.protocol === "http:" ||
+        url.protocol === "https:"
+      ) &&
+      url.hostname !== "" &&
+      url.username === "" &&
+      url.password === ""
     );
+
   } catch {
     return false;
   }

@@ -29,8 +29,9 @@ import {
   createRecipeCommentImageUploadAction,
   deleteRecipeCommentAction,
   removeRecipeCommentImagesAction,
-  setRecipeCommentImagesAction,
-  updateRecipeCommentAction,
+  reserveRecipeCommentPublicationAction,
+  finalizeRecipeCommentPublicationAction,
+  updateRecipeCommentWithImagesAction,
 } from "@/app/(public)/recipes/comment-actions";
 
 import {
@@ -947,169 +948,138 @@ export function RecipeCommentsPanel({
 
 
   function handleCreate() {
-    setMessage(
-      null,
-    );
+    setMessage(null);
+    setEmojiPickerTarget(null);
 
+    startTransition(async () => {
 
-    setEmojiPickerTarget(
-      null,
-    );
+      try {
 
+        // Preserve the lightweight text-only publication.
 
-    startTransition(
-      async () => {
-        const result =
-          await addRecipeCommentAction(
+        if (selectedImages.length === 0) {
+
+          const result = await addRecipeCommentAction(
             recipeId,
             newComment,
           );
 
-
-        if (
-          !result.success
-        ) {
-          setMessage({
-            type:
-              "error",
-
-            text:
-              result.message,
-          });
-
-
-          return;
-        }
-
-
-        const commentId =
-          result.commentId;
-
-
-        if (
-          !commentId
-        ) {
-          setMessage({
-            type:
-              "error",
-
-            text:
-              "El comentario se publicó, pero no se pudo obtener su identificador.",
-          });
-
-
-          router.refresh();
-
-
-          return;
-        }
-
-
-        let uploadedPaths:
-          string[] = [];
-
-
-        try {
-          if (
-            selectedImages.length >
-            0
-          ) {
-            uploadedPaths =
-              await uploadCommentImages(
-                commentId,
-                selectedImages,
-              );
-
-
-            const imagesResult =
-              await setRecipeCommentImagesAction(
-                commentId,
-                uploadedPaths,
-              );
-
-
-            if (
-              !imagesResult.success
-            ) {
-              throw new Error(
-                imagesResult.message,
-              );
-            }
+          if (!result.success) {
+            setMessage({
+              type: "error",
+              text: result.message,
+            });
+            return;
           }
 
-        } catch (
-          error
-        ) {
-          console.error(
-            "CREATE RECIPE COMMENT WITH IMAGES ERROR:",
-            error,
-          );
-
-
-          await removeUploadedImages(
-            uploadedPaths,
-          );
-
-
-          const rollbackResult =
-            await deleteRecipeCommentAction(
-              commentId,
-            );
-
-
-          if (
-            !rollbackResult.success
-          ) {
-            console.error(
-              "ROLLBACK RECIPE COMMENT ERROR:",
-              rollbackResult.message,
-            );
-          }
-
+          setNewComment("");
+          clearSelectedImages();
 
           setMessage({
-            type:
-              "error",
-
-            text:
-              "No se pudieron adjuntar las fotos. El comentario no se ha publicado.",
+            type: "success",
+            text: result.message,
           });
 
-
           router.refresh();
-
-
           return;
         }
 
 
-        const publishedWithImages =
-          selectedImages.length >
-          0;
+        // Reserve exact upload paths without creating
+        // a publicly visible comment.
+
+        const reservation =
+          await reserveRecipeCommentPublicationAction(
+            recipeId,
+            newComment,
+            selectedImages.map(
+              (image) => image.file.type,
+            ),
+          );
+
+        if (
+          !reservation.success ||
+          !reservation.commentId ||
+          !reservation.paths ||
+          reservation.paths.length !== selectedImages.length
+        ) {
+          setMessage({
+            type: "error",
+            text: reservation.message,
+          });
+          return;
+        }
 
 
-        setNewComment(
-          "",
-        );
+        const supabase = createClient();
+
+        for (let i = 0; i < selectedImages.length; i++) {
+
+          const file = selectedImages[i].file;
+
+          const { error } = await supabase.storage
+            .from(COMMENT_IMAGES_BUCKET)
+            .upload(reservation.paths[i], file, {
+              cacheControl: "0",
+              contentType: file.type,
+              upsert: false,
+            });
+
+          if (error) {
+            throw error;
+          }
+
+        }
 
 
+        const result =
+          await finalizeRecipeCommentPublicationAction(
+            reservation.commentId,
+          );
+
+        if (!result.success) {
+
+          setMessage({
+            type: "error",
+            text:
+              "No se pudo confirmar la publicación. " +
+              "Comprueba los comentarios antes de volver a intentarlo.",
+          });
+
+          router.refresh();
+          return;
+
+        }
+
+
+        setNewComment("");
         clearSelectedImages();
 
-
         setMessage({
-          type:
-            "success",
-
-          text:
-            publishedWithImages
-              ? "Comentario y fotos publicados."
-              : result.message,
+          type: "success",
+          text: result.message,
         });
 
+        router.refresh();
+
+      } catch (error) {
+
+        console.error(
+          "ATOMIC COMMENT PUBLICATION ERROR:",
+          error,
+        );
+
+        setMessage({
+          type: "error",
+          text:
+            "No se pudo confirmar la publicación. " +
+            "Comprueba los comentarios antes de volver a intentarlo.",
+        });
 
         router.refresh();
-      },
-    );
+
+      }
+    });
   }
 
 
@@ -1162,189 +1132,76 @@ export function RecipeCommentsPanel({
 
 
   function handleUpdate(
-    comment:
-      RecipeComment,
+    comment: RecipeComment,
   ) {
-    setMessage(
-      null,
-    );
+    setMessage(null);
+    setEmojiPickerTarget(null);
 
+    startTransition(async () => {
+      let uploadedPaths: string[] = [];
 
-    setEmojiPickerTarget(
-      null,
-    );
+      try {
 
+        if (editingSelectedImages.length > 0) {
 
-    startTransition(
-      async () => {
-        const originalImagePaths =
-          comment.images.map(
-            (
-              image,
-            ) =>
-              image.path,
+          uploadedPaths = await uploadCommentImages(
+            comment.id,
+            editingSelectedImages,
           );
 
-
-        let uploadedPaths:
-          string[] = [];
-
-
-        try {
-          if (
-            editingSelectedImages.length >
-            0
-          ) {
-            uploadedPaths =
-              await uploadCommentImages(
-                comment.id,
-                editingSelectedImages,
-              );
-
-
-            const nextImagePaths = [
-              ...originalImagePaths,
-              ...uploadedPaths,
-            ];
-
-
-            const imagesResult =
-              await setRecipeCommentImagesAction(
-                comment.id,
-                nextImagePaths,
-              );
-
-
-            if (
-              !imagesResult.success
-            ) {
-              throw new Error(
-                imagesResult.message,
-              );
-            }
-          }
-
-
-          const result =
-            await updateRecipeCommentAction(
-              comment.id,
-              editingBody,
-            );
-
-
-          if (
-            !result.success
-          ) {
-            if (
-              uploadedPaths.length >
-              0
-            ) {
-              await removeUploadedImages(
-                uploadedPaths,
-              );
-
-
-              const rollbackImagesResult =
-                await setRecipeCommentImagesAction(
-                  comment.id,
-                  originalImagePaths,
-                );
-
-
-              if (
-                !rollbackImagesResult.success
-              ) {
-                console.error(
-                  "ROLLBACK RECIPE COMMENT IMAGES ERROR:",
-                  rollbackImagesResult.message,
-                );
-              }
-            }
-
-
-            setMessage({
-              type:
-                "error",
-
-              text:
-                result.message,
-            });
-
-
-            return;
-          }
-
-
-          const updatedWithImages =
-            editingSelectedImages.length >
-            0;
-
-
-          cancelEditing();
-
-
-          setMessage({
-            type:
-              "success",
-
-            text:
-              updatedWithImages
-                ? "Comentario y fotos actualizados."
-                : result.message,
-          });
-
-
-          router.refresh();
-
-        } catch (
-          error
-        ) {
-          console.error(
-            "UPDATE RECIPE COMMENT WITH IMAGES ERROR:",
-            error,
-          );
-
-
-          if (
-            uploadedPaths.length >
-            0
-          ) {
-            await removeUploadedImages(
-              uploadedPaths,
-            );
-
-
-            const rollbackImagesResult =
-              await setRecipeCommentImagesAction(
-                comment.id,
-                originalImagePaths,
-              );
-
-
-            if (
-              !rollbackImagesResult.success
-            ) {
-              console.error(
-                "ROLLBACK RECIPE COMMENT IMAGES ERROR:",
-                rollbackImagesResult.message,
-              );
-            }
-          }
-
-
-          setMessage({
-            type:
-              "error",
-
-            text:
-              "No se pudieron actualizar el comentario y sus fotos.",
-          });
-
-
-          router.refresh();
         }
-      },
-    );
+
+        const result =
+          await updateRecipeCommentWithImagesAction(
+            comment.id,
+            editingBody,
+            uploadedPaths,
+          );
+
+        if (!result.success) {
+
+          // Do not delete uploaded files or restore an old
+          // browser snapshot after an uncertain RPC result.
+          // The database transaction is authoritative.
+          // Unattached uploads require orphan reconciliation.
+
+          setMessage({
+            type: "error",
+            text: result.message,
+          });
+
+          router.refresh();
+
+          return;
+        }
+
+        cancelEditing();
+
+        setMessage({
+          type: "success",
+          text: result.message,
+        });
+
+        router.refresh();
+
+      } catch (error) {
+
+        console.error(
+          "UPDATE RECIPE COMMENT WITH IMAGES ERROR:",
+          error,
+        );
+
+        setMessage({
+          type: "error",
+          text:
+            "No se pudo confirmar la actualización. " +
+            "Comprueba el comentario antes de volver a intentarlo.",
+        });
+
+        router.refresh();
+
+      }
+    });
   }
 
 

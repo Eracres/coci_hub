@@ -2,12 +2,14 @@ import {
   createClient,
 } from "@/lib/supabase/server";
 
+import {
+  buildCommentImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
 
 const RECIPE_COMMENT_IMAGES_BUCKET =
   "recipe-comment-images";
 
-const COMMENT_IMAGE_URL_TTL_SECONDS =
-  60 * 60;
 
 
 export type AdminRecipeCommentImage = {
@@ -165,75 +167,6 @@ export async function getAdminRecipeComments():
     ) as AdminRecipeCommentRow[];
 
 
-  const imagePaths =
-    Array.from(
-      new Set(
-        rows.flatMap(
-          (
-            row,
-          ) =>
-            row.image_paths ??
-            [],
-        ),
-      ),
-    );
-
-
-  const signedUrlByPath =
-    new Map<
-      string,
-      string
-    >();
-
-
-  if (
-    imagePaths.length >
-    0
-  ) {
-    const {
-      data:
-        signedImages,
-
-      error:
-        signedImagesError,
-    } =
-      await supabase.storage
-        .from(
-          RECIPE_COMMENT_IMAGES_BUCKET,
-        )
-        .createSignedUrls(
-          imagePaths,
-          COMMENT_IMAGE_URL_TTL_SECONDS,
-        );
-
-
-    if (
-      signedImagesError
-    ) {
-      console.error(
-        "GET ADMIN RECIPE COMMENT IMAGE URLS ERROR:",
-        signedImagesError,
-      );
-    } else {
-      signedImages?.forEach(
-        (
-          image,
-        ) => {
-          if (
-            image.path &&
-            image.signedUrl
-          ) {
-            signedUrlByPath.set(
-              image.path,
-              image.signedUrl,
-            );
-          }
-        },
-      );
-    }
-  }
-
-
   return rows.map(
     (
       row,
@@ -272,9 +205,7 @@ export async function getAdminRecipeComments():
               path,
             ) => {
               const url =
-                signedUrlByPath.get(
-                  path,
-                );
+                buildCommentImageUrl(path);
 
 
               if (

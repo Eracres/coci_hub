@@ -264,6 +264,11 @@ export async function handleRecipeImageRequest(
 
   dependencies: RecipeImageDeliveryDependencies,
 
+  options: {
+    validatePath?: (path: unknown) => path is string;
+    recheckAuthorization?: boolean;
+  } = {},
+
 ): Promise<Response> {
 
   /* =======================================================
@@ -302,7 +307,7 @@ export async function handleRecipeImageRequest(
 
     paths.length !== 1
 
-    || !isValidRecipeImagePath(paths[0])
+    || !(options.validatePath ?? isValidRecipeImagePath)(paths[0])
 
   ) {
 
@@ -388,6 +393,13 @@ export async function handleRecipeImageRequest(
        5. RETURN IMAGE WITHOUT SHARED CACHE
     ===================================================== */
 
+    if (
+      options.recheckAuthorization &&
+      await dependencies.authorize(path) !== true
+    ) {
+      return errorResponse(404);
+    }
+
     return new Response(buffer, {
 
       status: 200,
@@ -417,5 +429,39 @@ export async function handleRecipeImageRequest(
     return errorResponse(503);
 
   }
+
+}
+
+/* =========================================================
+   COMMUNITY COMMENT IMAGE PATHS
+========================================================= */
+
+export const COMMENT_IMAGE_ENDPOINT =
+  "/api/comment-images";
+
+const COMMENT_IMAGE_PATH_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/;
+
+export function isValidCommentImagePath(
+  path: unknown,
+): path is string {
+
+  return (
+    typeof path === "string" &&
+    path === path.trim() &&
+    COMMENT_IMAGE_PATH_PATTERN.test(path)
+  );
+
+}
+
+export function buildCommentImageUrl(
+  path: unknown,
+): string | null {
+
+  if (!isValidCommentImagePath(path)) {
+    return null;
+  }
+
+  return `${COMMENT_IMAGE_ENDPOINT}?${new URLSearchParams({ path })}`;
 
 }

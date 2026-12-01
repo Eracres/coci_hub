@@ -11,6 +11,9 @@ import {
   removeRecipeCommentImages,
   setRecipeCommentImages,
   updateRecipeComment,
+  updateRecipeCommentWithImages,
+  reserveRecipeCommentPublication,
+  finalizeRecipeCommentPublication,
 } from "@/services/recipes/recipe-comment-service";
 
 
@@ -603,5 +606,194 @@ export async function deleteRecipeCommentAction(
           error,
         ),
     };
+  }
+}
+
+/* =========================================================
+   ATOMIC COMMENT UPDATE
+========================================================= */
+
+export async function updateRecipeCommentWithImagesAction(
+  commentId: string,
+  body: string,
+  addedImagePaths: string[],
+): Promise<RecipeCommentActionResult> {
+
+  if (
+    typeof commentId !== "string" ||
+    !commentId.trim() ||
+    typeof body !== "string" ||
+    !Array.isArray(addedImagePaths) ||
+    addedImagePaths.length > 3 ||
+    addedImagePaths.some(
+      (path) =>
+        typeof path !== "string" ||
+        !path.trim(),
+    )
+  ) {
+    return {
+      success: false,
+      message: "Los datos enviados no son válidos.",
+    };
+  }
+
+  const normalizedBody = normalizeCommentBody(body);
+
+  const validationError =
+    validateCommentBody(normalizedBody);
+
+  if (validationError) {
+    return {
+      success: false,
+      message: validationError,
+    };
+  }
+
+  const paths = addedImagePaths.map(
+    (path) => path.trim(),
+  );
+
+  if (new Set(paths).size !== paths.length) {
+    return {
+      success: false,
+      message: "Hay imágenes duplicadas.",
+    };
+  }
+
+  try {
+
+    await updateRecipeCommentWithImages(
+      commentId.trim(),
+      normalizedBody,
+      paths,
+    );
+
+    return {
+      success: true,
+      message: paths.length > 0
+        ? "Comentario y fotos actualizados."
+        : "Comentario actualizado.",
+    };
+
+  } catch (error) {
+
+    console.error(
+      "ATOMIC RECIPE COMMENT UPDATE ERROR:",
+      error,
+    );
+
+    return {
+      success: false,
+      message: getCommentErrorMessage(error),
+    };
+
+  }
+}
+
+
+/* =========================================================
+   PREPARE ATOMIC COMMENT PUBLICATION
+========================================================= */
+
+export async function reserveRecipeCommentPublicationAction(
+  recipeId: string,
+  body: string,
+  mimeTypes: string[],
+): Promise<RecipeCommentActionResult & {
+  paths?: string[];
+}> {
+
+  if (
+    typeof recipeId !== "string" ||
+    typeof body !== "string" ||
+    !Array.isArray(mimeTypes) ||
+    mimeTypes.length < 1 ||
+    mimeTypes.length > 3 ||
+    mimeTypes.some(
+      (type) => !ALLOWED_IMAGE_TYPES.has(type),
+    )
+  ) {
+    return {
+      success: false,
+      message: "Los datos enviados no son válidos.",
+    };
+  }
+
+  const normalizedBody = normalizeCommentBody(body);
+
+  const validationError =
+    validateCommentBody(normalizedBody);
+
+  if (validationError) {
+    return {
+      success: false,
+      message: validationError,
+    };
+  }
+
+  const extensions = mimeTypes.map(
+    (type) => type === "image/jpeg"
+      ? "jpg"
+      : type === "image/png"
+        ? "png"
+        : "webp",
+  );
+
+  try {
+
+    const reservation =
+      await reserveRecipeCommentPublication(
+        recipeId,
+        normalizedBody,
+        extensions,
+      );
+
+    return {
+      success: true,
+      message: "Publicación preparada.",
+      ...reservation,
+    };
+
+  } catch (error) {
+
+    return {
+      success: false,
+      message: errorHasCode(error, "PT429")
+        ? "Tienes demasiadas publicaciones pendientes. Inténtalo más tarde."
+        : getCommentErrorMessage(error),
+    };
+
+  }
+}
+
+
+export async function finalizeRecipeCommentPublicationAction(
+  commentId: string,
+): Promise<RecipeCommentActionResult> {
+
+  if (typeof commentId !== "string" || !commentId.trim()) {
+    return {
+      success: false,
+      message: "La publicación no es válida.",
+    };
+  }
+
+  try {
+
+    await finalizeRecipeCommentPublication(commentId);
+
+    return {
+      success: true,
+      message: "Comentario y fotos publicados.",
+      commentId,
+    };
+
+  } catch (error) {
+
+    return {
+      success: false,
+      message: getCommentErrorMessage(error),
+    };
+
   }
 }

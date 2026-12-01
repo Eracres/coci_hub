@@ -2,12 +2,14 @@ import {
   createClient,
 } from "@/lib/supabase/server";
 
+import {
+  buildCommentImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
 
 const RECIPE_COMMENT_IMAGES_BUCKET =
   "recipe-comment-images";
 
-const COMMENT_IMAGE_URL_TTL_SECONDS =
-  60 * 60;
 
 
 export type RecipeCommentImage = {
@@ -181,74 +183,6 @@ export async function getRecipeComments(
     ) as RecipeCommentRow[];
 
 
-  const imagePaths =
-    Array.from(
-      new Set(
-        rows.flatMap(
-          (
-            row,
-          ) =>
-            row.image_paths ??
-            [],
-        ),
-      ),
-    );
-
-
-  const signedUrlByPath =
-    new Map<
-      string,
-      string
-    >();
-
-
-  if (
-    imagePaths.length >
-    0
-  ) {
-    const {
-      data:
-        signedImages,
-      error:
-        signedImagesError,
-    } =
-      await supabase.storage
-        .from(
-          RECIPE_COMMENT_IMAGES_BUCKET,
-        )
-        .createSignedUrls(
-          imagePaths,
-          COMMENT_IMAGE_URL_TTL_SECONDS,
-        );
-
-
-    if (
-      signedImagesError
-    ) {
-      console.error(
-        "GET RECIPE COMMENT IMAGE URLS ERROR:",
-        signedImagesError,
-      );
-    } else {
-      signedImages?.forEach(
-        (
-          image,
-        ) => {
-          if (
-            image.path &&
-            image.signedUrl
-          ) {
-            signedUrlByPath.set(
-              image.path,
-              image.signedUrl,
-            );
-          }
-        },
-      );
-    }
-  }
-
-
   return {
     comments:
       rows.map(
@@ -280,9 +214,7 @@ export async function getRecipeComments(
                   path,
                 ) => {
                   const url =
-                    signedUrlByPath.get(
-                      path,
-                    );
+                    buildCommentImageUrl(path);
 
 
                   if (
@@ -609,5 +541,100 @@ export async function deleteRecipeComment(
     error
   ) {
     throw error;
+  }
+}
+
+/* =========================================================
+   ATOMIC COMMENT UPDATE
+========================================================= */
+
+export async function updateRecipeCommentWithImages(
+  commentId: string,
+  body: string,
+  addedImagePaths: string[],
+) {
+  const supabase = await createClient();
+
+  const { error } = await supabase.rpc(
+    "update_recipe_comment_with_images",
+    {
+      p_comment_id: commentId,
+      p_body: body,
+      p_added_image_paths: addedImagePaths,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+}
+
+
+/* =========================================================
+   ATOMIC COMMENT PUBLICATION
+========================================================= */
+
+export async function reserveRecipeCommentPublication(
+  recipeId: string,
+  body: string,
+  extensions: string[],
+): Promise<{
+  commentId: string;
+  paths: string[];
+}> {
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "reserve_recipe_comment_publication",
+    {
+      p_recipe_id: recipeId,
+      p_body: body,
+      p_extensions: extensions,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  if (
+    !data ||
+    typeof data.commentId !== "string" ||
+    !Array.isArray(data.paths) ||
+    data.paths.length !== extensions.length ||
+    data.paths.some(
+      (path: unknown) => typeof path !== "string",
+    )
+  ) {
+    throw new Error("Invalid publication reservation");
+  }
+
+  return {
+    commentId: data.commentId,
+    paths: data.paths,
+  };
+}
+
+
+export async function finalizeRecipeCommentPublication(
+  commentId: string,
+): Promise<void> {
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "finalize_recipe_comment_publication",
+    {
+      p_comment_id: commentId,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  if (data !== commentId) {
+    throw new Error("Publication could not be confirmed");
   }
 }

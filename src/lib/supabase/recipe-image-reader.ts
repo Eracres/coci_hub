@@ -13,6 +13,7 @@ import {
 
 import {
   isValidRecipeImagePath,
+  isValidCommentImagePath,
 } from "@/lib/recipes/recipe-image-delivery";
 
 
@@ -23,7 +24,6 @@ import {
 ========================================================= */
 
 const READER_ROLE = "cocihub_image_reader";
-const BUCKET = "recipe-images";
 
 const REFRESH_MARGIN_SECONDS = 90;
 
@@ -314,6 +314,33 @@ export async function downloadRecipeImage(
     throw new Error("Invalid recipe image path.");
   }
 
+  return downloadImageFromBucket(
+    "recipe-images",
+    path,
+  );
+
+}
+
+export async function downloadCommentImage(
+  path: string,
+): Promise<Blob> {
+
+  if (!isValidCommentImagePath(path)) {
+    throw new Error("Invalid comment image path.");
+  }
+
+  return downloadImageFromBucket(
+    "recipe-comment-images",
+    path,
+  );
+
+}
+
+async function downloadImageFromBucket(
+  bucket: "recipe-images" | "recipe-comment-images",
+  path: string,
+): Promise<Blob> {
+
   const config = getConfiguration();
 
   const session = await getReaderSession();
@@ -339,7 +366,7 @@ export async function downloadRecipeImage(
 
   const { data, error } = await client.storage
 
-    .from(BUCKET)
+    .from(bucket)
 
     .download(
 

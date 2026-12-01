@@ -8,32 +8,13 @@ import {
   createClient,
 } from "@/lib/supabase/server";
 
+import {
+  foodCatalogSchema,
+  type FoodCatalogInput,
+} from "@/schemas/food-catalog-schema";
 
-export type SaveFoodCatalogItemInput = {
-  foodItemId:
-    string | null;
 
-  name:
-    string;
-
-  slug:
-    string;
-
-  aliases:
-    string[];
-
-  keywords:
-    string[];
-
-  allergenIds:
-    string[];
-
-  isActive:
-    boolean;
-
-  markAllergensReviewed:
-    boolean;
-};
+export type SaveFoodCatalogItemInput = FoodCatalogInput;
 
 
 export type SaveFoodCatalogItemResult =
@@ -237,6 +218,21 @@ export async function saveFoodCatalogItemAction(
   input:
     SaveFoodCatalogItemInput,
 ): Promise<SaveFoodCatalogItemResult> {
+
+  const validation =
+    foodCatalogSchema.safeParse(input);
+
+  if (!validation.success) {
+    return {
+      success: false,
+      message:
+        validation.error.issues[0]?.message ??
+        "Los datos del alimento no son válidos.",
+    };
+  }
+
+  input = validation.data;
+
   const name =
     input.name.trim();
 

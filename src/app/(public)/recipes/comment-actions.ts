@@ -39,8 +39,6 @@ export type RecipeCommentImageUploadActionResult = {
   path?:
     string;
 
-  token?:
-    string;
 };
 
 
@@ -117,6 +115,14 @@ function getCommentErrorMessage(
     return "Los datos enviados no son válidos.";
   }
 
+
+  if (errorHasCode(error, "PT429")) {
+    return "Demasiadas subidas pendientes. Espera a que caduquen antes de volver a intentarlo.";
+  }
+
+  if (errorHasCode(error, "PZC05")) {
+    return "La reserva de la foto ha caducado o no es válida. Vuelve a seleccionar la imagen.";
+  }
 
   return "No se pudo completar la operación.";
 }
@@ -199,7 +205,7 @@ export async function addRecipeCommentAction(
 
 
 /* =========================================================
-   CREATE SIGNED IMAGE UPLOAD
+   RESERVE EDIT IMAGE UPLOAD
 ========================================================= */
 
 export async function createRecipeCommentImageUploadAction(
@@ -259,8 +265,6 @@ export async function createRecipeCommentImageUploadAction(
       path:
         upload.path,
 
-      token:
-        upload.token,
     };
 
   } catch (

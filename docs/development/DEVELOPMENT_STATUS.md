@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: c0bd02a
-Registered acceptance tests: 179/179
+Previous verified technical commit: 1ad12f8
+Registered acceptance tests: 200/200
 
 ## Cleanup processor implementation
 
@@ -27,7 +27,7 @@ Registered acceptance tests: 179/179
 |---|---|---|
 | A | Persistent cleanup queue | Consolidated: 18/18 |
 | B | Claim, completion and retries | Consolidated: 18/18 |
-| C | References and concurrency protection | In progress: C.1 validated |
+| C | References and concurrency protection | In progress: C.1 consolidated; C.2 validated; C.3 next |
 | D | Technical client and processor | Pending |
 | E | Protected internal endpoint | Pending |
 | F | Orphan reconciliation | Pending |
@@ -48,7 +48,7 @@ Registered acceptance tests: 179/179
 | 07 | Image and task inventory | Complete |
 | 08 | Definitive processor design | In progress |
 | 09 | Secure task claiming | SQL validated; concurrent sessions pending |
-| 10 | Reference and concurrency protection | C.1 validated; C.2 and C.3 pending |
+| 10 | Reference and concurrency protection | C.1/C.2 validated; C.3 pending |
 | 11 | Storage integration | Pending |
 | 12 | Retries and idempotency | SQL retries validated; Storage pending |
 | 13 | Orphan reconciliation | Pending |
@@ -166,3 +166,31 @@ sessions and worker authorization validation.
 Physical cleanup remains disabled.
 
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
+
+## Phase C.2 - Validated
+
+Migration: 20261202063820_reserve_comment_edit_image_uploads.sql
+
+- New private edit reservation and upload cutover tables, RLS enabled.
+- Reservation RPC: public.reserve_recipe_comment_edit_image(uuid, text).
+- Authenticated exact-path uploads; 20-minute validity; maximum 9 active
+  edit reservations per comment, with a maximum of 3 attached images.
+- Consumption trigger and extended cleanup admission guard.
+- Signed upload and upload-update operations excluded from the ordinary policy.
+- Edit upload service, action and UI adapted; failed upload cleanup deferred.
+- SQL tests: 18/18; manual functional tests: 3/3; accumulated: 200/200.
+- Post-SQL rollback: 5 intact pending tasks, 13 path guards, 8 attached
+  images, 8 Storage metadata rows, no reservations, no missing/queued references.
+- Cutover: 2026-12-02T06:48:03.792593Z.
+- Minimum legacy quarantine deadline: 2026-12-02T08:48:03.792593Z.
+
+The rollback inventory predates the functional tests. Keep the new test
+comment and its two photographs. Re-inventory before C.3; do not assume
+current counts or delete existing fixtures to restore historical counts.
+
+Next: C.3 - Independent concurrent sessions and worker validation.
+The worker remains disabled; physical deletion is not authorized.
+The commit containing this record is the new baseline only after the
+build, push and remote-hash verification succeed.
+
+<!-- PHASE-C2-VALIDATED: 2026-12-02 -->

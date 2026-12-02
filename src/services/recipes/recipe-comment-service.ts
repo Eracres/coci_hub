@@ -25,8 +25,6 @@ export type RecipeCommentImageUpload = {
   path:
     string;
 
-  token:
-    string;
 };
 
 
@@ -299,101 +297,28 @@ export async function addRecipeComment(
 
 
 /* =========================================================
-   CREATE SIGNED IMAGE UPLOAD
+   RESERVE EDIT IMAGE UPLOAD
 ========================================================= */
 
 export async function createRecipeCommentImageUpload(
-  commentId:
-    string,
-
-  mimeType:
-    string,
+  commentId: string,
+  mimeType: string,
 ): Promise<RecipeCommentImageUpload> {
-  const extension =
-    getImageExtension(
-      mimeType,
-    );
-
-
-  if (
-    !extension
-  ) {
-    throw new Error(
-      "Invalid image type",
-    );
+  const extension = getImageExtension(mimeType);
+  if (!extension) {
+    throw new Error("Invalid image type");
   }
 
-
-  const supabase =
-    await createClient();
-
-
-  const {
-    data:
-      claimsData,
-
-    error:
-      claimsError,
-  } =
-    await supabase.auth.getClaims();
-
-
-  const userId =
-    claimsData
-      ?.claims
-      ?.sub;
-
-
-  if (
-    claimsError ||
-    !userId
-  ) {
-    throw new Error(
-      "Not authenticated",
-    );
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc(
+    "reserve_recipe_comment_edit_image",
+    { p_comment_id: commentId, p_extension: extension },
+  );
+  if (error) throw error;
+  if (typeof data !== "string" || !data) {
+    throw new Error("Invalid edit image reservation");
   }
-
-
-  const imagePath =
-    `${userId}/${commentId}/${crypto.randomUUID()}.${extension}`;
-
-
-  const {
-    data,
-    error,
-  } =
-    await supabase.storage
-      .from(
-        RECIPE_COMMENT_IMAGES_BUCKET,
-      )
-      .createSignedUploadUrl(
-        imagePath,
-      );
-
-
-  if (
-    error
-  ) {
-    throw error;
-  }
-
-
-  if (
-    !data?.token
-  ) {
-    throw new Error(
-      "Signed upload token was not returned",
-    );
-  }
-
-
-  return {
-    path:
-      imagePath,
-
-    token:
-      data.token,
-  };
+  return { path: data };
 }
 
 

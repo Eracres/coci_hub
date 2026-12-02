@@ -144,3 +144,30 @@ Editing uploads and late signed uploads require Phase C.2.
 Worker authorization and concurrency require Phase C.3.
 
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
+
+## TD-012 - Reserved authenticated edit uploads
+
+Status: Implemented, sequential SQL and manual functional regression validated.
+
+Replace signed edit uploads with authenticated non-upsert uploads using
+server-generated paths reserved in PostgreSQL. Reuse path guards; consume
+new edit reservations in the attachment transaction. Retain consumed and
+expired reservation evidence; abandoned reservations require reconciliation.
+
+20-minute reservation lifetime; 9 active reservations per comment; 3
+attached images maximum. No direct removal on partial edit upload failure.
+
+## TD-013 - Legacy signed upload transition
+
+Status: Policy and minimum deadline installed; external behavior pending.
+
+Cutover: 2026-12-02T06:48:03.792593Z.
+Minimum legacy quarantine: 2026-12-02T08:48:03.792593Z.
+
+Exclude signing, signed upload and upload-update operations for ordinary
+roles in the comment-image bucket. Do not equate elapsed time or a policy
+inspection with proof of token revocation or absence of in-flight uploads.
+Keep cleanup disabled until concurrency, late uploads, worker authorization,
+reconciliation and service/deletion safeguards are validated.
+
+<!-- PHASE-C2-VALIDATED: 2026-12-02 -->

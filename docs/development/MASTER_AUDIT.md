@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | Phase C.1 validated: 12/12 |
+| 11 | Cleanup and reconciliation processor | In progress: C.2 validated (21/21) |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -109,3 +109,25 @@ protection and real concurrency tests.
 CLN-08 through CLN-11 remain open.
 
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
+
+## Cleanup processor - Phase C.2
+
+Validation date: 2026-12-02.
+
+- C.1 consolidated at 1ad12f8.
+- Persistent edit upload reservations and atomic reservation consumption implemented.
+- New edit uploads use authenticated Storage upload with upsert disabled.
+- Signed upload operations excluded from the ordinary comment-image policy.
+- Partial or uncertain edit uploads no longer trigger direct deletion.
+- SQL acceptance tests: 18/18 (CLN-C13 through CLN-C30).
+- Manual functional regression: 3/3 (CLN-C31 through CLN-C33), owner-confirmed checklist.
+- Post-SQL rollback integrity: 9/9 indicators, before functional fixtures.
+
+CLN-10 is partially addressed: edit upload failures no longer cause direct
+Storage deletion; abandoned upload reconciliation remains pending.
+CLN-12 is partially addressed: persistent reservations protect edit paths,
+but concurrent sessions and late/in-flight uploads remain unverified.
+CLN-08, CLN-09 and CLN-11 remain open. No worker activation.
+Do not treat the minimum legacy-token quarantine as proof of revocation.
+
+<!-- PHASE-C2-VALIDATED: 2026-12-02 -->

@@ -852,98 +852,38 @@ export function RecipeCommentsPanel({
 
 
   async function uploadCommentImages(
-    commentId:
-      string,
-
-    images:
-      SelectedCommentImage[],
+    commentId: string,
+    images: SelectedCommentImage[],
   ) {
-    if (
-      images.length ===
-      0
-    ) {
-      return [] as string[];
-    }
+    if (images.length === 0) return [] as string[];
 
+    const supabase = createClient();
+    const uploadedPaths: string[] = [];
 
-    const supabase =
-      createClient();
-
-
-    const uploadedPaths:
-      string[] = [];
-
-
-    try {
-      for (
-        const selectedImage
-        of images
-      ) {
-        const signedUpload =
-          await createRecipeCommentImageUploadAction(
-            commentId,
-            selectedImage.file.type,
-          );
-
-
-        if (
-          !signedUpload.success ||
-          !signedUpload.path ||
-          !signedUpload.token
-        ) {
-          throw new Error(
-            signedUpload.message,
-          );
-        }
-
-
-        const {
-          error:
-            uploadError,
-        } =
-          await supabase.storage
-            .from(
-              COMMENT_IMAGES_BUCKET,
-            )
-            .uploadToSignedUrl(
-              signedUpload.path,
-              signedUpload.token,
-              selectedImage.file,
-              {
-                cacheControl:
-                  "3600",
-
-                contentType:
-                  selectedImage.file.type,
-              },
-            );
-
-
-        if (
-          uploadError
-        ) {
-          throw uploadError;
-        }
-
-
-        uploadedPaths.push(
-          signedUpload.path,
-        );
+    for (const selectedImage of images) {
+      const reservation = await createRecipeCommentImageUploadAction(
+        commentId,
+        selectedImage.file.type,
+      );
+      if (!reservation.success || !reservation.path) {
+        throw new Error(reservation.message);
       }
 
+      const { error: uploadError } = await supabase.storage
+        .from(COMMENT_IMAGES_BUCKET)
+        .upload(reservation.path, selectedImage.file, {
+          cacheControl: "0",
+          contentType: selectedImage.file.type,
+          upsert: false,
+        });
 
-      return uploadedPaths;
-
-    } catch (
-      error
-    ) {
-      await removeUploadedImages(
-        uploadedPaths,
-      );
-
-
-      throw error;
+      if (uploadError) throw uploadError;
+      uploadedPaths.push(reservation.path);
     }
+
+    // Do not delete files after partial or uncertain uploads.
+    // Unconsumed reservations expire and are reconciled by the cleanup worker.
+    return uploadedPaths;
   }
 
 

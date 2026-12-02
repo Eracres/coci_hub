@@ -11,7 +11,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase A | 18 | 18 |
 | Cleanup phase B | 18 | 18 |
 | Cleanup phase C.1 | 12 | 12 |
-| Total | 179 | 179 |
+| Cleanup phase C.2 SQL | 18 | 18 |
+| Cleanup phase C.2 functional | 3 | 3 |
+| Total | 200 | 200 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -147,3 +149,42 @@ Limitations:
 - Storage integrity refers to metadata and references.
 
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
+
+## CLN-C13 to CLN-C33 - Phase C.2
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-C13 | Reject reservation without authentication | PASS |
+| CLN-C14 | Reject reservation by another user | PASS |
+| CLN-C15 | Reject invalid extension | PASS |
+| CLN-C16 | Generate valid edit reservation | PASS |
+| CLN-C17 | Authorize exact reserved upload (SQL predicate) | PASS |
+| CLN-C18 | Reject upload by another user (SQL predicate) | PASS |
+| CLN-C19 | Reject upload without reservation (SQL predicate) | PASS |
+| CLN-C20 | Protect active edit reservation from queue admission | PASS |
+| CLN-C21 | Reject expired reservation upload and attachment | PASS |
+| CLN-C22 | Protect expired and retired path | PASS |
+| CLN-C23 | Reject attachment without reservation | PASS |
+| CLN-C24 | Consume valid reservation transactionally (trigger) | PASS |
+| CLN-C25 | Block upload after consumption and preserve enqueue trigger | PASS |
+| CLN-C26 | Preserve publication reservation authorization | PASS |
+| CLN-C27 | RLS and effective privileges | PASS |
+| CLN-C28 | Storage policy and minimum cutover deadline | PASS |
+| CLN-C29 | Limit active edit reservations | PASS |
+| CLN-C30 | Preserve original inventory | PASS |
+| CLN-C31 | Publish comment with one image (manual) | PASS |
+| CLN-C32 | Edit comment and add a second image (manual) | PASS |
+| CLN-C33 | Edit text while preserving both images (manual) | PASS |
+
+Evidence: COCIHUB - CLEANUP PHASE C.2, PZ002 intentional rollback,
+18/18 SQL results; post-rollback audit_cleanup_phase_c2; and the project
+owner's three checked functional tests.
+
+SQL: 18/18. Manual functional regression: 3/3. Total: 21/21.
+Accumulated: 200/200. Migration: 20261202063820_reserve_comment_edit_image_uploads.sql.
+
+SQL predicate and trigger tests do not establish independent SDK denial,
+real concurrency, old signed-token rejection or binary deletion safety.
+Post-functional inventory still requires a fresh read-only check.
+
+<!-- PHASE-C2-VALIDATED: 2026-12-02 -->

@@ -1,56 +1,55 @@
 # CociHub - Latest Continuity Record
 
-Updated: 2026-12-02T03:43:37.027204+00:00
+Updated: 2026-12-02.
 
 ## Current state
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
-Previous verified commit: c0bd02a
-Accumulated acceptance tests: 179/179
+Previous verified commit: 1ad12f8
+Accumulated acceptance tests: 200/200
 
 Phase A: consolidated.
 Phase B: consolidated.
-Phase C.1: SQL validated, 12/12.
+Phase C.1: consolidated (12/12).
+Phase C.2: SQL and manual functional regression validated (21/21).
+Migration: 20261202063820_reserve_comment_edit_image_uploads.sql
 
-Migration: 20261202034016_add_comment_image_path_guards.sql
-
-The commit containing this record and the migration
-becomes the new baseline after successful build, push
-and local/remote hash verification.
-
-Verify it using Git rather than a self-referencing hash.
+After successful build, push and local/remote hash comparison, the commit
+containing this document is the new consolidated baseline. Verify with Git.
 
 ## Next action
 
-Phase C.2 - Editing upload reservations and late uploads.
+Phase C.3 - Independent concurrent sessions and worker validation.
 
-Implement persistent authorization for editing upload paths.
-Coordinate these reservations with path guards and cleanup.
-Review signed upload token lifetime and replay behavior.
-Preserve existing atomic publication and editing flows.
-
-Then execute Phase C.3:
-independent concurrent sessions and worker validation.
+1. Read the current inventory, including consumed/expired edit reservations,
+   guarded paths and the functional test comment with two images.
+2. Test independent concurrent claims and stale tokens for both completion
+   and failure, plus association/reservation versus cleanup admission.
+3. Design and test worker pre-deletion eligibility and completion safeguards;
+   no external deletion yet. Coordinate with C.1 and C.2 path protections.
+4. Check late/in-flight upload behavior. Do not claim that historical signed
+   tokens were exercised if no suitable pre-cutover token is available.
+   Reconciliation of late-arriving objects must remain part of the design.
+5. Record results; preserve existing fixtures and avoid broad resets.
 
 ## Safety boundary
 
-Five cleanup tasks remain pending.
-Eight attached images remain.
-Thirteen paths are registered for coordination.
+The last pre-functional snapshot was 5 pending tasks, 13 guarded paths and
+8 attached images/Storage metadata objects. The three functional checks
+were subsequently marked passed by the owner; fresh counts are pending.
+Do not delete the new test comment or its images.
 
-No automatic physical cleanup is active.
+No automatic physical cleanup is active. The minimum quarantine deadline
+is 2026-12-02T08:48:03.792593Z, not evidence of revocation or completion of
+in-flight uploads. Direct owner/admin deletion remains pending G/H.
 
-Do not activate cleanup before C.2, C.3, service adaptation
-and direct deletion protection are validated.
-
-Read the master prompt and all five development documents.
-Use the latest verified evidence, not historical snapshots.
+Read the master prompt and all five development documents. Preserve the
+historical test registry and distinguish verified results from proposals.
 
 ---
 
 ## Historical continuity records
-
 <!-- Initialized: 2026-12-02T02:25:31.562005+00:00
 Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 
@@ -187,3 +186,5 @@ and their runtime tests are complete.
 <!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->
 
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
+
+<!-- PHASE-C2-VALIDATED: 2026-12-02 -->

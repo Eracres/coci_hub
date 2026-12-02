@@ -6,46 +6,67 @@ Updated: 2026-12-02.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
-Previous verified commit: 1ad12f8
-Accumulated acceptance tests: 200/200
+Previous verified commit: b3f28bb
+Accumulated acceptance tests: 218/218
 
 Phase A: consolidated.
 Phase B: consolidated.
 Phase C.1: consolidated (12/12).
-Phase C.2: SQL and manual functional regression validated (21/21).
-Migration: 20261202063820_reserve_comment_edit_image_uploads.sql
+Phase C.2: consolidated (21/21).
+Phase C.3: SQL and concurrency validated (18/18).
 
-After successful build, push and local/remote hash comparison, the commit
-containing this document is the new consolidated baseline. Verify with Git.
+Latest migration:
+20261202224939_authorize_comment_image_cleanup.sql
+
+The commit containing this record becomes the new baseline
+after successful build, push and remote-hash verification.
 
 ## Next action
 
-Phase C.3 - Independent concurrent sessions and worker validation.
+Phase D - Technical client and cleanup processor.
 
-1. Read the current inventory, including consumed/expired edit reservations,
-   guarded paths and the functional test comment with two images.
-2. Test independent concurrent claims and stale tokens for both completion
-   and failure, plus association/reservation versus cleanup admission.
-3. Design and test worker pre-deletion eligibility and completion safeguards;
-   no external deletion yet. Coordinate with C.1 and C.2 path protections.
-4. Check late/in-flight upload behavior. Do not claim that historical signed
-   tokens were exercised if no suitable pre-cutover token is available.
-   Reconciliation of late-arriving objects must remain part of the design.
-5. Record results; preserve existing fixtures and avoid broad resets.
+Reuse existing notification worker architectural patterns.
+Implement an isolated cleanup identity and minimum permissions.
+Process one reserved task using its current lease token.
+Authorize before external deletion.
+Verify Storage results before completion.
+Handle uncertain results and bounded retries.
 
-## Safety boundary
+Do not enable the worker yet.
 
-The last pre-functional snapshot was 5 pending tasks, 13 guarded paths and
-8 attached images/Storage metadata objects. The three functional checks
-were subsequently marked passed by the owner; fresh counts are pending.
-Do not delete the new test comment or its images.
+## Outstanding safeguards
 
-No automatic physical cleanup is active. The minimum quarantine deadline
-is 2026-12-02T08:48:03.792593Z, not evidence of revocation or completion of
-in-flight uploads. Direct owner/admin deletion remains pending G/H.
+- Integrated physical Storage tests.
+- Late and in-flight upload reconciliation.
+- Historical signed-token behavior where testable.
+- Completion rejection when Storage metadata remains.
+- Community service adaptation (G).
+- Direct deletion protection (H).
+- Final security and regression validation (I).
 
-Read the master prompt and all five development documents. Preserve the
-historical test registry and distinguish verified results from proposals.
+## Latest inventory
+
+5 pending cleanup tasks.
+15 guarded paths.
+4 comments.
+10 attached images and 10 Storage metadata objects.
+1 edit reservation, none active.
+0 publication reservations.
+No missing or queued attached image references.
+
+Seven audited relations retained identical row digests.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 in TECHNICAL_DECISIONS.md for PostgreSQL and SSL setup.
+
+All scripts must be delivered directly as copyable code blocks
+unless the project owner explicitly requests a downloadable file.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
 
 ---
 
@@ -188,3 +209,5 @@ and their runtime tests are complete.
 <!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->
 
 <!-- PHASE-C2-VALIDATED: 2026-12-02 -->
+
+<!-- PHASE-C3-VALIDATED: 2026-12-02 -->

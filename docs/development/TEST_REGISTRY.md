@@ -13,7 +13,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase C.1 | 12 | 12 |
 | Cleanup phase C.2 SQL | 18 | 18 |
 | Cleanup phase C.2 functional | 3 | 3 |
-| Total | 200 | 200 |
+| Cleanup phase C.3 concurrent rollback | 8 | 8 |
+| Cleanup phase C.3 final | 10 | 10 |
+| Total | 218 | 218 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -188,3 +190,47 @@ real concurrency, old signed-token rejection or binary deletion safety.
 Post-functional inventory still requires a fresh read-only check.
 
 <!-- PHASE-C2-VALIDATED: 2026-12-02 -->
+
+## CLN-C34 to CLN-C51 - Phase C.3
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-C34 | Independent concurrent task claims | PASS |
+| CLN-C35 | Reject foreign reservation token | PASS |
+| CLN-C36 | Concurrent detachment versus cleanup admission | PASS |
+| CLN-C37 | Publication reservation contention and rollback | PASS |
+| CLN-C38 | Edit reservation contention and rollback | PASS |
+| CLN-C39 | Association contention and rollback | PASS |
+| CLN-C40 | Cleanup contention versus publication reservation | PASS |
+| CLN-C41 | Seven-relation rollback integrity | PASS |
+| CLN-C42 | Authorize current valid cleanup reservation | PASS |
+| CLN-C43 | Reject incorrect authorization token | PASS |
+| CLN-C44 | Reject expired authorization token | PASS |
+| CLN-C45 | Enforce legacy upload quarantine | PASS |
+| CLN-C46 | Complete absent metadata object and retain path | PASS |
+| CLN-C47 | Effective execution privileges | PASS |
+| CLN-C48 | Committed queue admission rejects concurrent reservation | PASS |
+| CLN-C49 | Committed publication reservation rejects cleanup admission | PASS |
+| CLN-C50 | Committed edit reservation rejects cleanup admission | PASS |
+| CLN-C51 | Seven-relation integrity after fixture cleanup | PASS |
+
+Evidence:
+- COCIHUB C.3 CONCURRENCY: 8/8.
+- COCIHUB C.3 FINAL: 10/10.
+- Three independent PostgreSQL sessions.
+- Observed blockers confirmed.
+- Post-commit SQLSTATE results: PZC01, PZC03, PZC04.
+- Identical row digests across seven relations.
+
+Migration: 20261202224939_authorize_comment_image_cleanup.sql
+
+Total: 18/18.
+Accumulated registered acceptance tests: 218/218.
+
+Limitations:
+- No physical Storage deletion performed.
+- Metadata absence does not prove binary deletion.
+- Old signed tokens and late uploads require integrated testing.
+- Completion rejection with an existing Storage object remains pending.
+
+<!-- PHASE-C3-VALIDATED: 2026-12-02 -->

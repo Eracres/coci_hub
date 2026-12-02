@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: C.2 validated (21/21) |
+| 11 | Cleanup and reconciliation processor | In progress: Phase C SQL validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -131,3 +131,23 @@ CLN-08, CLN-09 and CLN-11 remain open. No worker activation.
 Do not treat the minimum legacy-token quarantine as proof of revocation.
 
 <!-- PHASE-C2-VALIDATED: 2026-12-02 -->
+
+## Cleanup processor - Phase C.3
+
+- Phase C.2 consolidated at b3f28bb.
+- Three independent PostgreSQL sessions verified.
+- Concurrent claims and foreign token rejection verified.
+- Path contention observed using pg_blocking_pids().
+- Conflicting operations rejected after real transaction commits.
+- Owner-only cleanup authorization RPC installed.
+- Completion requires absent Storage metadata.
+- Acceptance tests: 18/18 (CLN-C34 through CLN-C51).
+- Original contents of seven audited relations preserved.
+
+CLN-12 is partially addressed at the PostgreSQL level.
+External Storage races, late uploads and reconciliation remain pending.
+
+CLN-08 through CLN-11 remain open or partially addressed.
+Physical cleanup remains disabled.
+
+<!-- PHASE-C3-VALIDATED: 2026-12-02 -->

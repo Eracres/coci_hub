@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 1ad12f8
-Registered acceptance tests: 200/200
+Previous verified technical commit: b3f28bb
+Registered acceptance tests: 218/218
 
 ## Cleanup processor implementation
 
@@ -27,8 +27,8 @@ Registered acceptance tests: 200/200
 |---|---|---|
 | A | Persistent cleanup queue | Consolidated: 18/18 |
 | B | Claim, completion and retries | Consolidated: 18/18 |
-| C | References and concurrency protection | In progress: C.1 consolidated; C.2 validated; C.3 next |
-| D | Technical client and processor | Pending |
+| C | References and concurrency protection | SQL validated; external Storage tests pending |
+| D | Technical client and processor | Next |
 | E | Protected internal endpoint | Pending |
 | F | Orphan reconciliation | Pending |
 | G | Community service integration | Pending |
@@ -48,7 +48,7 @@ Registered acceptance tests: 200/200
 | 07 | Image and task inventory | Complete |
 | 08 | Definitive processor design | In progress |
 | 09 | Secure task claiming | SQL validated; concurrent sessions pending |
-| 10 | Reference and concurrency protection | C.1/C.2 validated; C.3 pending |
+| 10 | Reference and concurrency protection | SQL concurrency validated; Storage pending |
 | 11 | Storage integration | Pending |
 | 12 | Retries and idempotency | SQL retries validated; Storage pending |
 | 13 | Orphan reconciliation | Pending |
@@ -194,3 +194,41 @@ The commit containing this record is the new baseline only after the
 build, push and remote-hash verification succeed.
 
 <!-- PHASE-C2-VALIDATED: 2026-12-02 -->
+
+## Phase C.3 - Validated
+
+Migration: 20261202224939_authorize_comment_image_cleanup.sql
+
+Implemented:
+- public.authorize_comment_image_cleanup(text, uuid)
+- Hardened public.complete_comment_image_cleanup(text, uuid)
+- Valid lease and token enforcement.
+- Attached image and active reservation protection.
+- Minimum legacy upload quarantine enforcement.
+- Storage metadata absence required for completion.
+
+Validation:
+- Concurrent rollback tests: 8/8.
+- Final authorization and concurrent commit tests: 10/10.
+- Total Phase C.3: 18/18.
+- Accumulated registered acceptance tests: 218/218.
+- Seven audited relations retained identical row digests.
+
+Latest observed inventory:
+- Cleanup tasks: 5.
+- Guarded paths: 15.
+- Edit reservations: 1, with no active reservation.
+- Publication reservations: 0.
+- Comments: 4.
+- Attached images: 10.
+- Storage metadata objects: 10.
+- Missing attached images: 0.
+- Queued attached images: 0.
+- Legacy quarantine elapsed: true.
+
+Next: Phase D - Technical client and processor.
+
+Worker activation remains forbidden until integrated
+Storage, reconciliation and direct-deletion safeguards pass.
+
+<!-- PHASE-C3-VALIDATED: 2026-12-02 -->

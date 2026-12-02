@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | Phase B validated: 18/18 |
+| 11 | Cleanup and reconciliation processor | Phase C.1 validated: 12/12 |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -87,3 +87,25 @@ CLN-08 through CLN-12 remain open until their respective
 remediation and runtime validation are completed.
 
 <!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->
+
+
+## Cleanup processor - Phase C.1
+
+Validation date: 2026-12-02T03:43:37.027204+00:00
+
+- Phase B consolidated at c0bd02a.
+- Persistent path coordination registry implemented.
+- Attached images protected from cleanup admission.
+- Active publication reservations protected.
+- Retired paths protected against reassociation.
+- All four cleanup states tested.
+- Existing enqueue trigger remains compatible.
+- Acceptance tests: 12/12.
+
+CLN-12 is partially addressed at the SQL level.
+It remains open pending edit reservations, signed upload
+protection and real concurrency tests.
+
+CLN-08 through CLN-11 remain open.
+
+<!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->

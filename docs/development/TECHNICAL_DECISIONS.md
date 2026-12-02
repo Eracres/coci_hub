@@ -112,3 +112,35 @@ operations from overlapping requests or late uploads.
 Phase C protections remain mandatory before worker activation.
 
 <!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->
+
+
+## TD-011 - Persistent image path coordination
+
+Status: Implemented and sequentially SQL validated.
+
+Use a private table with one primary key per image path.
+
+Acquire transactional row locks through an UPSERT,
+using deterministic ordering for multiple paths.
+
+Reference and reservation triggers coordinate with
+cleanup queue admission.
+
+All cleanup states prevent path reassociation.
+
+Persistent path guards and cleanup tombstones must
+not be removed without a separately validated policy.
+
+Tradeoffs:
+
+- Additional database writes.
+- Persistent registry growth.
+- Potential multi-transaction lock contention.
+
+Real concurrency and deadlock behavior remain unverified.
+
+Transactional locks do not extend across external HTTP calls.
+Editing uploads and late signed uploads require Phase C.2.
+Worker authorization and concurrency require Phase C.3.
+
+<!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->

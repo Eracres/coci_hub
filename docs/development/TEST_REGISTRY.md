@@ -10,7 +10,8 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Historical registered baseline | 131 | 131 |
 | Cleanup phase A | 18 | 18 |
 | Cleanup phase B | 18 | 18 |
-| Total | 167 | 167 |
+| Cleanup phase C.1 | 12 | 12 |
+| Total | 179 | 179 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -109,3 +110,40 @@ Limitations:
 - Independent SDK authorization tests remain pending.
 
 <!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->
+
+
+## CLN-C01 to CLN-C12 - Phase C.1
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-C01 | Guard RLS and effective privileges | PASS |
+| CLN-C02 | Existing path coverage | PASS |
+| CLN-C03 | Reject cleanup of attached image | PASS |
+| CLN-C04 | Protect active publication reservation | PASS |
+| CLN-C05 | Accept expired publication reservation for cleanup | PASS |
+| CLN-C06 | Reject reactivation of retired reservation | PASS |
+| CLN-C07 | Reject pending path association | PASS |
+| CLN-C08 | Reject processing path association | PASS |
+| CLN-C09 | Reject completed path association | PASS |
+| CLN-C10 | Reject failed path association | PASS |
+| CLN-C11 | Existing enqueue trigger compatibility | PASS |
+| CLN-C12 | Original inventory integrity | PASS |
+
+Result: 12/12.
+
+Evidence: COCIHUB - CLEANUP PHASE C.1.
+
+PZ002 intentional rollback confirmed.
+
+Migration: 20261202034016_add_comment_image_path_guards.sql
+
+Accumulated registered acceptance tests: 179/179.
+
+Limitations:
+
+- Sequential SQL tests only.
+- Concurrent independent sessions remain pending.
+- No physical Storage deletion tested.
+- Storage integrity refers to metadata and references.
+
+<!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->

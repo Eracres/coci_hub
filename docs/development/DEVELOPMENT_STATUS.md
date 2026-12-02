@@ -18,16 +18,16 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Technical commit: 5ccddc6
-Registered acceptance tests: 167/167
+Previous verified technical commit: c0bd02a
+Registered acceptance tests: 179/179
 
 ## Cleanup processor implementation
 
 | Phase | Description | Status |
 |---|---|---|
 | A | Persistent cleanup queue | Consolidated: 18/18 |
-| B | Claim, completion and retries | Validated: 18/18 |
-| C | References and concurrency protection | Next |
+| B | Claim, completion and retries | Consolidated: 18/18 |
+| C | References and concurrency protection | In progress: C.1 validated |
 | D | Technical client and processor | Pending |
 | E | Protected internal endpoint | Pending |
 | F | Orphan reconciliation | Pending |
@@ -48,7 +48,7 @@ Registered acceptance tests: 167/167
 | 07 | Image and task inventory | Complete |
 | 08 | Definitive processor design | In progress |
 | 09 | Secure task claiming | SQL validated; concurrent sessions pending |
-| 10 | Reference and concurrency protection | Pending |
+| 10 | Reference and concurrency protection | C.1 validated; C.2 and C.3 pending |
 | 11 | Storage integration | Pending |
 | 12 | Retries and idempotency | SQL retries validated; Storage pending |
 | 13 | Orphan reconciliation | Pending |
@@ -132,3 +132,37 @@ Next phase: C - Reference and concurrency protection.
 No physical cleanup processor is active.
 
 <!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->
+
+
+## Phase C.1 - Validated
+
+Migration: 20261202034016_add_comment_image_path_guards.sql
+
+Implemented:
+
+- Private comment_image_path_guards table.
+- Three internal SECURITY DEFINER functions.
+- Three reference and cleanup admission triggers.
+- Deterministic path ordering and transactional row locks.
+- Protection against reassociation of retired paths.
+
+Validation:
+
+- Acceptance tests: 12/12.
+- Guarded paths: 13.
+- Pending cleanup tasks: 5.
+- Attached images: 8.
+- Storage objects: 8.
+- Publication reservations: 0.
+- Missing attached images: 0.
+- Queued attached images: 0.
+- Guard RLS: enabled.
+
+Next: Phase C.2 - Editing upload reservations.
+
+Phase C.3 remains mandatory for independent concurrent
+sessions and worker authorization validation.
+
+Physical cleanup remains disabled.
+
+<!-- PHASE-C1-VALIDATED: 2026-12-02T03:43:37.027204+00:00 -->

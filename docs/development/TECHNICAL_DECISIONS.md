@@ -1,0 +1,114 @@
+<!-- Initialized: 2026-12-02T02:25:31.562005+00:00
+Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
+
+# CociHub - Technical Decisions
+
+## TD-001 - Persistent cleanup queue
+
+Status: Implemented and validated.
+
+Reuse cocihub_private.comment_image_cleanup_queue.
+
+Preserve completed and failed paths to prevent unsafe reuse.
+
+States:
+pending, processing, completed, failed.
+
+## TD-002 - Dedicated cleanup identity
+
+Status: Proposed.
+
+Proposed role: cocihub_cleanup_worker.
+
+Do not reuse the image reader or automatically grant service_role access.
+
+Worker permissions must be explicitly tested before activation.
+
+## TD-003 - Physical Storage deletion
+
+Status: Accepted design, pending implementation.
+
+Delete binary objects through the Storage API.
+Never substitute deletion of storage.objects metadata.
+
+## TD-004 - Upload and cleanup concurrency
+
+Status: Pending implementation.
+
+A simple age check or processing lease does not prevent all races.
+
+Protect publication reservations, edit uploads, existing references,
+signed upload URLs and previously queued paths.
+
+## TD-005 - Retry policy
+
+Status: Implemented and SQL validated in phase B.
+
+- One task per claim.
+- Lease duration: 5 minutes.
+- Maximum attempts: 5.
+- Retry delays: 1, 5, 15 and 60 minutes.
+- Exhausted tasks require review.
+- Stale tokens cannot complete or fail a newer reservation.
+
+## TD-006 - Test isolation
+
+Status: Accepted.
+
+Use rollback-protected SQL test fixtures.
+Check exact SQLSTATE and constraint names.
+Use real SDK sessions for authorization and external Storage tests.
+
+## TD-007 - Documentation continuity
+
+Status: Approved.
+
+Maintain persistent documentation under docs/development.
+
+Record significant results, decisions, incidents and pending actions.
+Update documentation at phase consolidation.
+
+Avoid duplicating complete chat transcripts.
+
+## TD-008 - Development workflow
+
+Status: Approved.
+
+Group compatible changes and checks.
+Do not bypass critical verification gates.
+Use versioned migrations for persistent database changes.
+Validate TEST project identity before applying migrations.
+Use targeted Git staging and verify the remote commit.
+
+
+## TD-009 - Cleanup processing RPC security
+
+Status: Implemented and SQL validated.
+
+The three processing functions are SECURITY DEFINER,
+owned by postgres, with an empty search_path.
+
+Execution is restricted from anon, authenticated,
+service_role and cocihub_image_reader.
+
+A dedicated worker identity must be authorized separately.
+
+## TD-010 - Lease recovery and token fencing
+
+Status: Implemented; sequential SQL validated.
+
+Use FOR UPDATE SKIP LOCKED to reserve tasks.
+Generate a new UUID token for every claim.
+Require a current unexpired token for completion and failure.
+
+Expired reservations can be reclaimed within attempt limits.
+Exhausted tasks transition to failed.
+
+Independent concurrent sessions remain to be tested.
+
+Lease fencing does not by itself protect external Storage
+operations from overlapping requests or late uploads.
+
+Phase C protections remain mandatory before worker activation.
+
+<!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->

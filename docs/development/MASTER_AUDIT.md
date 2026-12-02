@@ -1,0 +1,89 @@
+<!-- Initialized: 2026-12-02T02:25:31.562005+00:00
+Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
+
+# CociHub - Master Audit
+
+## Purpose
+
+Persistent register of project audits, findings and pending actions.
+
+## Historical audit recovery
+
+The complete historical AUD-XXX index has not yet been recovered.
+Do not invent identifiers, totals or historical validation results.
+
+This document must be expanded when the original register is available.
+
+## Community audit
+
+| ID | Area | Status |
+|---|---|---|
+| 01 | Comment integrity | Validated: 22/22 |
+| 02 | Private moderation history | Validated |
+| 03 | Comment image integrity | Validated: 18/18 |
+| 04 | Transactional cleanup queue | Validated |
+| 05 | Real Storage integration | Validated |
+| 06 | Atomic comment editing | Validated: 11/11 |
+| 07 | Atomic comment publication | Validated |
+| 08 | PZPUB SQL test register | In progress |
+| 09 | Protected image endpoint | Validated |
+| 10 | Direct Storage download protection | Validated: 40/40 |
+| 11 | Cleanup and reconciliation processor | Phase B validated: 18/18 |
+| 12 | Ratings and quotas | Pending |
+| 13 | Comment pagination | Pending |
+| 14 | Community recipe integrity | Pending |
+
+Summary: 9 validated, 2 in progress, 3 pending.
+
+## Cleanup findings
+
+| ID | Finding | Status |
+|---|---|---|
+| CLN-07 | Private queue access and permissions | Structurally resolved |
+| CLN-08 | Author deletes images before comment | Pending remediation |
+| CLN-09 | Admin performs physical cleanup inline | Pending remediation |
+| CLN-10 | Failed edit uploads require safe cleanup | Pending remediation |
+| CLN-11 | Direct owner/admin deletion policies | Pending remediation |
+| CLN-12 | Reconciliation and upload concurrency | Pending remediation |
+
+CLN-08 through CLN-12 are static audit findings.
+Real runtime validation remains necessary.
+
+## Outstanding security work
+
+- Consolidate the 15 pending PZPUB test results.
+- Validate previously issued signed upload URLs.
+- Verify technical reader write restrictions.
+- Protect active publication and editing uploads.
+- Resolve reconciliation race conditions.
+- Block direct community image deletion.
+- Prevent unsafe path reuse.
+- Validate worker isolation and idempotency.
+
+## Maintenance rule
+
+Update existing findings in place.
+Do not remove unresolved items or silently mark them as resolved.
+
+
+## Cleanup processor - Phase B
+
+Validation date: 2026-12-02T03:10:09.541416+00:00
+
+- Secure sequential task claiming validated.
+- Expiring lease tokens validated.
+- Stale completion tokens rejected.
+- Bounded retry scheduling validated.
+- Exhausted reservations recovered.
+- Completed paths retained.
+- Processing RPC execution restricted to postgres.
+- SQL acceptance tests: 18/18.
+- Post-test integrity indicators: 10/10.
+
+Real concurrent sessions and external Storage operations
+remain pending.
+
+CLN-08 through CLN-12 remain open until their respective
+remediation and runtime validation are completed.
+
+<!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->

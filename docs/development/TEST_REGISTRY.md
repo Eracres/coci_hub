@@ -1,0 +1,111 @@
+<!-- Initialized: 2026-12-02T02:25:31.562005+00:00
+Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
+
+# CociHub - Test Registry
+
+## Accumulated acceptance tests
+
+| Baseline | Passed | Total |
+|---|---:|---:|
+| Historical registered baseline | 131 | 131 |
+| Cleanup phase A | 18 | 18 |
+| Cleanup phase B | 18 | 18 |
+| Total | 167 | 167 |
+
+The historical total is carried forward from the previous audit.
+Its complete individual registry has not yet been recovered.
+
+Do not sum overlapping historical subtotals.
+
+## CLN-A - Cleanup queue extension
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-A01 | Expected queue columns | PASS |
+| CLN-A02 | Existing task count preserved | PASS |
+| CLN-A03 | Initial pending state | PASS |
+| CLN-A04 | Initial attempt counters | PASS |
+| CLN-A05 | Initial processing schedule | PASS |
+| CLN-A06 | Reject unknown status | PASS |
+| CLN-A07 | Reject negative attempt count | PASS |
+| CLN-A08 | Reject processing without token | PASS |
+| CLN-A09 | Reject processing without expiration | PASS |
+| CLN-A10 | Reject processing without attempts | PASS |
+| CLN-A11 | Reject lease outside processing | PASS |
+| CLN-A12 | Reject completion without date | PASS |
+| CLN-A13 | Reject completion before registration | PASS |
+| CLN-A14 | Reject invalid error code | PASS |
+| CLN-A15 | Reject failed task without error | PASS |
+| CLN-A16 | Transactional cleanup trigger | PASS |
+| CLN-A17 | RLS and effective table privileges | PASS |
+| CLN-A18 | Storage reference integrity | PASS |
+
+Result: 18/18.
+
+Evidence:
+COCIHUB - CLEANUP PHASE A V2.
+
+The PZ002 exception was intentional.
+It returned the JSON report and rolled back the test transaction.
+
+Post-test inventory: 9/9 indicators correct.
+
+Technical baseline: 5ccddc6.
+
+## Counting rules
+
+- Count unique acceptance tests only.
+- Do not count repeated successful executions twice.
+- Do not count structural inspections as runtime tests.
+- Keep build and Git checks separate.
+- Distinguish Storage metadata from real binary verification.
+- Never record unexecuted tests as passed.
+
+
+## CLN-B - Cleanup processing functions
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-B01 | No eligible task | PASS |
+| CLN-B02 | Valid task claim | PASS |
+| CLN-B03 | Attempt count increment | PASS |
+| CLN-B04 | Lease duration | PASS |
+| CLN-B05 | Active lease cannot be reclaimed | PASS |
+| CLN-B06 | Incorrect token rejected | PASS |
+| CLN-B07 | First retry schedule | PASS |
+| CLN-B08 | Retry availability respected | PASS |
+| CLN-B09 | Second retry schedule | PASS |
+| CLN-B10 | Third retry schedule | PASS |
+| CLN-B11 | Fourth retry schedule | PASS |
+| CLN-B12 | Attempt limit enforced | PASS |
+| CLN-B13 | Expired lease recovered | PASS |
+| CLN-B14 | Previous completion token rejected | PASS |
+| CLN-B15 | Completion preserves path | PASS |
+| CLN-B16 | Non-retryable failure | PASS |
+| CLN-B17 | Expired exhausted lease recovered | PASS |
+| CLN-B18 | Effective execution privileges | PASS |
+
+Result: 18/18.
+
+Evidence:
+COCIHUB - CLEANUP PHASE B.
+
+PZ002 intentional rollback confirmed.
+
+Retry delays verified:
+1 minute, 5 minutes, 15 minutes, 60 minutes.
+
+Post-test integrity: 10/10 indicators correct.
+
+Accumulated registered acceptance tests: 167/167.
+
+Migration: 20261202022607_add_comment_image_cleanup_processing.sql
+
+Limitations:
+
+- Sequential SQL execution is not a real concurrency test.
+- Completion was simulated without physical Storage deletion.
+- Storage integrity checks cover metadata and references.
+- Independent SDK authorization tests remain pending.
+
+<!-- PHASE-B-VALIDATED: 2026-12-02T03:10:09.541416+00:00 -->

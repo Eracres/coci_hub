@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase H validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase I.1-I.5 validated; I.6 partial |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -342,3 +342,42 @@ integrated validation.
 Next: Phase I - Final tests and consolidation.
 
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
+
+## Phase I - Intermediate checkpoint
+
+Date: 2026-12-03.
+Previous verified commit: afa5ce2.
+
+Migration:
+20261203074958_add_scoped_comment_cleanup_release.sql
+
+Validated:
+- I.1: Real orphan reconciliation, 4/4.
+- I.2: Authorization and rollback, 11/11.
+- I.3: Scoped release structural checks, 5/5.
+- I.4: Real processor integration, 10/10.
+- I.5: Concurrency and retry recovery, 7/7.
+- I.6: Partial validation, 3/8.
+
+Accumulated acceptance tests: 359/359.
+Five planned I.6 tests remain outstanding.
+
+Actual cleanup results:
+- Five absent-object tasks completed.
+- Three existing objects removed through Storage.
+- Independent download verification passed.
+- One synthetic concurrency task completed.
+- Original eight queue records preserved.
+
+Functional issue:
+The comment editor does not support removal of
+individual existing photographs.
+
+Implement safe individual removal before completing
+I.6 and final automation.
+
+Worker processing remains disabled.
+Application endpoint remains locked.
+No production activation.
+
+<!-- PHASE-I-CHECKPOINT: 2026-12-03 -->

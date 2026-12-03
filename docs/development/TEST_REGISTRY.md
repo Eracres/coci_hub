@@ -31,7 +31,13 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase H.2 structural SQL | 8 | 8 |
 | Cleanup phase H.2 negative API | 3 | 3 |
 | Cleanup phase H.2 integrity | 1 | 1 |
-| Total | 319 | 319 |
+| Cleanup phase I.1 | 4 | 4 |
+| Cleanup phase I.2 | 11 | 11 |
+| Cleanup phase I.3 | 5 | 5 |
+| Cleanup phase I.4 | 10 | 10 |
+| Cleanup phase I.5 | 7 | 7 |
+| Cleanup phase I.6 validated subset | 3 | 3 |
+| Total | 359 | 359 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -485,3 +491,43 @@ Limitations:
   remain pending final integrated validation.
 
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
+
+## Phase I - Intermediate acceptance record
+
+| Tests | Scope | Result |
+|---|---|---|
+| CLN-I01-I04 | Real reconciliation | PASS 4/4 |
+| CLN-I05-I15 | Authorization and rollback | PASS 11/11 |
+| CLN-I16-I20 | Scoped release installation | PASS 5/5 |
+| CLN-I21-I24 | First real processor execution | PASS 4/4 |
+| CLN-I25-I30 | Remaining seven tasks and Storage verification | PASS 6/6 |
+| CLN-I31-I37 | Concurrency, retry and release expiration | PASS 7/7 |
+| CLN-I38 | Publication with image | PASS - diagnostic evidence |
+| CLN-I39 | Protected image delivery | Pending confirmation |
+| CLN-I40 | Individual image replacement | Blocked by missing UI functionality |
+| CLN-I41 | Comment deletion and queue registration | Pending |
+| CLN-I42 | Final regression integrity | Pending |
+| CLN-I43 | Recipe and profile image regression | Pending confirmation |
+| CLN-I44 | Automated regression suite | PASS - operator-confirmed |
+| CLN-I45 | TypeScript and production build | PASS - operator-confirmed |
+
+I.6 diagnostic:
+The original exact-text lookup returned no fixture
+because the comment body had changed.
+
+The diagnostic recovered the actual comment and
+both correctly associated Storage objects.
+
+I38 is credited from this subsequent evidence.
+Individual image removal has not been validated.
+
+Total new validated acceptance tests: 40.
+Accumulated acceptance tests: 359/359.
+Historical regression tests are not counted twice.
+
+Outstanding:
+- Five planned I.6 acceptance tests.
+- Final automation and release design.
+- Legacy signed URLs and in-flight upload evaluation.
+
+<!-- PHASE-I-CHECKPOINT: 2026-12-03 -->

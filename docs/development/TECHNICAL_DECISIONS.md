@@ -452,3 +452,46 @@ Do not assume that SQL authorization and an external
 Storage HTTP request form one atomic transaction.
 
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
+
+## TD-027 - Scoped integration release
+
+Status: Implemented and validated in TEST.
+
+Replace the absolute database processing constraint
+with an explicitly scoped release window.
+
+Maximum release duration: five minutes.
+One authorized path per release.
+Retain the independent 45-second Storage permit.
+
+Validate claim, authorization, completion and failure
+against the release scope.
+
+The application endpoint remains locked.
+Close all release windows after integration tests.
+
+Expiration prevents new authorization but does not
+guarantee cancellation of an existing HTTP operation.
+
+Final automated release design remains pending.
+
+## TD-028 - Individual community image removal
+
+Status: Planned; not yet implemented.
+
+Allow removal of individual existing comment images
+during editing.
+
+Changes must remain local until confirmed by saving.
+Preserve existing ownership, reference and reservation
+validation.
+
+Use transactional queue registration for removed paths.
+Never perform direct client-side physical deletion.
+
+Preserve remaining images and support cancellation.
+
+Validate the complete editing workflow before final
+community cleanup automation.
+
+<!-- PHASE-I-CHECKPOINT: 2026-12-03 -->

@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 40312a2
-Registered acceptance tests: 319/319
+Previous verified technical commit: afa5ce2
+Registered acceptance tests: 359/359
 
 ## Cleanup processor implementation
 
@@ -33,7 +33,7 @@ Registered acceptance tests: 319/319
 | F | Orphan reconciliation | Validated: 18/18; final integration pending |
 | G | Community service integration | Validated: 13/13 |
 | H | Direct deletion protection | Validated: 28/28; processing locked |
-| I | Final tests and consolidation | Next |
+| I | Final tests and consolidation | In progress: I.6 partial |
 
 ## Processor roadmap
 
@@ -400,3 +400,25 @@ No physical deletion is authorized yet.
 Next: Phase I - Final tests and consolidation.
 
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
+
+## Phase I - Development checkpoint
+
+I.1 through I.5 validated.
+I.6 partially validated.
+I.7 pending.
+
+High-priority functional correction:
+- Remove individual existing comment photographs.
+- Preserve the remaining photographs.
+- Allow cancellation without persistence.
+- Register removed paths only after saving.
+- Never delete Storage objects directly.
+- Verify ownership and protected image delivery.
+- Preserve the three-image limit.
+
+Resume with the existing I.6 fixture.
+
+The author attribution and future social roadmap
+remain unchanged.
+
+<!-- PHASE-I-CHECKPOINT: 2026-12-03 -->

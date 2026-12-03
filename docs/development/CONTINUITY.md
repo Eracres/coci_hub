@@ -6,6 +6,113 @@ Updated: 2026-12-03 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: afa5ce2
+Accumulated acceptance tests: 359/359
+
+Phases A through H: consolidated.
+Phase I.1 through I.5: validated.
+Phase I.6: partially validated.
+Phase I.7: pending.
+
+Latest migration:
+20261203074958_add_scoped_comment_cleanup_release.sql
+
+This commit becomes the new baseline after push
+and remote verification.
+
+## Next action
+
+Implement individual removal of existing photographs
+in the community comment editor.
+
+Inspect the existing UI, services and SQL contracts
+before making changes.
+
+Use existing cleanup queue infrastructure.
+Preserve cancellation and remaining images.
+Do not perform direct Storage deletion.
+
+Resume CLN-I39 through CLN-I43 as applicable.
+
+I38 is validated from subsequent diagnostic evidence.
+I44 and I45 are operator-confirmed.
+
+## Preserved I.6 fixture
+
+Recipe: receta-de-auditoria
+
+Comment ID:
+f41183c8-829e-4ec2-b347-93f95a6bec5e
+
+Comment body:
+CociHub I6 regression 2026-12-03 1111
+
+Two attached photographs remain in Storage.
+
+Do not delete the fixture before implementing and
+testing individual photograph removal.
+
+## Latest verified inventory
+
+- Completed cleanup tasks: 9.
+- Pending cleanup tasks: 0.
+- Storage objects: 12.
+- Attached photographs: 12.
+- Storage permits: 0.
+- Worker processing: disabled.
+
+Eight original tasks and one synthetic retry task
+have been completed successfully.
+
+Three real objects were removed through Storage
+and independently verified as unavailable.
+
+## Outstanding safeguards
+
+- Individual photograph removal.
+- Remaining functional regression checks.
+- Legacy signed-upload and in-flight upload evaluation.
+- Final automated processing and reconciliation.
+- Explicit production release review.
+
+Application cutover constant: false.
+Database processing release: disabled.
+
+## Future functionality
+
+High priority: display the author of each recipe.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+## Environment continuity
+
+Use the existing Codespace.
+PostgreSQL client psql installed.
+See TD-016 for SSL and database connection settings.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without technical reason.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap for TAP summaries.
+
+Do not store credentials in Git.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: 40312a2
 Accumulated acceptance tests: 319/319
 
@@ -117,10 +224,6 @@ Do not invent missing historical audit entries.
 
 Use git --no-pager for scripted diff operations.
 Use --test-reporter=tap when checking TAP summaries.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 
@@ -699,3 +802,5 @@ and their runtime tests are complete.
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
 
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
+
+<!-- PHASE-I-CHECKPOINT: 2026-12-03 -->

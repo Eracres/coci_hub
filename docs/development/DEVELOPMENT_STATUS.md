@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 248d7a9
-Registered acceptance tests: 260/260
+Previous verified technical commit: be52508
+Registered acceptance tests: 278/278
 
 ## Cleanup processor implementation
 
@@ -30,8 +30,8 @@ Registered acceptance tests: 260/260
 | C | References and concurrency protection | SQL validated; external Storage tests pending |
 | D | Technical client and processor | Validated: 26/26; processing locked |
 | E | Protected internal endpoint | Validated: 16/16; locked |
-| F | Orphan reconciliation | Next |
-| G | Community service integration | Pending |
+| F | Orphan reconciliation | Validated: 18/18; final integration pending |
+| G | Community service integration | Next |
 | H | Direct deletion protection | Pending |
 | I | Final tests and consolidation | Pending |
 
@@ -293,3 +293,39 @@ Worker processing remains locked.
 Next: Phase F - Orphan reconciliation.
 
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
+
+## Phase F - Validated
+
+Migration:
+20261203024613_reconcile_orphan_comment_images.sql
+
+New private table:
+- comment_image_reconciliation_history.
+
+New private functions:
+- classify_comment_image_reconciliation.
+- reconcile_comment_images.
+
+Validation:
+- CLN-F01 through CLN-F16: PASS.
+- CLN-F17: Real abandoned Storage upload, PASS.
+- CLN-F18: Active reservation protection, PASS.
+- Rollback integrity: eight identical row digests.
+- Completion with existing Storage metadata rejected.
+
+Total Phase F: 18/18.
+Accumulated registered acceptance tests: 278/278.
+
+Latest inventory:
+- Storage metadata objects: 11.
+- Attached images: 10.
+- Active publication object: 1.
+- Pending cleanup tasks: 5.
+- Physical Storage deletions: 0.
+
+The real test fixture must be preserved for final testing.
+Worker processing remains locked.
+
+Next: Phase G - Community service integration.
+
+<!-- PHASE-F-VALIDATED: 2026-12-03 -->

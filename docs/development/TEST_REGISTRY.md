@@ -20,7 +20,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase D real authentication | 3 | 3 |
 | Cleanup phase E endpoint security | 14 | 14 |
 | Cleanup phase E real HTTP | 2 | 2 |
-| Total | 260 | 260 |
+| Cleanup phase F SQL reconciliation | 16 | 16 |
+| Cleanup phase F real Storage integration | 2 | 2 |
+| Total | 278 | 278 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -336,3 +338,48 @@ Limitations:
 - Node module-type warnings are non-fatal.
 
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
+
+## CLN-F01 to CLN-F18 - Phase F
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-F01 | Invalid reconciliation parameters rejected | PASS |
+| CLN-F02 | Attached image protection | PASS |
+| CLN-F03 | Active publication reservation protection | PASS |
+| CLN-F04 | Active edit reservation protection | PASS |
+| CLN-F05 | Recent upload grace period | PASS |
+| CLN-F06 | Recently expired reservation grace | PASS |
+| CLN-F07 | Invalid paths and ownership mismatches | PASS |
+| CLN-F08 | Legacy upload quarantine | PASS |
+| CLN-F09 | Bounded keyset pagination | PASS |
+| CLN-F10 | Dry-run and orphan queue admission | PASS |
+| CLN-F11 | Idempotent reconciliation | PASS |
+| CLN-F12 | Completion rejected with existing Storage metadata | PASS |
+| CLN-F13 | Reopening completed tasks with history | PASS |
+| CLN-F14 | Terminal failures preserved | PASS |
+| CLN-F15 | Restricted permissions and bucket scope | PASS |
+| CLN-F16 | Eight identical relation digests after rollback | PASS |
+| CLN-F17 | Real Storage upload without publication | PASS |
+| CLN-F18 | Active reservation protects actual uploaded object | PASS |
+
+Evidence:
+- SQL tests: 16/16.
+- Intentional PZ002 rollback diagnostic.
+- All SQL results true.
+- Eight identical relation digests.
+- Real authenticated Storage upload confirmed.
+- Two reserved paths, one uploaded object.
+- Publication deliberately not finalized.
+- Active publication classification confirmed.
+- No physical deletions.
+
+Total Phase F: 18/18.
+Accumulated acceptance tests: 278/278.
+
+Limitations:
+- Reopening was tested using transactional fixtures.
+- Actual late upload behavior remains untested.
+- Real post-expiration queue admission remains pending.
+- Physical deletion and automatic execution remain disabled.
+
+<!-- PHASE-F-VALIDATED: 2026-12-03 -->

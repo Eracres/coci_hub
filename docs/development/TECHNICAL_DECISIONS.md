@@ -320,3 +320,59 @@ Release requires:
 No scheduler or automatic processing is enabled.
 
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
+
+## TD-022 - Bounded orphan reconciliation
+
+Status: Implemented and validated within Phase F scope.
+
+Use owner-only reconciliation of metadata from the
+recipe-comment-images bucket.
+
+Default batch size: 50.
+Maximum batch size: 100.
+
+Use UUID keyset pagination and restart from a null
+cursor for every complete inventory cycle.
+
+Protect attached images and active reservations.
+Require an additional one-hour grace period.
+Respect legacy signed-upload quarantine.
+
+Use persistent path guards and revalidate candidates
+before queue admission.
+
+Dry-run must perform no writes.
+Reconciliation must never delete Storage objects.
+
+Archive completed task state before reopening a
+retired path whose object has reappeared.
+
+Preserve terminal failures for manual review.
+Do not enable automatic execution yet.
+
+## TD-023 - Real orphan integration fixture
+
+Status: Initial integration tests passed.
+
+A normal authenticated TEST user reserved two paths
+and uploaded one synthetic PNG without finalizing
+the publication.
+
+Preserve the object and the unused reserved path.
+
+Fixture identifiers are stored outside Git:
+ /workspaces/cocihub-audits/phase-f-fixture.json
+
+Earliest reconciliation eligibility:
+2026-12-03T04:28:30.515293Z.
+
+Final integration must verify expired upload rejection,
+actual queue admission and idempotency.
+
+Do not alter Storage timestamps or shorten the grace
+period to accelerate testing.
+
+Do not confuse ordinary TEST accounts with technical
+cleanup or image reader identities.
+
+<!-- PHASE-F-VALIDATED: 2026-12-03 -->

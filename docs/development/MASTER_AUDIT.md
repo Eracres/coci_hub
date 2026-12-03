@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase E validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase F validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -218,3 +218,46 @@ Worker activation remains forbidden.
 Next: Phase F - Orphan reconciliation.
 
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
+
+## Cleanup processor - Phase F
+
+Previous verified commit: be52508.
+
+Migration:
+20261203024613_reconcile_orphan_comment_images.sql
+
+Implemented:
+- Bounded metadata reconciliation.
+- Dry-run and apply modes.
+- Persistent path coordination.
+- Protection of attached and actively reserved images.
+- Additional one-hour upload and reservation grace.
+- Idempotent queue admission.
+- Reopening history for completed tasks.
+- Manual review of failed or inconsistent tasks.
+- Owner-only execution permissions.
+
+Validation:
+- SQL acceptance tests: 16/16.
+- Real Storage integration tests: 2/2.
+- Identical row digests across eight audited relations.
+- Total Phase F: 18/18.
+- Accumulated acceptance tests: 278/278.
+
+Live inventory after integration:
+- Storage objects: 11.
+- Attached images: 10.
+- Actively reserved objects: 1.
+- Original pending cleanup tasks: 5.
+- Physical deletions: 0.
+
+A real abandoned publication fixture remains protected.
+Its earliest reconciliation eligibility is
+2026-12-03T04:28:30.515293Z.
+
+Actual post-expiration admission, late uploads and
+physical deletion remain pending integrated validation.
+
+Next: Phase G - Community service integration.
+
+<!-- PHASE-F-VALIDATED: 2026-12-03 -->

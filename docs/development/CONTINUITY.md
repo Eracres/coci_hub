@@ -6,6 +6,106 @@ Updated: 2026-12-03 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: be52508
+Accumulated acceptance tests: 278/278
+
+Phase A: consolidated.
+Phase B: consolidated.
+Phase C.1: consolidated (12/12).
+Phase C.2: consolidated (21/21).
+Phase C.3: consolidated at SQL level (18/18).
+Phase D: consolidated (26/26).
+Phase E: consolidated (16/16).
+Phase F: validated (18/18).
+
+Latest database migration:
+20261203024613_reconcile_orphan_comment_images.sql
+
+The commit containing this record becomes the new
+baseline after successful push and remote verification.
+
+## Next action
+
+Phase G - Community service integration.
+
+Inspect author and administrator comment deletion flows.
+Remove direct client-side physical image deletion.
+Delegate cleanup registration to transactional triggers.
+Preserve existing comment and moderation authorization.
+Adapt failed upload handling to safe reconciliation.
+
+Keep the cleanup worker disabled.
+
+## Latest verified inventory
+
+- Storage objects: 11.
+- Attached images: 10.
+- Actively reserved uploaded objects: 1.
+- Original pending tasks: 5.
+- Physical deletions: 0.
+
+These counts are historical snapshots.
+
+## Preserved integration fixture
+
+Path outside repository:
+ /workspaces/cocihub-audits/phase-f-fixture.json
+
+One actual uploaded PNG and one unused reserved path.
+
+Earliest reconciliation eligibility:
+2026-12-03T04:28:30.515293Z.
+
+Verify actual post-expiration admission and rejection
+of uploads using expired reservations.
+
+Do not delete or publish this fixture prematurely.
+Do not modify Storage metadata directly.
+
+## Outstanding safeguards
+
+- Production technical client integration.
+- Restricted Storage deletion privileges.
+- Physical Storage deletion verification.
+- Actual late and in-flight upload tests.
+- Final real orphan reconciliation.
+- Scheduled reconciliation integration.
+- Community service adaptation (G).
+- Direct deletion protection (H).
+- Final security and regression validation (I).
+
+Application cutover constant: false.
+Database processing release: locked.
+Physical deletion permissions: not granted.
+
+Use a controlled technical email address before release.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 for PostgreSQL and SSL configuration.
+
+Deliver scripts as copyable code blocks unless
+downloadable files are explicitly requested.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
+
+Use git --no-pager for scripted diff and review operations.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: 248d7a9
 Accumulated acceptance tests: 260/260
 
@@ -75,10 +175,6 @@ Do not repeat validated audits without a technical reason.
 Do not invent missing historical audit entries.
 
 Use git --no-pager for scripted diff and review operations.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 
@@ -370,3 +466,5 @@ and their runtime tests are complete.
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
 
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
+
+<!-- PHASE-F-VALIDATED: 2026-12-03 -->

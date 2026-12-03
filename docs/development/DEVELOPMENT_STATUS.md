@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 2953831
-Registered acceptance tests: 244/244
+Previous verified technical commit: 248d7a9
+Registered acceptance tests: 260/260
 
 ## Cleanup processor implementation
 
@@ -29,8 +29,8 @@ Registered acceptance tests: 244/244
 | B | Claim, completion and retries | Consolidated: 18/18 |
 | C | References and concurrency protection | SQL validated; external Storage tests pending |
 | D | Technical client and processor | Validated: 26/26; processing locked |
-| E | Protected internal endpoint | Next |
-| F | Orphan reconciliation | Pending |
+| E | Protected internal endpoint | Validated: 16/16; locked |
+| F | Orphan reconciliation | Next |
 | G | Community service integration | Pending |
 | H | Direct deletion protection | Pending |
 | I | Final tests and consolidation | Pending |
@@ -264,3 +264,32 @@ Technical identity:
 Next: Phase E - Protected internal endpoint.
 
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
+
+## Phase E - Validated
+
+Endpoint:
+ /api/internal/comment-cleanup/process
+
+Implemented:
+- src/lib/comment-cleanup/worker-endpoint.ts
+- src/app/api/internal/comment-cleanup/process/route.ts
+- tests/comment-cleanup-worker-endpoint.test.mjs
+- Exact-path exception in src/proxy.ts.
+
+Validation:
+- CLN-E01 through CLN-E14: PASS.
+- CLN-E15: HTTP 405, PASS.
+- CLN-E16: HTTP 404, PASS.
+- Notification endpoint regression: 13/13.
+- TypeScript validation passed.
+- Production build passed: 33/33 generated pages.
+
+Total Phase E: 16/16.
+Accumulated registered acceptance tests: 260/260.
+
+Database changes: none.
+Worker processing remains locked.
+
+Next: Phase F - Orphan reconciliation.
+
+<!-- PHASE-E-VALIDATED: 2026-12-03 -->

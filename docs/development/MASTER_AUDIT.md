@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase D validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase E validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -186,3 +186,35 @@ CLN-08 through CLN-12 retain outstanding integrated
 Storage and community-service safeguards.
 
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
+
+## Cleanup processor - Phase E
+
+Previous verified commit: 248d7a9.
+
+Implemented:
+- Protected internal comment cleanup endpoint.
+- Dedicated Bearer secret configuration.
+- Constant-time secret comparison.
+- Explicit application cutover lock.
+- Exact-path proxy exception.
+- Controlled responses without internal identifiers.
+- One trusted processor invocation per authorized request.
+
+Validation:
+- Endpoint unit tests: 14/14.
+- Real HTTP tests: 2/2.
+- Notification endpoint regression: 13/13.
+- TypeScript and production build passed.
+- Total Phase E: 16/16.
+- Accumulated acceptance tests: 260/260.
+
+Real HTTP evidence:
+- GET returned 405 and method_not_allowed.
+- POST returned 404 and disabled.
+
+No database changes or physical deletions.
+Worker activation remains forbidden.
+
+Next: Phase F - Orphan reconciliation.
+
+<!-- PHASE-E-VALIDATED: 2026-12-03 -->

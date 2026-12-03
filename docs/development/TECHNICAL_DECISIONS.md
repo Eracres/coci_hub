@@ -278,3 +278,45 @@ A separate reviewed migration is required before release.
 No Storage deletion privileges are granted in Phase D.
 
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
+
+## TD-020 - Protected cleanup endpoint
+
+Status: Implemented and validated.
+
+Use POST /api/internal/comment-cleanup/process.
+
+Use an independent 256-bit hexadecimal Bearer secret:
+COCIHUB_COMMENT_CLEANUP_SECRET.
+
+Validate configuration and authorization before
+initializing technical clients.
+
+Use constant-time comparison for valid-format secrets.
+Never accept caller-controlled image paths, lease tokens
+or processing limits.
+
+Return controlled status-only responses with no-store
+cache protection.
+
+Bypass session middleware only for the exact internal
+endpoint path. Preserve the notification endpoint.
+
+Keep the application cutover constant false until
+all integrated security requirements pass.
+
+## TD-021 - Worker release safeguards
+
+Status: Processing remains locked.
+
+Release requires:
+- Explicit application cutover.
+- Explicit environment activation.
+- Reviewed database processing release.
+- Restricted Storage permissions.
+- Late upload reconciliation.
+- Direct deletion protection.
+- Integrated security and regression validation.
+
+No scheduler or automatic processing is enabled.
+
+<!-- PHASE-E-VALIDATED: 2026-12-03 -->

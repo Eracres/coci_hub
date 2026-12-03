@@ -15,6 +15,9 @@ import {
 const NOTIFICATION_WORKER_PATH =
   "/api/internal/notifications/process";
 
+const COMMENT_CLEANUP_WORKER_PATH =
+  "/api/internal/comment-cleanup/process";
+
 
 /* =========================================================
    REQUEST PROXY
@@ -28,8 +31,9 @@ export async function proxy(request: NextRequest) {
   if (
 
     request.nextUrl.pathname ===
-
       NOTIFICATION_WORKER_PATH
+    || request.nextUrl.pathname ===
+      COMMENT_CLEANUP_WORKER_PATH
 
   ) {
 

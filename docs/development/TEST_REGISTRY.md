@@ -18,7 +18,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase D processor | 15 | 15 |
 | Cleanup phase D identity security | 8 | 8 |
 | Cleanup phase D real authentication | 3 | 3 |
-| Total | 244 | 244 |
+| Cleanup phase E endpoint security | 14 | 14 |
+| Cleanup phase E real HTTP | 2 | 2 |
+| Total | 260 | 260 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -291,3 +293,46 @@ Limitations:
 - Late upload reconciliation remains pending.
 
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
+
+## CLN-E01 to CLN-E16 - Phase E
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-E01 | Non-POST methods rejected | PASS |
+| CLN-E02 | Application cutover lock prevents activation | PASS |
+| CLN-E03 | Explicit activation required | PASS |
+| CLN-E04 | Missing secret rejected | PASS |
+| CLN-E05 | Invalid secret rejected | PASS |
+| CLN-E06 | Missing authorization rejected | PASS |
+| CLN-E07 | Incorrect secret rejected | PASS |
+| CLN-E08 | Malformed authorization rejected | PASS |
+| CLN-E09 | One trusted invocation without caller arguments | PASS |
+| CLN-E10 | Completion hides internal evidence | PASS |
+| CLN-E11 | Recorded failures return controlled status | PASS |
+| CLN-E12 | Uncertain results are not success | PASS |
+| CLN-E13 | Exceptions never expose secrets | PASS |
+| CLN-E14 | Unexpected processor status rejected | PASS |
+| CLN-E15 | Real HTTP GET rejected with 405 | PASS |
+| CLN-E16 | Real HTTP POST blocked with 404 | PASS |
+
+Evidence:
+- Endpoint unit tests: 14/14.
+- Real HTTP endpoint tests: 2/2.
+- Notification endpoint regression: 13/13.
+- Production build and TypeScript validation passed.
+- GET: 405, method_not_allowed.
+- POST: 404, disabled.
+
+Total Phase E: 16/16.
+Accumulated acceptance tests: 260/260.
+
+Repeated regression tests are excluded from the total.
+
+Limitations:
+- Authorized processing is tested with mocked dependencies.
+- Real HTTP tests verify the disabled endpoint.
+- Enabled runtime processing remains untested.
+- No physical Storage deletion has been performed.
+- Node module-type warnings are non-fatal.
+
+<!-- PHASE-E-VALIDATED: 2026-12-03 -->

@@ -6,6 +6,88 @@ Updated: 2026-12-03 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: 248d7a9
+Accumulated acceptance tests: 260/260
+
+Phase A: consolidated.
+Phase B: consolidated.
+Phase C.1: consolidated (12/12).
+Phase C.2: consolidated (21/21).
+Phase C.3: consolidated at SQL level (18/18).
+Phase D: consolidated (26/26).
+Phase E: validated (16/16).
+
+Latest database migration remains:
+20261202231533_add_comment_cleanup_worker_identity.sql
+
+The commit containing this record becomes the new baseline
+after successful push and remote-hash verification.
+
+## Next action
+
+Phase F - Orphan reconciliation.
+
+Design bounded and idempotent reconciliation for community
+images which are no longer associated with comments.
+
+Protect attached images and active upload reservations.
+Respect expiration and legacy upload quarantine.
+Coordinate cleanup admission with persistent path guards.
+Account for late uploads and previously retired paths.
+Preserve existing queue tasks and terminal history.
+
+Reconciliation must not directly delete Storage objects.
+
+## Endpoint
+
+POST /api/internal/comment-cleanup/process
+
+Dedicated secret:
+COCIHUB_COMMENT_CLEANUP_SECRET
+
+Application cutover constant: false.
+Database processing release: locked.
+Physical deletion permissions: not granted.
+
+## Outstanding safeguards
+
+- Production technical client integration.
+- Restricted Storage deletion privileges.
+- Physical Storage deletion verification.
+- Completion rejection with existing Storage metadata.
+- Late and in-flight upload reconciliation.
+- Community service adaptation (G).
+- Direct deletion protection (H).
+- Final security and regression validation (I).
+
+Use a controlled technical email address before release.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 for PostgreSQL and SSL configuration.
+
+Deliver scripts as copyable code blocks unless
+downloadable files are explicitly requested.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
+
+Use git --no-pager for scripted diff and review operations.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: 2953831
 Accumulated acceptance tests: 244/244
 
@@ -73,10 +155,6 @@ downloadable files are explicitly requested.
 Read the master prompt and all five living documents.
 Do not repeat validated audits without a technical reason.
 Do not invent missing historical audit entries.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 
@@ -290,3 +368,5 @@ and their runtime tests are complete.
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
 
 <!-- PHASE-D-VALIDATED: 2026-12-03 -->
+
+<!-- PHASE-E-VALIDATED: 2026-12-03 -->

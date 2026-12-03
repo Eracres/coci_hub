@@ -25,7 +25,13 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase G automated services | 10 | 10 |
 | Cleanup phase G real image comment deletions | 2 | 2 |
 | Cleanup phase G text-only deletion | 1 | 1 |
-| Total | 291 | 291 |
+| Cleanup phase H.1 structural SQL | 10 | 10 |
+| Cleanup phase H.1 negative API | 5 | 5 |
+| Cleanup phase H.1 integrity | 1 | 1 |
+| Cleanup phase H.2 structural SQL | 8 | 8 |
+| Cleanup phase H.2 negative API | 3 | 3 |
+| Cleanup phase H.2 integrity | 1 | 1 |
+| Total | 319 | 319 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -423,3 +429,59 @@ Limitations:
 - Direct Storage deletion permissions remain until H.
 
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
+
+## CLN-H01 to CLN-H28 - Phase H
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-H01 | Private community image bucket | PASS |
+| CLN-H02 | Storage RLS enabled | PASS |
+| CLN-H03 | Ordinary operations restricted to upload | PASS |
+| CLN-H04 | Four restrictive protection policies installed | PASS |
+| CLN-H05 | Relevant roles cannot bypass RLS | PASS |
+| CLN-H06 | Worker has no initial Storage mutation privileges | PASS |
+| CLN-H07 | Global processing lock remains installed | PASS |
+| CLN-H08 | Detached Phase G fixtures preserved | PASS |
+| CLN-H09 | Attached image metadata integrity | PASS |
+| CLN-H10 | No attached image queued | PASS |
+| CLN-H11 | Owner direct deletion blocked | PASS (operator-confirmed) |
+| CLN-H12 | Foreign image deletion blocked | PASS (operator-confirmed) |
+| CLN-H13 | Administrator direct deletion blocked | PASS (operator-confirmed) |
+| CLN-H14 | Anonymous deletion blocked | PASS (operator-confirmed) |
+| CLN-H15 | Worker deletion blocked before Storage grants | PASS (operator-confirmed) |
+| CLN-H16 | Post-request original object identifiers preserved | PASS |
+| CLN-H17 | Legacy deletion policies removed | PASS |
+| CLN-H18 | Restricted worker SELECT and DELETE policies | PASS |
+| CLN-H19 | Independent worker authorization guard | PASS |
+| CLN-H20 | Minimal worker Storage privileges | PASS |
+| CLN-H21 | Private temporary authorization table | PASS |
+| CLN-H22 | Authorization predicate ACL | PASS |
+| CLN-H23 | No permits issued and processing locked | PASS |
+| CLN-H24 | Attached image metadata integrity after H.2 | PASS |
+| CLN-H25 | All four worker processing RPCs remain blocked | PASS (operator-confirmed) |
+| CLN-H26 | Worker deletion without authorization blocked | PASS (operator-confirmed) |
+| CLN-H27 | Worker download blocked | PASS (operator-confirmed) |
+| CLN-H28 | Exact fixture paths and object identifiers preserved | PASS |
+
+Evidence:
+- H01-H10: SQL results supplied, all true.
+- H11-H15: operator-confirmed API results.
+- H16: two original Storage identifiers preserved.
+- H17-H24: SQL results supplied, all true.
+- H25-H27: operator-confirmed API results.
+- H28: exact fixture paths and identifiers preserved.
+
+Total Phase H: 28/28.
+Accumulated acceptance tests: 319/319.
+
+Limitations:
+- Eight API results are operator-confirmed rather than
+  independently inspected terminal logs.
+- Structural checks do not prove positive authorization.
+- Metadata preservation does not independently prove
+  physical binary existence.
+- Processing remains globally disabled.
+- Positive deletion and concurrent HTTP operations
+  remain pending final integrated validation.
+
+<!-- PHASE-H-VALIDATED: 2026-12-03 -->

@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase G validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase H validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -297,3 +297,48 @@ deletion protection remain pending.
 Next: Phase H - Direct deletion protection.
 
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
+
+## Cleanup processor - Phase H
+
+Previous verified commit: 40312a2.
+
+Migrations:
+- 20261203064209_block_direct_comment_image_deletion.sql
+- 20261203072916_authorize_comment_cleanup_storage.sql
+
+Implemented:
+- Ordinary community image deletion restrictions.
+- Independent restrictive DELETE and UPDATE policies.
+- Community bucket protection.
+- Removal of obsolete permissive deletion policies.
+- Dedicated worker SELECT and DELETE privileges.
+- Restricted Storage operation policy.
+- Session-bound temporary authorization.
+- Exact object identity and lease validation.
+- Maximum permit duration of 45 seconds.
+
+Validation:
+- Phase H.1: 16/16.
+- Phase H.2: 12/12.
+- SQL and integrity evidence: 20/20.
+- API tests: 8/8 operator-confirmed.
+- Total Phase H: 28/28.
+- Accumulated acceptance tests: 319/319.
+
+Verified inventory:
+- Storage metadata objects: 13.
+- Attached images: 10.
+- Pending cleanup tasks: 7.
+- Preserved detached fixtures: 2.
+- Missing attached images: 0.
+- Issued Storage permits: 0.
+
+Processing remains globally disabled.
+
+Positive Storage authorization, physical deletion,
+permit expiration and concurrency require final
+integrated validation.
+
+Next: Phase I - Final tests and consolidation.
+
+<!-- PHASE-H-VALIDATED: 2026-12-03 -->

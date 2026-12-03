@@ -6,6 +6,130 @@ Updated: 2026-12-03 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: 40312a2
+Accumulated acceptance tests: 319/319
+
+Phase A: consolidated.
+Phase B: consolidated.
+Phase C.1: consolidated (12/12).
+Phase C.2: consolidated (21/21).
+Phase C.3: consolidated at SQL level (18/18).
+Phase D: consolidated (26/26).
+Phase E: consolidated (16/16).
+Phase F: consolidated (18/18).
+Phase G: consolidated (13/13).
+Phase H.1: validated (16/16).
+Phase H.2: validated (12/12).
+
+Latest database migrations:
+- 20261203064209_block_direct_comment_image_deletion.sql
+- 20261203072916_authorize_comment_cleanup_storage.sql
+
+This commit becomes the new baseline after push
+and remote verification.
+
+## Next action
+
+Phase I - Final tests and consolidation.
+
+Review the final release safeguards before enabling
+any processing.
+
+Validate actual expired-reservation rejection and
+real orphan queue admission.
+
+Verify the production-code technical client and
+restricted worker Storage adapter in TEST.
+
+Validate positive authorization and negative cases
+for session, lease, path, object and permit expiration.
+
+Verify actual physical deletion, absent objects,
+completion, retries and concurrent workers.
+
+Validate protected image delivery and reserved uploads.
+Validate other Storage buckets and notification regression.
+
+Integrate safe scheduled reconciliation and processing.
+
+Release must be explicit, reviewed and reversible.
+Do not enable production processing automatically.
+
+## Latest verified inventory
+
+- Storage metadata objects: 13.
+- Attached images: 10.
+- Pending cleanup tasks: 7.
+- Preserved detached image fixtures: 2.
+- Missing attached images: 0.
+- Issued Storage permits: 0.
+
+These counts are historical snapshots.
+
+## Preserved integration fixture
+
+Outside Git:
+ /workspaces/cocihub-audits/phase-f-fixture.json
+
+One actual uploaded PNG and one unused reserved path.
+
+Earliest reconciliation eligibility:
+2026-12-03T04:28:30.515293Z.
+
+Verify expired upload rejection and real queue admission.
+Do not publish or delete the fixture prematurely.
+Do not modify Storage metadata directly.
+
+## Release safeguards
+
+Application cutover constant: false.
+Database processing release: locked.
+Worker Storage privileges: installed with restrictive RLS.
+Effective deletion authorization: disabled.
+
+Eight negative API tests were confirmed by the operator.
+Positive Storage authorization remains pending.
+
+Use a controlled technical email address before release.
+
+## Future functionality
+
+High priority: display the author of each recipe.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+See DEVELOPMENT_STATUS.md.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 for PostgreSQL and SSL configuration.
+
+Deliver scripts as copyable code blocks unless
+downloadable files are explicitly requested.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap when checking TAP summaries.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: 26658de
 Accumulated acceptance tests: 291/291
 
@@ -104,10 +228,6 @@ Do not invent missing historical audit entries.
 
 Use git --no-pager for scripted diff operations.
 Use --test-reporter=tap when checking TAP summaries.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 
@@ -577,3 +697,5 @@ and their runtime tests are complete.
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
 
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
+
+<!-- PHASE-H-VALIDATED: 2026-12-03 -->

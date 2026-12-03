@@ -399,3 +399,56 @@ Remove direct Storage deletion privileges in Phase H.
 Keep the cleanup worker locked.
 
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
+
+## TD-025 - Direct Storage deletion protection
+
+Status: Implemented and validated within Phase H scope.
+
+Ordinary users and application administrators must not
+delete or overwrite community image objects directly.
+
+Keep restrictive RLS policies scoped to the
+recipe-comment-images bucket.
+
+Remove obsolete permissive community deletion policies.
+
+Preserve unrelated recipe images and profile buckets.
+
+Use transactional comment operations to register
+cleanup tasks instead of direct physical deletion.
+
+These restrictions apply to roles subject to RLS,
+not privileged roles that bypass RLS.
+
+## TD-026 - Session-bound worker Storage authorization
+
+Status: Implemented; positive integration pending.
+
+Use the dedicated cleanup identity, never service_role.
+
+Grant only required Storage schema usage and object
+SELECT and DELETE privileges.
+
+Require a temporary authorization bound to:
+- Registered technical identity.
+- Authenticated session identifier.
+- Exact canonical object path.
+- Current task lease token.
+- Storage object identifier and update timestamp.
+- Matching object ownership.
+
+Maximum permit duration: 45 seconds.
+Only one outstanding permit at a time.
+
+Require active processing and absence of protected
+references and reservations.
+
+Allow only the intended Storage deletion operation.
+
+Keep the application and database cutover locked
+until final integrated verification.
+
+Do not assume that SQL authorization and an external
+Storage HTTP request form one atomic transaction.
+
+<!-- PHASE-H-VALIDATED: 2026-12-03 -->

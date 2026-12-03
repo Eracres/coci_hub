@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 26658de
-Registered acceptance tests: 291/291
+Previous verified technical commit: 40312a2
+Registered acceptance tests: 319/319
 
 ## Cleanup processor implementation
 
@@ -32,8 +32,8 @@ Registered acceptance tests: 291/291
 | E | Protected internal endpoint | Validated: 16/16; locked |
 | F | Orphan reconciliation | Validated: 18/18; final integration pending |
 | G | Community service integration | Validated: 13/13 |
-| H | Direct deletion protection | Next |
-| I | Final tests and consolidation | Pending |
+| H | Direct deletion protection | Validated: 28/28; processing locked |
+| I | Final tests and consolidation | Next |
 
 ## Processor roadmap
 
@@ -366,3 +366,37 @@ Social development is deferred until the current
 community infrastructure is secured and validated.
 
 <!-- PHASE-G-VALIDATED: 2026-12-03 -->
+
+## Phase H - Validated
+
+### H.1 - Direct deletion protection
+
+Migration:
+20261203064209_block_direct_comment_image_deletion.sql
+
+Structural SQL tests: 10/10.
+Negative API tests: 5/5 operator-confirmed.
+Post-request integrity: 1/1.
+
+Total H.1: 16/16.
+
+### H.2 - Restricted worker authorization
+
+Migration:
+20261203072916_authorize_comment_cleanup_storage.sql
+
+Structural SQL tests: 8/8.
+Negative worker API tests: 3/3 operator-confirmed.
+Post-request integrity: 1/1.
+
+Total H.2: 12/12.
+
+Total Phase H: 28/28.
+Accumulated registered acceptance tests: 319/319.
+
+Worker processing remains locked.
+No physical deletion is authorized yet.
+
+Next: Phase I - Final tests and consolidation.
+
+<!-- PHASE-H-VALIDATED: 2026-12-03 -->

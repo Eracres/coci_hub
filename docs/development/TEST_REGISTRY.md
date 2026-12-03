@@ -15,7 +15,10 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase C.2 functional | 3 | 3 |
 | Cleanup phase C.3 concurrent rollback | 8 | 8 |
 | Cleanup phase C.3 final | 10 | 10 |
-| Total | 218 | 218 |
+| Cleanup phase D processor | 15 | 15 |
+| Cleanup phase D identity security | 8 | 8 |
+| Cleanup phase D real authentication | 3 | 3 |
+| Total | 244 | 244 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -234,3 +237,57 @@ Limitations:
 - Completion rejection with an existing Storage object remains pending.
 
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
+
+## CLN-D01 to CLN-D26 - Phase D
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-D01 | Empty queue | PASS |
+| CLN-D02 | Successful processing order | PASS |
+| CLN-D03 | Empty Storage response requires SQL completion | PASS |
+| CLN-D04 | Malformed claim rejected | PASS |
+| CLN-D05 | Invalid or foreign path rejected | PASS |
+| CLN-D06 | Insufficient lease duration | PASS |
+| CLN-D07 | Authorization denied | PASS |
+| CLN-D08 | Authorization unavailable | PASS |
+| CLN-D09 | Lease rechecked after authorization | PASS |
+| CLN-D10 | Uncertain Storage result retries | PASS |
+| CLN-D11 | Unexpected Storage response | PASS |
+| CLN-D12 | Uncertain completion preserves state | PASS |
+| CLN-D13 | Failure RPC unavailable | PASS |
+| CLN-D14 | Terminal failure reported | PASS |
+| CLN-D15 | Claim RPC unavailable | PASS |
+| CLN-D16 | Restrictive worker role attributes | PASS |
+| CLN-D17 | Role membership and isolation | PASS |
+| CLN-D18 | Effective worker and original RPC permissions | PASS |
+| CLN-D19 | No direct access to audited tables | PASS |
+| CLN-D20 | No unexpected privileged RPC execution | PASS |
+| CLN-D21 | Ordinary user claims preserved | PASS |
+| CLN-D22 | Image reader hook compatibility | PASS |
+| CLN-D23 | Identity RLS and processing release constraint | PASS |
+| CLN-D24 | Real technical authentication and JWT identity | PASS |
+| CLN-D25 | All four processing RPCs blocked | PASS |
+| CLN-D26 | Original RPC and anonymous wrapper access denied | PASS |
+
+Evidence:
+- Node processor tests: 15/15.
+- COCIHUB - PHASE D IDENTITY SECURITY: 8/8.
+- COCIHUB - PHASE D REAL AUTH: 3/3.
+- All four processing RPCs blocked as expected.
+- Unexpected table access: empty.
+- Unexpected security-definer RPC access: empty.
+- SQL security audit inventory: 5 queue tasks and
+  10 community Storage metadata objects.
+
+Total: 26/26.
+Accumulated acceptance tests: 244/244.
+
+Limitations:
+- Processor tests use simulated dependencies.
+- Real Auth tests use a standalone Supabase SDK client.
+- The production client factory has not been exercised
+  with processing enabled.
+- Physical Storage deletion has not been tested.
+- Late upload reconciliation remains pending.
+
+<!-- PHASE-D-VALIDATED: 2026-12-03 -->

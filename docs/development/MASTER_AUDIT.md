@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase C SQL validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase D validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -151,3 +151,38 @@ CLN-08 through CLN-11 remain open or partially addressed.
 Physical cleanup remains disabled.
 
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
+
+## Cleanup processor - Phase D
+
+Previous verified commit: 2953831
+Migration: 20261202231533_add_comment_cleanup_worker_identity.sql
+
+Implemented:
+- Dependency-independent single-task cleanup processor.
+- Guarded RPC repository and restricted Storage adapter.
+- Dedicated technical client.
+- Isolated cocihub_cleanup_worker PostgreSQL role.
+- Private cleanup identity registry.
+- Extended existing access-token hook.
+- Four guarded worker RPC wrappers.
+- Database-level processing release constraint.
+
+Validation:
+- Processor unit tests: 15/15.
+- SQL identity security tests: 8/8.
+- Real Auth and RPC denial tests: 3/3.
+- Total Phase D: 26/26.
+- Accumulated acceptance tests: 244/244.
+
+The technical identity authenticated successfully in TEST.
+No unexpected table access or additional executable
+security-definer RPCs were detected by the scoped audit.
+
+The four processing RPC wrappers rejected real worker
+requests while processing remained disabled.
+
+No physical deletion permission has been granted.
+CLN-08 through CLN-12 retain outstanding integrated
+Storage and community-service safeguards.
+
+<!-- PHASE-D-VALIDATED: 2026-12-03 -->

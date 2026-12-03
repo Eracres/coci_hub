@@ -1,5 +1,85 @@
 # CociHub - Latest Continuity Record
 
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
+Previous verified commit: 2953831
+Accumulated acceptance tests: 244/244
+
+Phase A: consolidated.
+Phase B: consolidated.
+Phase C.1: consolidated (12/12).
+Phase C.2: consolidated (21/21).
+Phase C.3: consolidated at SQL level (18/18).
+Phase D: validated (26/26).
+
+Latest migration:
+20261202231533_add_comment_cleanup_worker_identity.sql
+
+The commit containing this record becomes the new baseline
+after successful build, push and remote-hash verification.
+
+## Next action
+
+Phase E - Protected internal cleanup endpoint.
+
+Reuse the notification worker endpoint architecture.
+Use a dedicated cleanup endpoint secret.
+Validate authorization before creating technical clients.
+Keep processing disabled at application and database level.
+Avoid exposing secrets, tokens, paths or internal errors.
+Add automated endpoint security tests.
+
+## Technical identity
+
+Role: cocihub_cleanup_worker
+
+Registered and authenticated in TEST.
+Identity-specific values remain outside tracked files.
+
+Environment variable names:
+- COCIHUB_COMMENT_CLEANUP_ENABLED
+- COCIHUB_CLEANUP_WORKER_EMAIL
+- COCIHUB_CLEANUP_WORKER_PASSWORD_B64
+- COCIHUB_CLEANUP_WORKER_USER_ID
+
+Do not configure processing activation yet.
+
+## Outstanding safeguards
+
+- Production technical client integration.
+- Restricted Storage deletion privileges.
+- Physical Storage deletion verification.
+- Completion rejection with existing Storage metadata.
+- Late and in-flight upload reconciliation.
+- Community service adaptation.
+- Direct deletion protection.
+- Final security and regression validation.
+
+Worker processing remains locked.
+Physical deletion permissions remain unavailable.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 for PostgreSQL and SSL configuration.
+
+Deliver scripts as copyable code blocks unless
+downloadable files are explicitly requested.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
 Updated: 2026-12-02.
 
 ## Current state
@@ -68,9 +148,6 @@ Read the master prompt and all five living documents.
 Do not repeat validated audits without a technical reason.
 Do not invent missing historical audit entries.
 
----
-
-## Historical continuity records
 <!-- Initialized: 2026-12-02T02:25:31.562005+00:00
 Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 
@@ -211,3 +288,5 @@ and their runtime tests are complete.
 <!-- PHASE-C2-VALIDATED: 2026-12-02 -->
 
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
+
+<!-- PHASE-D-VALIDATED: 2026-12-03 -->

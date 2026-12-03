@@ -227,3 +227,54 @@ Bash and Python concurrency scripts run in Codespaces Terminal 2,
 not in the Supabase SQL Editor.
 
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
+
+## TD-017 - Isolated cleanup processor
+
+Status: Implemented and unit tested.
+
+Separate the processor from RPC and Storage infrastructure.
+Process exactly one reserved task per invocation.
+
+Validate canonical image paths, task identity, lease token,
+attempt count and lease expiration before deletion.
+
+Require a 60-second lease margin before external deletion.
+
+Do not treat an empty Storage response as physical
+deletion evidence. Require SQL completion checks.
+
+Preserve uncertain completion state rather than
+overwriting a potentially committed outcome.
+
+## TD-018 - Dedicated cleanup identity
+
+Status: SQL and real authentication validated.
+
+Use cocihub_cleanup_worker instead of service_role
+or cocihub_image_reader.
+
+Retain the existing access-token hook and reader behavior.
+Only registered, enabled technical identities may receive
+the cleanup worker role claim.
+
+Keep credentials server-side and outside source control.
+Do not document actual credentials or environment-specific
+identity identifiers in tracked files.
+
+## TD-019 - Database processing release lock
+
+Status: Installed and validated in TEST.
+
+Keep original processing RPCs restricted to postgres.
+
+Expose guarded worker RPC wrappers which verify the
+technical identity and processing authorization.
+
+The cleanup_processing_not_released constraint prevents
+processing_enabled from being set to true.
+
+A separate reviewed migration is required before release.
+
+No Storage deletion privileges are granted in Phase D.
+
+<!-- PHASE-D-VALIDATED: 2026-12-03 -->

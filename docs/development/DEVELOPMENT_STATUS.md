@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: b3f28bb
-Registered acceptance tests: 218/218
+Previous verified technical commit: 2953831
+Registered acceptance tests: 244/244
 
 ## Cleanup processor implementation
 
@@ -28,8 +28,8 @@ Registered acceptance tests: 218/218
 | A | Persistent cleanup queue | Consolidated: 18/18 |
 | B | Claim, completion and retries | Consolidated: 18/18 |
 | C | References and concurrency protection | SQL validated; external Storage tests pending |
-| D | Technical client and processor | Next |
-| E | Protected internal endpoint | Pending |
+| D | Technical client and processor | Validated: 26/26; processing locked |
+| E | Protected internal endpoint | Next |
 | F | Orphan reconciliation | Pending |
 | G | Community service integration | Pending |
 | H | Direct deletion protection | Pending |
@@ -232,3 +232,35 @@ Worker activation remains forbidden until integrated
 Storage, reconciliation and direct-deletion safeguards pass.
 
 <!-- PHASE-C3-VALIDATED: 2026-12-02 -->
+
+## Phase D - Validated
+
+Migration: 20261202231533_add_comment_cleanup_worker_identity.sql
+
+New source files:
+- src/lib/comment-cleanup/processor.ts
+- src/lib/comment-cleanup/repository.ts
+- src/lib/supabase/comment-cleanup-worker.ts
+- tests/comment-cleanup-processor.test.mjs
+
+Validation:
+- CLN-D01 through CLN-D15: PASS.
+- CLN-D16 through CLN-D23: PASS.
+- CLN-D24 through CLN-D26: PASS.
+- TypeScript validation passed.
+- Production build passed: 33/33 pages.
+
+Total Phase D: 26/26.
+Accumulated registered acceptance tests: 244/244.
+
+Technical identity:
+- Dedicated role without login or RLS bypass.
+- TEST identity registered and authenticated.
+- Four guarded worker RPCs.
+- Original owner-only RPC permissions preserved.
+- Processing blocked by database constraint.
+- Storage deletion permissions not granted.
+
+Next: Phase E - Protected internal endpoint.
+
+<!-- PHASE-D-VALIDATED: 2026-12-03 -->

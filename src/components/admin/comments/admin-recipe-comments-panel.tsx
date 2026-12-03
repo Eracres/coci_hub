@@ -191,7 +191,7 @@ export function AdminRecipeCommentsPanel({
       window.confirm(
         comment.images.length >
         0
-          ? "Esta acción eliminará definitivamente el comentario y sus fotografías. ¿Quieres continuar?"
+          ? "Esta acción eliminará definitivamente el comentario. Sus fotografías quedarán pendientes de limpieza. ¿Quieres continuar?"
           : "Esta acción eliminará el comentario definitivamente. ¿Quieres continuar?",
       );
 

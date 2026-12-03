@@ -6,6 +6,117 @@ Updated: 2026-12-03 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: 26658de
+Accumulated acceptance tests: 291/291
+
+Phase A: consolidated.
+Phase B: consolidated.
+Phase C.1: consolidated (12/12).
+Phase C.2: consolidated (21/21).
+Phase C.3: consolidated at SQL level (18/18).
+Phase D: consolidated (26/26).
+Phase E: consolidated (16/16).
+Phase F: consolidated (18/18).
+Phase G: validated (13/13).
+
+Latest database migration:
+20261203024613_reconcile_orphan_comment_images.sql
+
+This commit becomes the new baseline after push
+and remote verification.
+
+## Next action
+
+Phase H - Direct deletion protection.
+
+Inspect effective Storage policies and privileges.
+Remove direct comment image deletion permissions
+from ordinary users and administrators.
+
+Design restricted dedicated worker Storage access.
+Preserve existing uploads and protected image delivery.
+Keep processing locked until final validation.
+
+## Latest verified inventory
+
+- Storage metadata objects: 13.
+- Attached images: 10.
+- Pending cleanup tasks: 7.
+- Two detached test image paths retained in metadata.
+
+CLN-G13 passed with rollback and unchanged queue.
+
+These counts are historical snapshots.
+
+## Preserved integration fixture
+
+Outside Git:
+ /workspaces/cocihub-audits/phase-f-fixture.json
+
+One actual uploaded PNG and one unused reserved path.
+
+Earliest reconciliation eligibility:
+2026-12-03T04:28:30.515293Z.
+
+Verify expired upload rejection and real queue admission.
+Do not publish or delete the fixture prematurely.
+Do not modify Storage metadata directly.
+
+## Outstanding safeguards
+
+- Restricted Storage deletion privileges.
+- Production technical client integration.
+- Independent physical Storage verification.
+- Actual late and in-flight upload tests.
+- Final real orphan reconciliation.
+- Scheduled reconciliation integration.
+- Direct deletion protection (H).
+- Final security and regression validation (I).
+
+Application cutover constant: false.
+Database processing release: locked.
+Physical deletion permissions: not granted.
+
+Use a controlled technical email address before release.
+
+## Future functionality
+
+High priority: display the author of each recipe.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+See DEVELOPMENT_STATUS.md.
+
+## Environment continuity
+
+Use the existing Codespace when changing computers.
+See TD-016 for PostgreSQL and SSL configuration.
+
+Deliver scripts as copyable code blocks unless
+downloadable files are explicitly requested.
+
+Read the master prompt and all five living documents.
+Do not repeat validated audits without a technical reason.
+Do not invent missing historical audit entries.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap when checking TAP summaries.
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-03 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: be52508
 Accumulated acceptance tests: 278/278
 
@@ -93,10 +204,6 @@ Do not repeat validated audits without a technical reason.
 Do not invent missing historical audit entries.
 
 Use git --no-pager for scripted diff and review operations.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 
@@ -468,3 +575,5 @@ and their runtime tests are complete.
 <!-- PHASE-E-VALIDATED: 2026-12-03 -->
 
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
+
+<!-- PHASE-G-VALIDATED: 2026-12-03 -->

@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: be52508
-Registered acceptance tests: 278/278
+Previous verified technical commit: 26658de
+Registered acceptance tests: 291/291
 
 ## Cleanup processor implementation
 
@@ -31,8 +31,8 @@ Registered acceptance tests: 278/278
 | D | Technical client and processor | Validated: 26/26; processing locked |
 | E | Protected internal endpoint | Validated: 16/16; locked |
 | F | Orphan reconciliation | Validated: 18/18; final integration pending |
-| G | Community service integration | Next |
-| H | Direct deletion protection | Pending |
+| G | Community service integration | Validated: 13/13 |
+| H | Direct deletion protection | Next |
 | I | Final tests and consolidation | Pending |
 
 ## Processor roadmap
@@ -329,3 +329,40 @@ Worker processing remains locked.
 Next: Phase G - Community service integration.
 
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
+
+## Phase G - Validated
+
+Six source files adapted.
+One automated regression test file added.
+Database migrations: none.
+
+Total Phase G: 13/13.
+Accumulated registered acceptance tests: 291/291.
+
+CLN-G01 to CLN-G10: automated tests passed.
+CLN-G11 and CLN-G12: actual comment deletions passed.
+CLN-G13: authenticated SQL rollback test passed.
+
+Worker processing remains locked.
+
+Next: Phase H - Direct deletion protection.
+
+## Future community roadmap - 2026-12-03
+
+High priority:
+- Display the public author name on each recipe.
+- Consider author avatar and public profile integration.
+
+Future social development:
+- Replies to comments, including moderation.
+- Friend requests and friendship management.
+- Private messaging between users.
+- Privacy, blocking, reporting and notifications.
+
+Author attribution takes priority over social expansion.
+
+These are planned features, not implemented functionality.
+Social development is deferred until the current
+community infrastructure is secured and validated.
+
+<!-- PHASE-G-VALIDATED: 2026-12-03 -->

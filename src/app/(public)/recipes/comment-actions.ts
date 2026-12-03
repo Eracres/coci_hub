@@ -8,7 +8,6 @@ import {
   addRecipeComment,
   createRecipeCommentImageUpload,
   deleteRecipeComment,
-  removeRecipeCommentImages,
   setRecipeCommentImages,
   updateRecipeComment,
   updateRecipeCommentWithImages,
@@ -272,91 +271,6 @@ export async function createRecipeCommentImageUploadAction(
   ) {
     console.error(
       "CREATE RECIPE COMMENT IMAGE UPLOAD ERROR:",
-      error,
-    );
-
-
-    return {
-      success:
-        false,
-
-      message:
-        getCommentErrorMessage(
-          error,
-        ),
-    };
-  }
-}
-
-
-/* =========================================================
-   REMOVE COMMENT IMAGES
-========================================================= */
-
-export async function removeRecipeCommentImagesAction(
-  imagePaths:
-    string[],
-): Promise<RecipeCommentActionResult> {
-  const normalizedImagePaths =
-    imagePaths
-      .map(
-        (
-          imagePath,
-        ) =>
-          imagePath.trim(),
-      )
-      .filter(
-        Boolean,
-      );
-
-
-  if (
-    normalizedImagePaths.length ===
-    0
-  ) {
-    return {
-      success:
-        true,
-
-      message:
-        "No hay fotos que eliminar.",
-    };
-  }
-
-
-  if (
-    normalizedImagePaths.length >
-    3
-  ) {
-    return {
-      success:
-        false,
-
-      message:
-        "La petición contiene demasiadas fotos.",
-    };
-  }
-
-
-  try {
-    await removeRecipeCommentImages(
-      normalizedImagePaths,
-    );
-
-
-    return {
-      success:
-        true,
-
-      message:
-        "Fotos eliminadas.",
-    };
-
-  } catch (
-    error
-  ) {
-    console.error(
-      "REMOVE RECIPE COMMENT IMAGES ERROR:",
       error,
     );
 

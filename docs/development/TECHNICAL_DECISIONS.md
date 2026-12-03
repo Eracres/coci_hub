@@ -376,3 +376,26 @@ Do not confuse ordinary TEST accounts with technical
 cleanup or image reader identities.
 
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
+
+## TD-024 - Transactional community deletion
+
+Status: Implemented and validated.
+
+Use existing authorized SQL RPCs for comment deletion.
+
+Register detached paths through transactional triggers.
+Do not delete comment image objects from application
+services or browser components.
+
+Reconcile abandoned uploads after applicable
+reservation expiration and grace periods.
+
+Preserve moderation and route revalidation.
+
+Distinguish immediate comment deletion from deferred
+physical image cleanup in administrative messages.
+
+Remove direct Storage deletion privileges in Phase H.
+Keep the cleanup worker locked.
+
+<!-- PHASE-G-VALIDATED: 2026-12-03 -->

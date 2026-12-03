@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase F validated |
+| 11 | Cleanup and reconciliation processor | In progress: Phase G validated |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -261,3 +261,39 @@ physical deletion remain pending integrated validation.
 Next: Phase G - Community service integration.
 
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
+
+## Cleanup processor - Phase G
+
+Previous verified commit: 26658de.
+
+Author and administrator deletion now delegate to
+transactional SQL RPCs. Direct application-level image
+removal interfaces have been removed.
+
+Moderation, authorization and route revalidation
+remain unchanged. Administrative messages distinguish
+comment deletion from deferred physical cleanup.
+
+Validation:
+- Automated service regression: 10/10.
+- Real image-bearing deletions: 2/2.
+- Text-only deletion: 1/1.
+- TypeScript and build: operator-confirmed passed.
+- Total Phase G: 13/13.
+- Accumulated acceptance tests: 291/291.
+
+Verified inventory:
+- Storage metadata objects: 13.
+- Attached images: 10.
+- Pending cleanup tasks: 7.
+- Both detached test images remain in metadata.
+
+CLN-G13 confirmed identical queue counts (7 before
+and 7 after) and successful rollback.
+
+Physical object verification and direct Storage
+deletion protection remain pending.
+
+Next: Phase H - Direct deletion protection.
+
+<!-- PHASE-G-VALIDATED: 2026-12-03 -->

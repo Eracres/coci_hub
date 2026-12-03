@@ -169,48 +169,14 @@ export async function deleteAdminRecipeCommentAction(
 
 
   try {
-    const result =
-      await deleteAdminRecipeComment(
-        commentId,
-      );
+    await deleteAdminRecipeComment(commentId);
 
-
-    revalidateCommentPaths(
-      recipeSlug,
-    );
-
-
-    if (
-      result.storageCleanupFailed
-    ) {
-      return {
-        success:
-          true,
-
-        warning:
-          true,
-
-        message:
-          result.deletedImageCount ===
-          1
-            ? "Comentario eliminado, pero no se pudo limpiar su imagen de Storage."
-            : `Comentario eliminado, pero no se pudieron limpiar sus ${result.deletedImageCount} imágenes de Storage.`,
-      };
-    }
-
+    revalidateCommentPaths(recipeSlug);
 
     return {
-      success:
-        true,
-
-      warning:
-        false,
-
-      message:
-        result.deletedImageCount >
-        0
-          ? "Comentario e imágenes eliminados definitivamente."
-          : "Comentario eliminado definitivamente.",
+      success: true,
+      warning: false,
+      message: "Comentario eliminado definitivamente.",
     };
 
   } catch (

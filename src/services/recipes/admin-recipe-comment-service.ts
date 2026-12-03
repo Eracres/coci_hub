@@ -7,9 +7,6 @@ import {
 } from "@/lib/recipes/recipe-image-delivery";
 
 
-const RECIPE_COMMENT_IMAGES_BUCKET =
-  "recipe-comment-images";
-
 
 
 export type AdminRecipeCommentImage = {
@@ -68,14 +65,6 @@ export type AdminRecipeComment = {
     string;
 };
 
-
-export type DeleteAdminRecipeCommentResult = {
-  deletedImageCount:
-    number;
-
-  storageCleanupFailed:
-    boolean;
-};
 
 
 type AdminRecipeCommentRow = {
@@ -290,98 +279,25 @@ export async function setAdminRecipeCommentHidden(
 
 
 /* =========================================================
-   DELETE COMMENT + STORAGE IMAGES
+   DELETE COMMENT AND QUEUE DETACHED IMAGES
 ========================================================= */
 
 export async function deleteAdminRecipeComment(
-  commentId:
-    string,
-): Promise<DeleteAdminRecipeCommentResult> {
-  const supabase =
-    await createClient();
+  commentId: string,
+): Promise<void> {
+  const supabase = await createClient();
 
+  const { error } = await supabase.rpc(
+    "admin_delete_recipe_comment_with_images",
+    {
+      p_comment_id: commentId,
+    },
+  );
 
-  const {
-    data,
-    error,
-  } =
-    await supabase.rpc(
-      "admin_delete_recipe_comment_with_images",
-      {
-        p_comment_id:
-          commentId,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     throw error;
   }
 
-
-  const imagePaths =
-    Array.isArray(
-      data,
-    )
-      ? (
-          data as string[]
-        )
-      : [];
-
-
-  if (
-    imagePaths.length ===
-    0
-  ) {
-    return {
-      deletedImageCount:
-        0,
-
-      storageCleanupFailed:
-        false,
-    };
-  }
-
-
-  const {
-    error:
-      storageError,
-  } =
-    await supabase.storage
-      .from(
-        RECIPE_COMMENT_IMAGES_BUCKET,
-      )
-      .remove(
-        imagePaths,
-      );
-
-
-  if (
-    storageError
-  ) {
-    console.error(
-      "DELETE ADMIN RECIPE COMMENT IMAGES ERROR:",
-      storageError,
-    );
-
-
-    return {
-      deletedImageCount:
-        imagePaths.length,
-
-      storageCleanupFailed:
-        true,
-    };
-  }
-
-
-  return {
-    deletedImageCount:
-      imagePaths.length,
-
-    storageCleanupFailed:
-      false,
-  };
+  // Detached image paths are registered by PostgreSQL
+  // triggers. Physical cleanup is a separate operation.
 }

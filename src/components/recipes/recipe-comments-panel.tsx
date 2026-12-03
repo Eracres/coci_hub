@@ -28,7 +28,6 @@ import {
   addRecipeCommentAction,
   createRecipeCommentImageUploadAction,
   deleteRecipeCommentAction,
-  removeRecipeCommentImagesAction,
   reserveRecipeCommentPublicationAction,
   finalizeRecipeCommentPublicationAction,
   updateRecipeCommentWithImagesAction,
@@ -816,41 +815,6 @@ export function RecipeCommentsPanel({
   }
 
 
-  async function removeUploadedImages(
-    imagePaths:
-      string[],
-  ) {
-    if (
-      imagePaths.length ===
-      0
-    ) {
-      return true;
-    }
-
-
-    const result =
-      await removeRecipeCommentImagesAction(
-        imagePaths,
-      );
-
-
-    if (
-      !result.success
-    ) {
-      console.error(
-        "REMOVE RECIPE COMMENT IMAGES ERROR:",
-        result.message,
-      );
-
-
-      return false;
-    }
-
-
-    return true;
-  }
-
-
   async function uploadCommentImages(
     commentId: string,
     images: SelectedCommentImage[],
@@ -1174,48 +1138,8 @@ export function RecipeCommentsPanel({
 
     startTransition(
       async () => {
-        const comment =
-          comments.find(
-            (
-              item,
-            ) =>
-              item.id ===
-              commentId,
-          );
-
-
-        if (
-          comment &&
-          comment.images.length >
-          0
-        ) {
-          const imagesRemoved =
-            await removeUploadedImages(
-              comment.images.map(
-                (
-                  image,
-                ) =>
-                  image.path,
-              ),
-            );
-
-
-          if (
-            !imagesRemoved
-          ) {
-            setMessage({
-              type:
-                "error",
-
-              text:
-                "No se pudieron eliminar las fotos del comentario.",
-            });
-
-
-            return;
-          }
-        }
-
+        // PostgreSQL deletes the comment and queues
+        // its detached images in the same transaction.
 
         const result =
           await deleteRecipeCommentAction(

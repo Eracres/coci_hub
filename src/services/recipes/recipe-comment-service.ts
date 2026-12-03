@@ -7,9 +7,6 @@ import {
 } from "@/lib/recipes/recipe-image-delivery";
 
 
-const RECIPE_COMMENT_IMAGES_BUCKET =
-  "recipe-comment-images";
-
 
 
 export type RecipeCommentImage = {
@@ -319,46 +316,6 @@ export async function createRecipeCommentImageUpload(
     throw new Error("Invalid edit image reservation");
   }
   return { path: data };
-}
-
-
-/* =========================================================
-   REMOVE COMMENT IMAGES
-========================================================= */
-
-export async function removeRecipeCommentImages(
-  imagePaths:
-    string[],
-) {
-  if (
-    imagePaths.length ===
-    0
-  ) {
-    return;
-  }
-
-
-  const supabase =
-    await createClient();
-
-
-  const {
-    error,
-  } =
-    await supabase.storage
-      .from(
-        RECIPE_COMMENT_IMAGES_BUCKET,
-      )
-      .remove(
-        imagePaths,
-      );
-
-
-  if (
-    error
-  ) {
-    throw error;
-  }
 }
 
 

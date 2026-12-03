@@ -22,7 +22,10 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase E real HTTP | 2 | 2 |
 | Cleanup phase F SQL reconciliation | 16 | 16 |
 | Cleanup phase F real Storage integration | 2 | 2 |
-| Total | 278 | 278 |
+| Cleanup phase G automated services | 10 | 10 |
+| Cleanup phase G real image comment deletions | 2 | 2 |
+| Cleanup phase G text-only deletion | 1 | 1 |
+| Total | 291 | 291 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -383,3 +386,40 @@ Limitations:
 - Physical deletion and automatic execution remain disabled.
 
 <!-- PHASE-F-VALIDATED: 2026-12-03 -->
+
+## CLN-G01 to CLN-G13 - Phase G
+
+| ID | Test | Result |
+|---|---|---|
+| CLN-G01 | Author deletion uses only SQL RPC | PASS |
+| CLN-G02 | Author RPC error is preserved | PASS |
+| CLN-G03 | Administrator deletion uses only SQL RPC | PASS |
+| CLN-G04 | Administrator RPC error is preserved | PASS |
+| CLN-G05 | Author action reports successful deletion | PASS |
+| CLN-G06 | Author action reports authorization rejection | PASS |
+| CLN-G07 | Administrator action preserves route revalidation | PASS |
+| CLN-G08 | Administrator rejection does not revalidate | PASS |
+| CLN-G09 | Obsolete direct removal interfaces are absent | PASS |
+| CLN-G10 | Hide and restore regression | PASS |
+| CLN-G11 | Real author deletion queues image and preserves metadata | PASS |
+| CLN-G12 | Real administrator deletion queues image and preserves metadata | PASS |
+| CLN-G13 | Text-only deletion leaves cleanup queue unchanged | PASS |
+
+Evidence:
+- Automated tests: 10 passed, 0 failed.
+- Actual image-bearing deletions: 2/2.
+- Both detached image paths queued and metadata retained.
+- CLN-G13: PZ002, passed true, rollback verified.
+- CLN-G13 queue count: 7 before and 7 after.
+- TypeScript and production build operator-confirmed.
+
+Total Phase G: 13/13.
+Accumulated acceptance tests: 291/291.
+
+Limitations:
+- Automated tests use mocked dependencies.
+- Storage metadata is not independent binary verification.
+- CLN-G13 is an authenticated SQL test, not browser E2E.
+- Direct Storage deletion permissions remain until H.
+
+<!-- PHASE-G-VALIDATED: 2026-12-03 -->

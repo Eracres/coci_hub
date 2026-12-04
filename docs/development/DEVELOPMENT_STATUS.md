@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 0245785
-Registered acceptance tests: 388/388
+Previous verified technical commit: 4724f4d
+Registered acceptance tests: 430/430
 
 ## Cleanup processor implementation
 
@@ -27,13 +27,13 @@ Registered acceptance tests: 388/388
 |---|---|---|
 | A | Persistent cleanup queue | Consolidated: 18/18 |
 | B | Claim, completion and retries | Consolidated: 18/18 |
-| C | References and concurrency protection | SQL validated; external Storage tests pending |
+| C | References and concurrency protection | Integrated TEST validation; residual external races pending release review |
 | D | Technical client and processor | Validated: 26/26; processing locked |
 | E | Protected internal endpoint | Validated: 16/16; locked |
-| F | Orphan reconciliation | Validated: 18/18; final integration pending |
+| F | Orphan reconciliation | Validated in TEST, including real scheduled execution |
 | G | Community service integration | Validated: 13/13 |
 | H | Direct deletion protection | Validated: 28/28; processing locked |
-| I | Final tests and consolidation | In progress: I.6.1 validated; I.6.3 unresolved |
+| I | Final tests and consolidation | TEST implementation validated; release requirements remain open |
 
 ## Processor roadmap
 
@@ -46,16 +46,16 @@ Registered acceptance tests: 388/388
 | 05 | Private schema audit | Complete |
 | 06 | Community service audit | Complete |
 | 07 | Image and task inventory | Complete |
-| 08 | Definitive processor design | In progress |
-| 09 | Secure task claiming | SQL validated; concurrent sessions pending |
-| 10 | Reference and concurrency protection | SQL concurrency validated; Storage pending |
-| 11 | Storage integration | Pending |
-| 12 | Retries and idempotency | SQL retries validated; Storage pending |
-| 13 | Orphan reconciliation | Pending |
-| 14 | Direct deletion protection | Pending |
-| 15 | SQL and SDK tests | Pending |
-| 16 | Functional and regression tests | Pending |
-| 17 | Final validation and consolidation | Pending |
+| 08 | Definitive processor design | Implemented and TEST-validated; deployment scheduling pending |
+| 09 | Secure task claiming | Real concurrent sessions validated |
+| 10 | Reference and concurrency protection | TEST-validated; late external races remain open |
+| 11 | Storage integration | Real Storage integration validated |
+| 12 | Retries and idempotency | Validated within tested scenarios |
+| 13 | Orphan reconciliation | Scheduled reconciliation validated in TEST |
+| 14 | Direct deletion protection | Validated |
+| 15 | SQL and SDK tests | Validated |
+| 16 | Functional and regression tests | Validated within tested scope |
+| 17 | Final validation and consolidation | TEST checkpoint; production release pending |
 
 ## Phase A - Consolidated
 
@@ -492,3 +492,79 @@ Proceed with secure automation only after the remaining
 functional safeguards are validated.
 
 <!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->
+
+
+## Phase I - Final TEST consolidation
+
+Date: 2026-12-04.
+
+Implemented and accepted:
+- Individual image editing.
+- Complete comment deletion and transactional queue registration.
+- Deterministic Europe/Madrid timestamp formatting.
+- Automatic session-bound cleanup claims.
+- Persistent bounded reconciliation cursor.
+- Inactive hourly reconciliation cron registration.
+- Real scheduled execution and concurrent worker isolation.
+- Complete processing of the seven I.6 image fixtures.
+
+Additional accepted checks: 42.
+Accumulated registered checks: 430/430.
+
+Final regression:
+- Repository automated test suite: PASS.
+- TypeScript: PASS.
+- Production build: PASS.
+
+Regression executions are not counted twice.
+
+### Latest verified TEST inventory
+
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Processing tasks: 0.
+- Completed cleanup tasks: 16.
+- Failed cleanup tasks: 0.
+- Missing attached images: 0.
+- Queued paths still attached: 0.
+- Temporary Storage permits: 0.
+- Automatic worker processing: disabled.
+- Active processing release: disabled.
+- Reconciliation cron job: disabled.
+- Reconciliation runner: disabled.
+
+
+### Next community development
+
+- Consolidate the remaining PZPUB audit results.
+- Recipe author attribution.
+- Ratings and quotas.
+- Comment pagination.
+- Community recipe integrity.
+
+Do not repeat the validated cleanup implementation
+without a technical reason.
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->

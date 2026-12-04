@@ -554,7 +554,7 @@ repetition without weakening security checks.
 
 ## TD-030 - Deterministic comment timestamp rendering
 
-Status: Pending implementation.
+Status: Implemented and validated in TEST.
 
 Observed SSR/client hydration mismatch due to implicit
 runtime timezone differences in Intl.DateTimeFormat.
@@ -569,3 +569,81 @@ formatting policy. Preserve the frontend source delivery
 rules in TD-029.
 
 <!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->
+
+
+## TD-030 - Implementation follow-up
+
+Use an explicit Europe/Madrid timezone in Intl.DateTimeFormat.
+The runtime timezone no longer determines comment timestamps.
+
+Four timezone regression checks and browser hydration passed.
+Future internationalization may introduce user timezone preferences.
+
+## TD-031 - Automatic session-bound processing release
+
+Status: Implemented and validated in TEST.
+
+Retain the manually scoped processing mode.
+Automatic mode is independently owner-controlled.
+
+Serialize claims through the worker identity singleton.
+Bind each automatic release to one path and Auth session.
+Retain existing five-minute leases and 45-second Storage permits.
+
+Close successful releases transactionally.
+After failure, retain the release window until expiry
+to reduce the risk of overlapping uncertain requests.
+
+Reuse the existing retry and exhausted-task mechanisms.
+Do not grant unrestricted deletion permissions.
+
+Both processing switches remain disabled after TEST.
+
+## TD-032 - Bounded scheduled reconciliation
+
+Status: Implemented and validated in TEST.
+
+Use pg_cron for owner-only database reconciliation.
+Use a persistent UUID cursor, one page of up to 100 objects,
+and transactional cursor advancement.
+
+Default schedule: hourly.
+Register both the runner and Cron job as disabled.
+
+Keep the application HTTP scheduler separate.
+Do not store HTTP authentication credentials in Cron commands.
+Permanent application scheduling remains deployment work.
+
+Real scheduled execution was verified against 17 objects.
+Multi-page scheduled execution requires additional validation.
+
+## TD-033 - TEST consolidation and release separation
+
+Status: TEST-validated checkpoint.
+
+Do not equate development validation with production readiness.
+The application endpoint and database activation remain locked.
+
+Preserve unresolved release conditions in the continuity record.
+Do not reopen completed development work without a technical reason.
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->

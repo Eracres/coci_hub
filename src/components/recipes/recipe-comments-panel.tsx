@@ -91,6 +91,7 @@ function formatCommentDate(value: string) {
   return new Intl.DateTimeFormat("es-ES", {
     dateStyle: "medium",
     timeStyle: "short",
+    timeZone: "Europe/Madrid",
   }).format(date);
 }
 
@@ -1405,7 +1406,7 @@ export function RecipeCommentsPanel({
                           </button>
 
                           <span className="text-xs text-muted-foreground">
-                            JPG, PNG o WebP · máximo 5 MB
+                            JPG, PNG o WebP · máximo 5 MB por foto
                           </span>
                         </div>
 

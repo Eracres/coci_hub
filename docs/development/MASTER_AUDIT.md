@@ -28,12 +28,12 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: I.6.1 validated; I.6.3 unresolved; I.7 pending |
+| 11 | Cleanup and reconciliation processor | Validated in TEST; production release pending |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
 
-Summary: 9 validated, 2 in progress, 3 pending.
+Summary: 9 validated, 1 in progress, 1 TEST-validated with release pending, 3 pending.
 
 ## Cleanup findings
 
@@ -445,3 +445,93 @@ Application endpoint remains locked.
 No production deployment or activation.
 
 <!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->
+
+
+## Cleanup processor - Final TEST consolidation
+
+Date: 2026-12-04.
+Previous verified commit: 4724f4d.
+
+New migrations:
+- 20261204072944_automate_scoped_comment_cleanup_claims.sql
+- 20261204074728_schedule_comment_image_reconciliation.sql
+
+Accepted checks:
+- EDIT-D01 through EDIT-D10: 10/10.
+- DATE-R01 through DATE-R04: 4/4.
+- AUTO-S01 through AUTO-S10: 10/10.
+- SCHED-S01 through SCHED-S08: 8/8.
+- REAL-01 through REAL-10: 10/10.
+
+Previous accepted count: 388.
+Additional accepted checks: 42.
+Accumulated registered checks: 430/430.
+
+The previous I.6.3 failed deletion attempt was superseded
+by a successful 10/10 acceptance run. Its original root
+cause was not established.
+
+The deterministic timestamp correction was verified
+in four runtime timezones and confirmed in the browser.
+
+Automatic scoped claims and session isolation were
+validated through real authenticated sessions.
+
+Cron executed the scheduled reconciler successfully.
+
+Seven detached images were removed through Storage API.
+An independent reader confirmed their unavailability.
+All ten original image SHA-256 hashes were preserved.
+
+### Updated cleanup finding dispositions
+
+- CLN-08: Application deletion integration validated.
+- CLN-09: Admin cleanup integration validated.
+- CLN-10: Reserved uploads and orphan reconciliation implemented.
+- CLN-11: Direct deletion protection validated.
+- CLN-12: SQL coordination and worker concurrency validated;
+  residual external upload/deletion race review remains open.
+
+Historical pending statements above are retained as
+records of their original development checkpoints.
+This entry supersedes their current TEST status.
+
+### Final observed TEST inventory
+
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Processing tasks: 0.
+- Completed cleanup tasks: 16.
+- Failed cleanup tasks: 0.
+- Missing attached images: 0.
+- Queued paths still attached: 0.
+- Temporary Storage permits: 0.
+- Automatic worker processing: disabled.
+- Active processing release: disabled.
+- Reconciliation cron job: disabled.
+- Reconciliation runner: disabled.
+
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->

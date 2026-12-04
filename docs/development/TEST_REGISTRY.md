@@ -40,7 +40,12 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Phase I.6.1 real replacement checks | 10 | 10 |
 | Phase I.6.1 automated editor checks | 9 | 9 |
 | Phase I.6.1 SQL security and atomicity | 10 | 10 |
-| Total | 388 | 388 |
+| Phase I.6.3 final comment deletion | 10 | 10 |
+| Phase I.6.4 deterministic timestamp regression | 4 | 4 |
+| Phase I.7.1 automatic authorization SQL | 10 | 10 |
+| Phase I.7.2 reconciliation scheduler SQL | 8 | 8 |
+| Phase I.7.3-I.7.4 real integration | 10 | 10 |
+| Total | 430 | 430 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -643,3 +648,121 @@ It is not a claim that every planned regression passed.
 Do not count the repeated G regression suite again.
 
 <!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->
+
+
+## Phase I.6.3 - Accepted deletion regression
+
+Evidence: COCIHUB - FINAL COMMENT DELETION.
+EDIT-D01 through EDIT-D10: PASS 10/10.
+
+The previous 6/10 attempt is historical and not credited.
+The final successful battery is counted once.
+
+## Phase I.6.4 - Deterministic timestamp regression
+
+| ID | Check | Result |
+|---|---|---|
+| DATE-R01 | Runtime timezone independence | PASS |
+| DATE-R02 | Madrid winter time | PASS |
+| DATE-R03 | Madrid summer time | PASS |
+| DATE-R04 | Invalid date handling | PASS |
+
+Browser hydration regression: operator-confirmed.
+Three remaining comment authors had no configured avatar.
+
+## Phase I.7.1 - Automatic authorization
+
+Evidence: COCIHUB - AUTOMATIC CLEANUP AUTHORIZATION.
+Migration: 20261204072944_automate_scoped_comment_cleanup_claims.sql
+
+| ID | Check | Result |
+|---|---|---|
+| AUTO-S01 | Disabled default | PASS |
+| AUTO-S02 | Effective privileges | PASS |
+| AUTO-S03 | Automatic scoped claim | PASS |
+| AUTO-S04 | Session isolation | PASS |
+| AUTO-S05 | Exclusive claim | PASS |
+| AUTO-S06 | Successful release closure | PASS |
+| AUTO-S07 | Exact Storage authorization | PASS |
+| AUTO-S08 | Premature completion rejection | PASS |
+| AUTO-S09 | Retry and expiry recovery | PASS |
+| AUTO-S10 | Storage integrity | PASS |
+
+Result: 10/10.
+SQLSTATE: PZ002.
+Intentional rollback and post-test disabled state confirmed.
+These SQL tests use simulated JWT claims.
+
+## Phase I.7.2 - Reconciliation scheduler
+
+Evidence: COCIHUB - RECONCILIATION SCHEDULER.
+Migration: 20261204074728_schedule_comment_image_reconciliation.sql
+
+| ID | Check | Result |
+|---|---|---|
+| SCHED-S01 | Extension installed | PASS |
+| SCHED-S02 | Inactive job registration | PASS |
+| SCHED-S03 | Disabled default | PASS |
+| SCHED-S04 | Effective privileges | PASS |
+| SCHED-S05 | Runner execution | PASS |
+| SCHED-S06 | Repeated execution | PASS |
+| SCHED-S07 | Queue and Storage preservation | PASS |
+| SCHED-S08 | Disabled runner | PASS |
+
+Result: 8/8.
+SQLSTATE: PZ002.
+Intentional rollback confirmed.
+
+## Phase I.7.3-I.7.4 - Real integration
+
+Evidence: COCIHUB - I7 REAL INTEGRATION.
+
+| ID | Check | Result |
+|---|---|---|
+| REAL-01 | Actual Cron execution | PASS |
+| REAL-02 | Reconciliation inventory preserved | PASS |
+| REAL-03 | Seventeen existing images downloaded | PASS |
+| REAL-04 | Exclusive concurrent claim | PASS |
+| REAL-05 | Real session isolation | PASS |
+| REAL-06 | Seven Storage deletions | PASS |
+| REAL-07 | Seven images independently unavailable | PASS |
+| REAL-08 | Ten original SHA-256 hashes preserved | PASS |
+| REAL-09 | Empty queue returns idle | PASS |
+| REAL-10 | Final integrity and shutdown | PASS |
+
+Result: 10/10.
+
+The real test reused the production TypeScript client,
+repository and processor through a CLI integration harness.
+The internal HTTP endpoint was not released.
+
+Final automated regression suite: PASS.
+TypeScript: PASS.
+Production build: PASS.
+No duplicate acceptance credit.
+
+Accumulated accepted checks: 430/430.
+
+This mixed historical registry is not a claim that every
+possible or planned security scenario has been tested.
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->

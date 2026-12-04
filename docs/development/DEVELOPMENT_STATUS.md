@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: ec950e9
-Registered acceptance tests: 445/445
+Previous verified technical commit: 37ec9d7
+Registered acceptance tests: 470/470
 
 ## Cleanup processor implementation
 
@@ -604,13 +604,12 @@ No new migration or application source modification.
 
 ## Remaining initial-release development
 
-1. Recipe author attribution.
-2. Ratings and quotas.
-3. Comment pagination.
-4. Community recipe integrity.
-5. Final visual identity and user experience.
-6. Final security, performance and release validation.
-7. Production deployment.
+1. Ratings and quotas.
+2. Comment pagination.
+3. Community recipe integrity.
+4. Final visual identity and user experience.
+5. Final security, performance and release validation.
+6. Production deployment.
 
 The existing cleanup production-release requirements
 remain mandatory and are not superseded by this record.
@@ -639,3 +638,68 @@ initial-release feature, independently of full public
 social profiles.
 
 <!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
+
+
+## Recipe author attribution - TEST consolidation
+
+Date: 2026-12-04.
+Previous verified commit: 37ec9d7.
+
+Migration:
+20261204145248_add_public_recipe_author_attribution.sql
+
+RPC:
+public.get_published_recipe_author(uuid)
+
+Implementation:
+- Public recipe author service.
+- Independent author attribution component.
+- Integration into the existing public rating summary.
+- Author name and avatar displayed before ratings.
+- Initials fallback for unavailable or failed avatars.
+- Existing bibliographic recipe source attribution preserved.
+
+Validation:
+- SQL acceptance checks: 15/15.
+- Audited relations preserved: 5/5.
+- Intentional rollback confirmed.
+- Existing avatar metadata verified.
+- Automated author checks: 10/10.
+- Full automated regression: 220/220.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Browser validation:
+General browser operation confirmed by the operator. Individual browser acceptance criteria remain uncredited until explicitly confirmed.
+
+Registered acceptance checks:
+- Previous baseline: 445.
+- New SQL checks: 15.
+- New automated checks: 10.
+- Newly credited browser checks: 0.
+- Current accumulated register: 470/470.
+
+Repeated regression checks are not counted twice.
+The historical acceptance baseline remains carried forward.
+
+No changes to profile or recipe RLS policies.
+No changes to Storage policies.
+No production deployment or worker activation.
+
+Full public profiles and additional social features
+remain deferred until after the initial launch.
+
+The existing personalized-avatar verification requirement
+for other application surfaces is not automatically
+resolved by this recipe author implementation.
+
+
+Recipe attribution implementation is consolidated in TEST.
+Any uncredited browser checks remain release-validation
+items, not a reason to repeat the SQL or automated suite.
+
+Next implementation:
+Audit 12 - Ratings and quotas.
+
+<!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->

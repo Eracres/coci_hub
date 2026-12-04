@@ -689,3 +689,47 @@ initial-release feature, independently of full public
 social profiles.
 
 <!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
+
+
+## TD-035 - Minimal public recipe author attribution
+
+Status: Implemented and validated in TEST.
+
+Expose author attribution through a restricted
+SECURITY DEFINER RPC accepting a recipe identifier.
+
+Return data only for published recipes.
+
+Expose only:
+- Public display name.
+- Verified local avatar path, when available.
+
+Preserve profile RLS and direct-access restrictions.
+
+Display name priority:
+1. Display name.
+2. Username.
+3. Usuario de CociHub.
+
+Only canonical local avatar paths with matching
+ownership and existing Storage metadata are accepted.
+
+External or invalid avatar references use initials.
+Actual browser image loading remains independent
+of database metadata existence.
+
+Use a separate public author service and reusable
+visual attribution component.
+
+Compose author attribution before ratings using
+the existing public recipe summary component.
+
+The recipe page and rating-control component remain
+unchanged.
+
+Do not expose private profile configuration or
+classify recipes as official based on administrator role.
+
+Do not introduce full public profiles before launch.
+
+<!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->

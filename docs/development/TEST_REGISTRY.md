@@ -46,7 +46,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Phase I.7.2 reconciliation scheduler SQL | 8 | 8 |
 | Phase I.7.3-I.7.4 real integration | 10 | 10 |
 | Audit 08 - PZPUB atomic publication | 15 | 15 |
-| Total | 445 | 445 |
+| Recipe author attribution SQL | 15 | 15 |
+| Recipe author attribution automated | 10 | 10 |
+| Total | 470 | 470 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -838,3 +840,97 @@ No direct Storage modifications were performed.
 No repeated functional or cleanup tests are counted.
 
 <!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
+
+
+## Recipe author attribution - TEST consolidation
+
+Date: 2026-12-04.
+Previous verified commit: 37ec9d7.
+
+Migration:
+20261204145248_add_public_recipe_author_attribution.sql
+
+RPC:
+public.get_published_recipe_author(uuid)
+
+Implementation:
+- Public recipe author service.
+- Independent author attribution component.
+- Integration into the existing public rating summary.
+- Author name and avatar displayed before ratings.
+- Initials fallback for unavailable or failed avatars.
+- Existing bibliographic recipe source attribution preserved.
+
+Validation:
+- SQL acceptance checks: 15/15.
+- Audited relations preserved: 5/5.
+- Intentional rollback confirmed.
+- Existing avatar metadata verified.
+- Automated author checks: 10/10.
+- Full automated regression: 220/220.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Browser validation:
+General browser operation confirmed by the operator. Individual browser acceptance criteria remain uncredited until explicitly confirmed.
+
+Registered acceptance checks:
+- Previous baseline: 445.
+- New SQL checks: 15.
+- New automated checks: 10.
+- Newly credited browser checks: 0.
+- Current accumulated register: 470/470.
+
+Repeated regression checks are not counted twice.
+The historical acceptance baseline remains carried forward.
+
+No changes to profile or recipe RLS policies.
+No changes to Storage policies.
+No production deployment or worker activation.
+
+Full public profiles and additional social features
+remain deferred until after the initial launch.
+
+The existing personalized-avatar verification requirement
+for other application surfaces is not automatically
+resolved by this recipe author implementation.
+
+| ID | Acceptance criterion | Result |
+|---|---|---|
+| AUTHOR-01 | Function security and ACL | PASS |
+| AUTHOR-02 | Anonymous public attribution | PASS |
+| AUTHOR-03 | Unpublished recipes blocked | PASS |
+| AUTHOR-04 | Unknown and null recipe identifiers | PASS |
+| AUTHOR-05 | Direct anonymous profile access blocked | PASS |
+| AUTHOR-06 | Authenticated foreign user | PASS |
+| AUTHOR-07 | Owner receives same public contract | PASS |
+| AUTHOR-08 | Display name priority | PASS |
+| AUTHOR-09 | Username fallback | PASS |
+| AUTHOR-10 | Default display name | PASS |
+| AUTHOR-11 | External avatar fallback | PASS |
+| AUTHOR-12 | Foreign avatar path blocked | PASS |
+| AUTHOR-13 | Missing local avatar fallback | PASS |
+| AUTHOR-14 | Null avatar fallback | PASS |
+| AUTHOR-15 | Post-rollback integrity | PASS |
+| AUTHOR-A01 | Exact RPC and public avatar delivery | PASS |
+| AUTHOR-A02 | Missing avatar does not access Storage | PASS |
+| AUTHOR-A03 | Invalid avatar paths rejected | PASS |
+| AUTHOR-A04 | Empty or malformed author results | PASS |
+| AUTHOR-A05 | RPC and connection errors fail safely | PASS |
+| AUTHOR-A06 | Default name and minimal public result | PASS |
+| AUTHOR-A07 | Initials and author label render correctly | PASS |
+| AUTHOR-A08 | Local avatar renders correctly | PASS |
+| AUTHOR-A09 | Attribution precedes unchanged ratings | PASS |
+| AUTHOR-A10 | Ratings remain available without attribution | PASS |
+| AUTHOR-V01 | Correct recipe author name | Individual confirmation pending |
+| AUTHOR-V02 | Avatar displayed | Individual confirmation pending |
+| AUTHOR-V03 | Placement before ratings | Individual confirmation pending |
+| AUTHOR-V04 | Anonymous visibility | Individual confirmation pending |
+| AUTHOR-V05 | Mobile layout | Individual confirmation pending |
+| AUTHOR-V06 | Ratings, comments and main image preserved | Individual confirmation pending |
+| AUTHOR-V07 | Failed avatar load falls back to initials | Individual confirmation pending |
+
+The complete Node regression suite includes the ten new author tests. Only the ten new tests receive credit.
+
+<!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->

@@ -6,6 +6,217 @@ Updated: 2026-12-04 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: 37ec9d7
+Accumulated registered accepted checks: 470/470
+
+Cleanup phases A through H: consolidated.
+Phase I: implementation validated in TEST.
+Production release: pending explicit review and approval.
+
+Latest migrations:
+- 20261204072944_automate_scoped_comment_cleanup_claims.sql
+- 20261204074728_schedule_comment_image_reconciliation.sql
+- 20261204145248_add_public_recipe_author_attribution.sql
+
+The consolidation commit becomes the new baseline
+after successful push and remote SHA verification.
+
+## Latest verified inventory
+
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Processing tasks: 0.
+- Completed cleanup tasks: 16.
+- Failed cleanup tasks: 0.
+- Missing attached images: 0.
+- Queued paths still attached: 0.
+- Temporary Storage permits: 0.
+- Automatic worker processing: disabled.
+- Active processing release: disabled.
+- Reconciliation cron job: disabled.
+- Reconciliation runner: disabled.
+
+
+The I.6 fixture comment was deleted through the application.
+All seven associated or previously detached fixture images
+were removed through the restricted cleanup worker.
+
+All ten original attached images retain identical SHA-256 hashes.
+All sixteen completed queue records are retained.
+
+Do not recreate the fixture or repeat its deletion.
+
+## Next action
+
+Audit 08 PZPUB: completed, 15/15.
+
+Recipe author attribution implemented and validated in TEST.
+
+Next action: Audit 12 - Ratings and quotas.
+
+Then continue:
+- Comment pagination.
+- Community recipe integrity.
+- Final visual identity.
+- Release validation and production deployment.
+
+Read MASTER_AUDIT.md and DEVELOPMENT_STATUS.md
+before selecting the next implementation task.
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+## Mandatory development methodology
+
+Frontend:
+Provide the full updated file, even for one changed line.
+Provide its exact code command and copyable source in chat.
+Replace through Visual Studio Code.
+No automated search-and-replace frontend scripts.
+
+Backend and infrastructure:
+Continue the established audit, SQL, versioned migration,
+automated validation and consolidation workflow.
+
+See TD-029 for the permanent methodology.
+
+Use Terminal 1 for the development server.
+Use Terminal 2 for maintenance and Git operations.
+Use the CociHub-TEST SQL Editor for database validation.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap for TAP summaries.
+Never use indiscriminate Git staging.
+Do not store credentials in Git.
+Do not count repeated regression tests twice.
+
+Supabase CLI may require reauthentication.
+Check command success before parsing JSON.
+
+## Future functionality
+
+Recipe author attribution: implemented in TEST.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+## Post-launch social expansion
+
+Owner decision: 2026-12-04.
+
+The following features are explicitly deferred until
+after the initial CociHub production launch:
+
+- Replies to comments and thread moderation.
+- Full public user profiles.
+- Friendship requests and relationship management.
+- Private messaging, privacy, blocking and reporting.
+- Notification expansion for new social events.
+
+These features remain on the product roadmap but
+are not prerequisites for the initial release.
+
+Existing comments, moderation and notification
+infrastructure remain within the current product scope.
+
+Basic recipe author attribution remains a high-priority
+initial-release feature, independently of full public
+social profiles.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
+
+
+## Recipe author attribution - TEST consolidation
+
+Date: 2026-12-04.
+Previous verified commit: 37ec9d7.
+
+Migration:
+20261204145248_add_public_recipe_author_attribution.sql
+
+RPC:
+public.get_published_recipe_author(uuid)
+
+Implementation:
+- Public recipe author service.
+- Independent author attribution component.
+- Integration into the existing public rating summary.
+- Author name and avatar displayed before ratings.
+- Initials fallback for unavailable or failed avatars.
+- Existing bibliographic recipe source attribution preserved.
+
+Validation:
+- SQL acceptance checks: 15/15.
+- Audited relations preserved: 5/5.
+- Intentional rollback confirmed.
+- Existing avatar metadata verified.
+- Automated author checks: 10/10.
+- Full automated regression: 220/220.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Browser validation:
+General browser operation confirmed by the operator. Individual browser acceptance criteria remain uncredited until explicitly confirmed.
+
+Registered acceptance checks:
+- Previous baseline: 445.
+- New SQL checks: 15.
+- New automated checks: 10.
+- Newly credited browser checks: 0.
+- Current accumulated register: 470/470.
+
+Repeated regression checks are not counted twice.
+The historical acceptance baseline remains carried forward.
+
+No changes to profile or recipe RLS policies.
+No changes to Storage policies.
+No production deployment or worker activation.
+
+Full public profiles and additional social features
+remain deferred until after the initial launch.
+
+The existing personalized-avatar verification requirement
+for other application surfaces is not automatically
+resolved by this recipe author implementation.
+
+<!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-04 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: ec950e9
 Accumulated registered accepted checks: 445/445
 
@@ -142,10 +353,6 @@ initial-release feature, independently of full public
 social profiles.
 
 <!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 

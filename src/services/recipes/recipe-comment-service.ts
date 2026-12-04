@@ -1,106 +1,57 @@
-import {
-  createClient,
-} from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 
 import {
   buildCommentImageUrl,
 } from "@/lib/recipes/recipe-image-delivery";
 
-
-
+/* =========================================================
+   TYPES
+========================================================= */
 
 export type RecipeCommentImage = {
-  path:
-    string;
-
-  url:
-    string;
+  path: string;
+  url: string;
 };
-
 
 export type RecipeCommentImageUpload = {
-  path:
-    string;
-
+  path: string;
 };
-
 
 export type RecipeComment = {
-  id:
-    string;
-
-  authorId:
-    string;
-
-  authorDisplayName:
-    string;
-
-  authorAvatarUrl:
-    string | null;
-
-  body:
-    string;
-
-  images:
-    RecipeCommentImage[];
-
-  createdAt:
-    string;
-
-  updatedAt:
-    string;
-
-  isOwn:
-    boolean;
+  id: string;
+  authorId: string;
+  authorDisplayName: string;
+  authorAvatarUrl: string | null;
+  body: string;
+  images: RecipeCommentImage[];
+  createdAt: string;
+  updatedAt: string;
+  isOwn: boolean;
 };
-
 
 export type RecipeCommentsResult = {
-  comments:
-    RecipeComment[];
-
-  isAuthenticated:
-    boolean;
+  comments: RecipeComment[];
+  isAuthenticated: boolean;
 };
-
 
 type RecipeCommentRow = {
-  comment_id:
-    string;
-
-  author_id:
-    string;
-
-  author_display_name:
-    string;
-
-  author_avatar_url:
-    string | null;
-
-  body:
-    string;
-
-  image_paths:
-    string[];
-
-  created_at:
-    string;
-
-  updated_at:
-    string;
-
-  is_own:
-    boolean | null;
+  comment_id: string;
+  author_id: string;
+  author_display_name: string;
+  author_avatar_url: string | null;
+  body: string;
+  image_paths: string[];
+  created_at: string;
+  updated_at: string;
+  is_own: boolean | null;
 };
 
+/* =========================================================
+   HELPERS
+========================================================= */
 
-function getImageExtension(
-  mimeType:
-    string,
-) {
-  switch (
-    mimeType
-  ) {
+function getImageExtension(mimeType: string) {
+  switch (mimeType) {
     case "image/jpeg":
       return "jpg";
 
@@ -115,186 +66,105 @@ function getImageExtension(
   }
 }
 
-
 /* =========================================================
    GET COMMENTS
 ========================================================= */
 
 export async function getRecipeComments(
-  recipeId:
-    string,
+  recipeId: string,
 ): Promise<RecipeCommentsResult> {
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
-
-  const {
-    data:
-      claimsData,
-  } =
+  const { data: claimsData } =
     await supabase.auth.getClaims();
 
+  const isAuthenticated = Boolean(
+    claimsData?.claims?.sub,
+  );
 
-  const isAuthenticated =
-    Boolean(
-      claimsData
-        ?.claims
-        ?.sub,
-    );
+  const { data, error } = await supabase.rpc(
+    "get_recipe_comments",
+    {
+      p_recipe_id: recipeId,
+    },
+  );
 
-
-  const {
-    data,
-    error,
-  } =
-    await supabase.rpc(
-      "get_recipe_comments",
-      {
-        p_recipe_id:
-          recipeId,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     console.error(
       "GET RECIPE COMMENTS ERROR:",
       error,
     );
-
 
     throw new Error(
       "No se pudieron cargar los comentarios.",
     );
   }
 
-
-  const rows =
-    (
-      data ??
-      []
-    ) as RecipeCommentRow[];
-
+  const rows = (data ?? []) as RecipeCommentRow[];
 
   return {
-    comments:
-      rows.map(
-        (
-          row,
-        ) => ({
-          id:
-            row.comment_id,
+    comments: rows.map(row => ({
+      id: row.comment_id,
+      authorId: row.author_id,
+      authorDisplayName: row.author_display_name,
+      authorAvatarUrl: row.author_avatar_url,
+      body: row.body,
 
-          authorId:
-            row.author_id,
+      images: (row.image_paths ?? [])
+        .map(path => {
+          const url = buildCommentImageUrl(path);
 
-          authorDisplayName:
-            row.author_display_name,
+          if (!url) {
+            return null;
+          }
 
-          authorAvatarUrl:
-            row.author_avatar_url,
+          return {
+            path,
+            url,
+          };
+        })
+        .filter(
+          (image): image is RecipeCommentImage =>
+            image !== null,
+        ),
 
-          body:
-            row.body,
-
-          images:
-            (
-              row.image_paths ??
-              []
-            )
-              .map(
-                (
-                  path,
-                ) => {
-                  const url =
-                    buildCommentImageUrl(path);
-
-
-                  if (
-                    !url
-                  ) {
-                    return null;
-                  }
-
-
-                  return {
-                    path,
-                    url,
-                  };
-                },
-              )
-              .filter(
-                (
-                  image,
-                ): image is RecipeCommentImage =>
-                  image !==
-                  null,
-              ),
-
-          createdAt:
-            row.created_at,
-
-          updatedAt:
-            row.updated_at,
-
-          isOwn:
-            Boolean(
-              row.is_own,
-            ),
-        }),
-      ),
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      isOwn: Boolean(row.is_own),
+    })),
 
     isAuthenticated,
   };
 }
-
 
 /* =========================================================
    ADD COMMENT
 ========================================================= */
 
 export async function addRecipeComment(
-  recipeId:
-    string,
-
-  body:
-    string,
+  recipeId: string,
+  body: string,
 ) {
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
+  const { data, error } = await supabase.rpc(
+    "add_recipe_comment",
+    {
+      p_recipe_id: recipeId,
+      p_body: body,
+    },
+  );
 
-  const {
-    data,
-    error,
-  } =
-    await supabase.rpc(
-      "add_recipe_comment",
-      {
-        p_recipe_id:
-          recipeId,
-
-        p_body:
-          body,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     throw error;
   }
-
 
   return data as string;
 }
 
-
 /* =========================================================
    RESERVE EDIT IMAGE UPLOAD
+   Legacy compatibility
 ========================================================= */
 
 export async function createRecipeCommentImageUpload(
@@ -302,132 +172,104 @@ export async function createRecipeCommentImageUpload(
   mimeType: string,
 ): Promise<RecipeCommentImageUpload> {
   const extension = getImageExtension(mimeType);
+
   if (!extension) {
     throw new Error("Invalid image type");
   }
 
   const supabase = await createClient();
+
   const { data, error } = await supabase.rpc(
     "reserve_recipe_comment_edit_image",
-    { p_comment_id: commentId, p_extension: extension },
+    {
+      p_comment_id: commentId,
+      p_extension: extension,
+    },
   );
-  if (error) throw error;
+
+  if (error) {
+    throw error;
+  }
+
   if (typeof data !== "string" || !data) {
     throw new Error("Invalid edit image reservation");
   }
-  return { path: data };
-}
 
+  return {
+    path: data,
+  };
+}
 
 /* =========================================================
    SET COMMENT IMAGES
 ========================================================= */
 
 export async function setRecipeCommentImages(
-  commentId:
-    string,
-
-  imagePaths:
-    string[],
+  commentId: string,
+  imagePaths: string[],
 ) {
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
+  const { error } = await supabase.rpc(
+    "set_recipe_comment_images",
+    {
+      p_comment_id: commentId,
+      p_image_paths: imagePaths,
+    },
+  );
 
-  const {
-    error,
-  } =
-    await supabase.rpc(
-      "set_recipe_comment_images",
-      {
-        p_comment_id:
-          commentId,
-
-        p_image_paths:
-          imagePaths,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     throw error;
   }
 }
-
 
 /* =========================================================
    UPDATE COMMENT
 ========================================================= */
 
 export async function updateRecipeComment(
-  commentId:
-    string,
-
-  body:
-    string,
+  commentId: string,
+  body: string,
 ) {
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
+  const { error } = await supabase.rpc(
+    "update_recipe_comment",
+    {
+      p_comment_id: commentId,
+      p_body: body,
+    },
+  );
 
-  const {
-    error,
-  } =
-    await supabase.rpc(
-      "update_recipe_comment",
-      {
-        p_comment_id:
-          commentId,
-
-        p_body:
-          body,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     throw error;
   }
 }
-
 
 /* =========================================================
    DELETE COMMENT
 ========================================================= */
 
 export async function deleteRecipeComment(
-  commentId:
-    string,
+  commentId: string,
 ) {
-  const supabase =
-    await createClient();
+  const supabase = await createClient();
 
+  const { error } = await supabase.rpc(
+    "delete_recipe_comment",
+    {
+      p_comment_id: commentId,
+    },
+  );
 
-  const {
-    error,
-  } =
-    await supabase.rpc(
-      "delete_recipe_comment",
-      {
-        p_comment_id:
-          commentId,
-      },
-    );
-
-
-  if (
-    error
-  ) {
+  if (error) {
     throw error;
   }
 }
 
 /* =========================================================
    ATOMIC COMMENT UPDATE
+   Legacy compatibility
 ========================================================= */
 
 export async function updateRecipeCommentWithImages(
@@ -451,7 +293,6 @@ export async function updateRecipeCommentWithImages(
   }
 }
 
-
 /* =========================================================
    ATOMIC COMMENT PUBLICATION
 ========================================================= */
@@ -464,7 +305,6 @@ export async function reserveRecipeCommentPublication(
   commentId: string;
   paths: string[];
 }> {
-
   const supabase = await createClient();
 
   const { data, error } = await supabase.rpc(
@@ -498,11 +338,9 @@ export async function reserveRecipeCommentPublication(
   };
 }
 
-
 export async function finalizeRecipeCommentPublication(
   commentId: string,
 ): Promise<void> {
-
   const supabase = await createClient();
 
   const { data, error } = await supabase.rpc(
@@ -518,5 +356,81 @@ export async function finalizeRecipeCommentPublication(
 
   if (data !== commentId) {
     throw new Error("Publication could not be confirmed");
+  }
+}
+
+/* =========================================================
+   INDIVIDUAL IMAGE REPLACEMENT RESERVATION
+   Phase I.6.1
+========================================================= */
+
+export async function reserveRecipeCommentReplacementImage(
+  commentId: string,
+  mimeType: string,
+  expectedPaths: string[],
+  removedPaths: string[],
+): Promise<RecipeCommentImageUpload> {
+  const extension = getImageExtension(mimeType);
+
+  if (!extension) {
+    throw new Error("Invalid image type");
+  }
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "reserve_recipe_comment_replacement_image",
+    {
+      p_comment_id: commentId,
+      p_extension: extension,
+      p_expected_paths: expectedPaths,
+      p_removed_paths: removedPaths,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  if (typeof data !== "string" || !data) {
+    throw new Error(
+      "Invalid replacement image reservation",
+    );
+  }
+
+  return {
+    path: data,
+  };
+}
+
+/* =========================================================
+   ATOMIC INDIVIDUAL IMAGE EDITING
+   Phase I.6.1
+========================================================= */
+
+export async function editRecipeCommentImages(
+  commentId: string,
+  body: string,
+  expectedBody: string,
+  expectedPaths: string[],
+  removedPaths: string[],
+  addedPaths: string[],
+): Promise<void> {
+  const supabase = await createClient();
+
+  const { error } = await supabase.rpc(
+    "edit_recipe_comment_images",
+    {
+      p_comment_id: commentId,
+      p_body: body,
+      p_expected_body: expectedBody,
+      p_expected_paths: expectedPaths,
+      p_removed_paths: removedPaths,
+      p_added_paths: addedPaths,
+    },
+  );
+
+  if (error) {
+    throw error;
   }
 }

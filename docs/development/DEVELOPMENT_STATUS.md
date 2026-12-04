@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: afa5ce2
-Registered acceptance tests: 359/359
+Previous verified technical commit: 0245785
+Registered acceptance tests: 388/388
 
 ## Cleanup processor implementation
 
@@ -33,7 +33,7 @@ Registered acceptance tests: 359/359
 | F | Orphan reconciliation | Validated: 18/18; final integration pending |
 | G | Community service integration | Validated: 13/13 |
 | H | Direct deletion protection | Validated: 28/28; processing locked |
-| I | Final tests and consolidation | In progress: I.6 partial |
+| I | Final tests and consolidation | In progress: I.6.1 validated; I.6.3 unresolved |
 
 ## Processor roadmap
 
@@ -422,3 +422,73 @@ The author attribution and future social roadmap
 remain unchanged.
 
 <!-- PHASE-I-CHECKPOINT: 2026-12-03 -->
+
+## Phase I.6.1 - Implemented and validated
+
+Date: 2026-12-04.
+
+Migration:
+20261204015147_enable_individual_comment_image_removal.sql
+
+Application files:
+- src/components/recipes/recipe-comments-panel.tsx
+- src/app/(public)/recipes/comment-actions.ts
+- src/services/recipes/recipe-comment-service.ts
+
+Automated tests:
+tests/comment-image-edit.test.mjs
+
+New RPC functions:
+- public.edit_recipe_comment_images
+- public.reserve_recipe_comment_replacement_image
+
+New checks accepted:
+- Real full-capacity replacement: 10/10.
+- Automated editor tests: 9/9.
+- SQL security and atomicity: 10/10.
+
+Previous baseline: 359.
+New accepted checks: 29.
+Accumulated registered checks: 388.
+
+### Current phase status
+
+| Subphase | Status |
+|---|---|
+| I.1-I.5 | Validated |
+| I.6.1 | Validated |
+| I.6.2 | Operator-confirmed browser regression |
+| I.6.3 | Incomplete: deletion audit 6/10 |
+| I.6.4 | Pending deterministic date formatting and avatar review |
+| I.7 | Pending secure automation |
+| Production release | Not authorized |
+
+### Latest observed TEST inventory
+
+- Comments: 6.
+- Fixture comments: 1.
+- Attached photographs: 13.
+- Storage metadata objects: 17.
+- Pending cleanup tasks: 4.
+- Completed cleanup tasks: 9.
+- Processing or failed tasks: 0.
+- Missing attached images: 0.
+- Queued paths still attached: 0.
+- Fixture objects preserved: 7.
+- Temporary Storage permits: 0.
+- Worker processing: disabled.
+
+### Resume point
+
+Diagnose the final deletion of the existing fixture
+through the actual application.
+
+Do not repeat the validated editor implementation.
+
+Complete deletion validation, remaining visual regression,
+deterministic timestamp formatting and final build.
+
+Proceed with secure automation only after the remaining
+functional safeguards are validated.
+
+<!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->

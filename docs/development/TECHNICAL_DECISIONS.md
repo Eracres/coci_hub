@@ -477,7 +477,7 @@ Final automated release design remains pending.
 
 ## TD-028 - Individual community image removal
 
-Status: Planned; not yet implemented.
+Status: Implemented and validated in TEST.
 
 Allow removal of individual existing comment images
 during editing.
@@ -495,3 +495,77 @@ Validate the complete editing workflow before final
 community cleanup automation.
 
 <!-- PHASE-I-CHECKPOINT: 2026-12-03 -->
+
+## TD-028 - Implementation follow-up
+
+Individual removal is implemented through local editor
+state, original body and image snapshots, replacement
+reservations and an atomic PostgreSQL update.
+
+Existing RPC contracts remain available.
+
+Reservation duration: 20 minutes.
+Maximum active reservations per comment: 9.
+Maximum attached photographs: 3.
+
+Removed image references enter the existing cleanup queue.
+Physical deletion is not performed by the editor.
+
+Snapshot comparison detects differing original text
+or image paths. It is not complete version-based fencing.
+
+Existing updated_at semantics are preserved.
+Image-only edits do not necessarily update the edit timestamp.
+
+## TD-029 - Frontend source delivery methodology
+
+Status: Approved by project owner on 2026-12-04.
+
+Mandatory for frontend work:
+
+1. Provide the exact path and code command.
+2. Provide the entire updated source file.
+3. Apply this rule even for a single changed line.
+4. Deliver copyable source code directly in chat.
+5. Replace the complete file through Visual Studio Code.
+6. Validate the resulting source before consolidation.
+7. Do not use Python or shell search-and-replace scripts
+   for frontend source modifications.
+
+For coordinated frontend changes, provide complete
+application files for their dependent service and action
+modules when these are delivered for direct replacement.
+
+This methodology does not replace the established
+automated backend, database and infrastructure workflow.
+
+Continue using:
+- Prior technical analysis.
+- SQL inspection and acceptance queries.
+- Versioned database migrations in Codespaces.
+- TEST identity verification and dry runs.
+- Automated implementation and validation scripts.
+- Targeted Git staging.
+- Verified remote checkpoints.
+- The five living development documents.
+
+Group compatible actions and avoid unnecessary
+repetition without weakening security checks.
+
+## TD-030 - Deterministic comment timestamp rendering
+
+Status: Pending implementation.
+
+Observed SSR/client hydration mismatch due to implicit
+runtime timezone differences in Intl.DateTimeFormat.
+
+Development workaround:
+TZ=Europe/Madrid npm run dev
+
+This workaround is not the final production solution.
+
+Choose and validate an explicit deterministic date
+formatting policy. Preserve the frontend source delivery
+rules in TD-029.
+
+<!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->

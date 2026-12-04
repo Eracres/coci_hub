@@ -1,5 +1,150 @@
 # CociHub - Latest Continuity Record
 
+Updated: 2026-12-04 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
+Previous verified commit: 0245785
+Accumulated registered accepted checks: 388/388
+
+Phases A through H: consolidated.
+Phase I.1 through I.5: validated.
+Phase I.6.1: validated.
+Phase I.6.2: operator-confirmed browser regression.
+Phase I.6.3: incomplete, deletion audit 6/10.
+Phase I.6.4: pending.
+Phase I.7: pending.
+
+Latest migration:
+20261204015147_enable_individual_comment_image_removal.sql
+
+This checkpoint becomes the new technical baseline
+after successful commit, push and remote SHA verification.
+
+## Next action - resume I.6.3
+
+The comment deletion regression returned 6/10.
+
+The fixture remains present in PostgreSQL.
+
+First inspect actual deletion behavior from the UI:
+- Confirm the authenticated owner is operating the fixture.
+- Use the Delete action and accept confirmation.
+- Observe the interface result and Terminal 1 output.
+- Refresh the page.
+- Repeat the read-only EDIT-D01 to EDIT-D10 audit.
+
+If deletion still fails, inspect the server action,
+service and installed delete RPC before changing code.
+
+Do not manually delete the fixture using SQL.
+Do not mark I.6.3 as validated before its acceptance test.
+Do not repeat I.6.1 implementation or validated tests
+without a technical reason.
+
+## Preserved fixture
+
+Recipe: receta-de-auditoria
+
+Comment ID:
+f41183c8-829e-4ec2-b347-93f95a6bec5e
+
+Comment body:
+CociHub I6 regression 2026-12-03 1111
+
+Author:
+43223038-4729-41e0-abf0-519b98c18bea
+
+Three currently attached image filenames:
+- a1887a84-c8e7-4774-a512-628fa57b4b47.jpg
+- d2adfa57-afbf-452c-bae3-faa0a8d48063.jpg
+- 8e611a23-bb12-463e-9bb1-121044b5da34.jpg
+
+Four already detached image filenames:
+- 5ae224cb-170f-4f39-bd45-b7b62d735542.jpg
+- 64951583-a778-4fd6-8ab3-e95e10545acb.jpg
+- a914a32f-6dc6-42ff-8bad-01cc01bb5a7e.jpg
+- 55e7d1af-044d-4d97-973b-cd50691f70c0.jpg
+
+All seven use the canonical author/comment/filename path.
+
+## Latest verified inventory
+
+- Comments: 6.
+- Attached photographs: 13.
+- Storage metadata objects: 17.
+- Pending cleanup tasks: 4.
+- Completed cleanup tasks: 9.
+- Unexpected processing or failed tasks: 0.
+- Missing attached photographs: 0.
+- Queued paths still attached: 0.
+- Temporary Storage permits: 0.
+- Worker processing: disabled.
+
+Expected after successful fixture deletion:
+5 comments, 10 attached photographs, 17 Storage metadata
+objects, 7 pending tasks and 9 completed tasks.
+
+## Outstanding work
+
+- I.6.3: final comment deletion and integrity validation.
+- I.6.4: permanent deterministic timestamp formatting.
+- Explicit final avatar and recipe image regression.
+- Remaining protected-image HTTP evidence as needed.
+- Final production build and integrated regression.
+- Legacy signed-upload and in-flight upload evaluation.
+- Secure scheduled processing and reconciliation.
+- Explicit production release review.
+
+Application cutover constant: false.
+Database processing release: disabled.
+Do not activate production processing automatically.
+
+## Mandatory development methodology
+
+Frontend:
+Provide the full updated file, even for one changed line.
+Provide its exact code command and copyable source in chat.
+Replace through Visual Studio Code.
+No automated search-and-replace frontend scripts.
+
+Backend and infrastructure:
+Continue the established audit, SQL, versioned migration,
+automated validation and consolidation workflow.
+
+See TD-029 for the approved permanent methodology.
+
+Use Terminal 1 for the development server.
+Use Terminal 2 for maintenance and Git operations.
+Use the CociHub-TEST SQL Editor for database validation.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap for TAP summaries.
+Never use indiscriminate Git staging.
+Do not store credentials in Git.
+
+Supabase CLI may require reauthentication.
+Check command success before parsing JSON.
+
+## Future functionality
+
+High priority: recipe author attribution.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+<!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->
+
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
 Updated: 2026-12-03 UTC.
 
 ## Current state
@@ -100,10 +245,6 @@ Use git --no-pager for scripted diff operations.
 Use --test-reporter=tap for TAP summaries.
 
 Do not store credentials in Git.
-
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 

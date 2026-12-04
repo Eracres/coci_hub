@@ -37,7 +37,10 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Cleanup phase I.4 | 10 | 10 |
 | Cleanup phase I.5 | 7 | 7 |
 | Cleanup phase I.6 validated subset | 3 | 3 |
-| Total | 359 | 359 |
+| Phase I.6.1 real replacement checks | 10 | 10 |
+| Phase I.6.1 automated editor checks | 9 | 9 |
+| Phase I.6.1 SQL security and atomicity | 10 | 10 |
+| Total | 388 | 388 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -503,9 +506,9 @@ Limitations:
 | CLN-I25-I30 | Remaining seven tasks and Storage verification | PASS 6/6 |
 | CLN-I31-I37 | Concurrency, retry and release expiration | PASS 7/7 |
 | CLN-I38 | Publication with image | PASS - diagnostic evidence |
-| CLN-I39 | Protected image delivery | Pending confirmation |
-| CLN-I40 | Individual image replacement | Blocked by missing UI functionality |
-| CLN-I41 | Comment deletion and queue registration | Pending |
+| CLN-I39 | Protected image delivery | Operator-confirmed; individual HTTP evidence not recorded |
+| CLN-I40 | Individual image replacement | Validated by I.6.1 replacement checks; no duplicate credit |
+| CLN-I41 | Comment deletion and queue registration | Incomplete: fixture remains |
 | CLN-I42 | Final regression integrity | Pending |
 | CLN-I43 | Recipe and profile image regression | Pending confirmation |
 | CLN-I44 | Automated regression suite | PASS - operator-confirmed |
@@ -531,3 +534,112 @@ Outstanding:
 - Legacy signed URLs and in-flight upload evaluation.
 
 <!-- PHASE-I-CHECKPOINT: 2026-12-03 -->
+
+## Phase I.6.1 - Real image replacement
+
+Evidence: COCIHUB - FULL CAPACITY REPLACEMENT.
+
+| Check | Result |
+|---|---|
+| comment_preserved | PASS |
+| exactly_one_removed | PASS |
+| exactly_two_retained | PASS |
+| exactly_one_added | PASS |
+| removed_path_queued | PASS |
+| removed_object_preserved | PASS |
+| replacement_reservation_consumed | PASS |
+| queue_references_safe | PASS |
+| inventory_valid | PASS |
+| worker_locked | PASS |
+
+Result: 10/10.
+Real application operation followed by SQL verification.
+
+## Phase I.6.1 - Automated editor checks
+
+File: tests/comment-image-edit.test.mjs
+
+| ID | Check | Result |
+|---|---|---|
+| EDIT-A01 | Atomic individual removal | PASS |
+| EDIT-A02 | Remove all images | PASS |
+| EDIT-A03 | Full-capacity replacement | PASS |
+| EDIT-A04 | Reject fourth image | PASS |
+| EDIT-A05 | Reject invalid or duplicate selections | PASS |
+| EDIT-A06 | Stale snapshot conflict | PASS |
+| EDIT-A07 | RPC errors and authorization rejection | PASS |
+| EDIT-A08 | Invalid body rejection | PASS |
+| EDIT-A09 | Controlled cleanup architecture | PASS |
+
+Result: 9/9.
+Node TAP output: 9 passed, 0 failed.
+
+A01-A08 use actual application modules with mocked
+Supabase dependencies.
+A09 is a static architectural check, not a runtime test.
+
+## Phase I.6.1 - SQL acceptance
+
+Evidence: COCIHUB - FINAL IMAGE EDIT SQL VALIDATION.
+
+| ID | Check | Result |
+|---|---|---|
+| EDIT-S01 | RPC permissions | PASS |
+| EDIT-S02 | Stale text and image snapshot | PASS |
+| EDIT-S03 | Invalid or duplicate removals | PASS |
+| EDIT-S04 | Foreign user rejection | PASS |
+| EDIT-S05 | Atomic rollback | PASS |
+| EDIT-S06 | Full-capacity reservation | PASS |
+| EDIT-S07 | Individual removal | PASS |
+| EDIT-S08 | Cleanup queue registration | PASS |
+| EDIT-S09 | Remove all remaining images | PASS |
+| EDIT-S10 | Storage metadata integrity | PASS |
+
+Result: 10/10.
+SQLSTATE: PZ002.
+Rollback: INTENTIONAL.
+Storage metadata preserved: true.
+
+SQL tests simulate authenticated identities.
+They do not replace actual API authorization tests.
+
+## Phase I.6.3 - Incomplete deletion regression
+
+Evidence: COCIHUB - FINAL COMMENT DELETION.
+
+| ID | Result |
+|---|---|
+| EDIT-D01 | FAIL |
+| EDIT-D02 | FAIL |
+| EDIT-D03 | FAIL |
+| EDIT-D04 | FAIL |
+| EDIT-D05 | PASS |
+| EDIT-D06 | PASS |
+| EDIT-D07 | PASS |
+| EDIT-D08 | PASS |
+| EDIT-D09 | PASS |
+| EDIT-D10 | PASS |
+
+Result: 6/10.
+
+The fixture remains present. The intended deletion
+has not been observed. Root cause pending diagnosis.
+
+No D-series checks are credited yet.
+
+## Current accumulated registry
+
+Previous checkpoint: 359/359.
+Real replacement checks: +10.
+Automated editor checks: +9.
+SQL acceptance checks: +10.
+
+Current accepted checkpoint total: 388/388.
+
+This is the registered accepted-check count, including
+the existing historical accounting and mixed test types.
+It is not a claim that every planned regression passed.
+
+Do not count the repeated G regression suite again.
+
+<!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->

@@ -28,7 +28,7 @@ This document must be expanded when the original register is available.
 | 08 | PZPUB SQL test register | In progress |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
-| 11 | Cleanup and reconciliation processor | In progress: Phase I.1-I.5 validated; I.6 partial |
+| 11 | Cleanup and reconciliation processor | In progress: I.6.1 validated; I.6.3 unresolved; I.7 pending |
 | 12 | Ratings and quotas | Pending |
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
@@ -381,3 +381,67 @@ Application endpoint remains locked.
 No production activation.
 
 <!-- PHASE-I-CHECKPOINT: 2026-12-03 -->
+
+## Phase I.6.1 - Individual image editing checkpoint
+
+Date: 2026-12-04.
+Previous verified commit: 0245785.
+
+Migration:
+20261204015147_enable_individual_comment_image_removal.sql
+
+Implemented:
+- Individual removal of existing comment photographs.
+- Local removal and restoration before saving.
+- Atomic editing of text and image references.
+- Replacement reservations at the three-image limit.
+- Rejection of stale text and image snapshots.
+- Transactional queue registration.
+- No direct application-side Storage deletion.
+
+Evidence:
+- Real individual and sequential complete image removal.
+- Real replacement at full capacity: 10/10 checks.
+- Automated editor tests: 9/9.
+- SQL security and atomicity tests: 10/10.
+- Intentional PZ002 rollback confirmed.
+- Storage metadata preserved.
+- Existing G regression suite: 10/10, not counted again.
+- TypeScript validation passed.
+- Browser access regression operator-confirmed,
+  without individually recorded HTTP responses.
+
+Accumulated registered checks: 388/388.
+
+### Open incident - I.6.3
+
+The final comment deletion audit returned 6/10.
+
+Failed: EDIT-D01, EDIT-D02, EDIT-D03, EDIT-D04.
+Passed: EDIT-D05 through EDIT-D10.
+
+The fixture comment remains in PostgreSQL with three
+attached images. Its expected deletion was not observed.
+
+The cause has not yet been established.
+Do not classify this as database corruption or confirmed
+RPC failure without additional evidence.
+
+The entire deletion battery remains pending acceptance.
+Its six passing checks are not added to the accumulated total.
+
+### Open frontend incidents
+
+- SSR/client hydration mismatch in comment timestamps:
+  server rendered 08:13 while client rendered 09:13.
+- Temporary development workaround: TZ=Europe/Madrid.
+- Permanent deterministic date formatting remains pending.
+- Avatar regression requires explicit final confirmation.
+
+### Release boundary
+
+Worker processing remains disabled.
+Application endpoint remains locked.
+No production deployment or activation.
+
+<!-- PHASE-I61-CHECKPOINT: 2026-12-04 -->

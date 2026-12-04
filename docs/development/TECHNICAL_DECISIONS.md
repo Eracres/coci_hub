@@ -647,3 +647,45 @@ Do not enable production processing automatically.
 
 
 <!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+
+## TD-034 - Initial release scope and social expansion
+
+Status: Approved by project owner on 2026-12-04.
+
+Prioritize completion and deployment of the initial
+recipe platform before expanding its social features.
+
+Do not delay the initial launch by introducing the
+deferred social functionality.
+
+Basic recipe author attribution is independent of
+full public profile and social functionality.
+
+The current security and production-release safeguards
+remain mandatory.
+
+## Post-launch social expansion
+
+Owner decision: 2026-12-04.
+
+The following features are explicitly deferred until
+after the initial CociHub production launch:
+
+- Replies to comments and thread moderation.
+- Full public user profiles.
+- Friendship requests and relationship management.
+- Private messaging, privacy, blocking and reporting.
+- Notification expansion for new social events.
+
+These features remain on the product roadmap but
+are not prerequisites for the initial release.
+
+Existing comments, moderation and notification
+infrastructure remain within the current product scope.
+
+Basic recipe author attribution remains a high-priority
+initial-release feature, independently of full public
+social profiles.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->

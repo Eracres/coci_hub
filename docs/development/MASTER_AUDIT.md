@@ -25,7 +25,7 @@ This document must be expanded when the original register is available.
 | 05 | Real Storage integration | Validated |
 | 06 | Atomic comment editing | Validated: 11/11 |
 | 07 | Atomic comment publication | Validated |
-| 08 | PZPUB SQL test register | In progress |
+| 08 | PZPUB SQL test register | Validated: 15/15 |
 | 09 | Protected image endpoint | Validated |
 | 10 | Direct Storage download protection | Validated: 40/40 |
 | 11 | Cleanup and reconciliation processor | Validated in TEST; production release pending |
@@ -33,7 +33,7 @@ This document must be expanded when the original register is available.
 | 13 | Comment pagination | Pending |
 | 14 | Community recipe integrity | Pending |
 
-Summary: 9 validated, 1 in progress, 1 TEST-validated with release pending, 3 pending.
+Summary: 10 validated, 1 TEST-validated with release pending, 3 pending.
 
 ## Cleanup findings
 
@@ -51,7 +51,7 @@ Real runtime validation remains necessary.
 
 ## Outstanding security work
 
-- Consolidate the 15 pending PZPUB test results.
+- PZPUB register consolidated: 15/15.
 - Validate previously issued signed upload URLs.
 - Verify technical reader write restrictions.
 - Protect active publication and editing uploads.
@@ -535,3 +535,46 @@ Do not enable production processing automatically.
 
 
 <!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 08 - PZPUB final acceptance
+
+Date: 2026-12-04.
+Previous verified commit: ec950e9.
+
+Original migration:
+20261201070000_make_comment_publication_atomic.sql
+
+Evidence:
+COCIHUB - ATOMIC COMMENT PUBLICATION.
+
+- Original acceptance criteria recovered: 15/15.
+- SQL acceptance checks passed: 15/15.
+- Failed checks: 0.
+- Expected SQLSTATE values matched.
+- Intentional rollback: confirmed.
+- Audited relations preserved: 7/7.
+- Storage metadata preserved: true.
+
+Previous functional publication evidence remains valid.
+No functional tests or cleanup tests were repeated.
+
+Previous registered acceptance count: 430.
+Newly registered PZPUB checks: 15.
+Current registered acceptance count: 445/445.
+
+The historical baseline explicitly excluded the pending
+PZPUB register. Its complete individual historical
+test index remains unavailable.
+
+No new migration or application source modification.
+
+### Observed TEST inventory
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Completed cleanup tasks: 16.
+- Temporary Storage permits: 0.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->

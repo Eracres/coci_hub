@@ -45,7 +45,8 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Phase I.7.1 automatic authorization SQL | 10 | 10 |
 | Phase I.7.2 reconciliation scheduler SQL | 8 | 8 |
 | Phase I.7.3-I.7.4 real integration | 10 | 10 |
-| Total | 430 | 430 |
+| Audit 08 - PZPUB atomic publication | 15 | 15 |
+| Total | 445 | 445 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -766,3 +767,74 @@ Do not enable production processing automatically.
 
 
 <!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 08 - PZPUB final acceptance
+
+Date: 2026-12-04.
+Previous verified commit: ec950e9.
+
+Original migration:
+20261201070000_make_comment_publication_atomic.sql
+
+Evidence:
+COCIHUB - ATOMIC COMMENT PUBLICATION.
+
+- Original acceptance criteria recovered: 15/15.
+- SQL acceptance checks passed: 15/15.
+- Failed checks: 0.
+- Expected SQLSTATE values matched.
+- Intentional rollback: confirmed.
+- Audited relations preserved: 7/7.
+- Storage metadata preserved: true.
+
+Previous functional publication evidence remains valid.
+No functional tests or cleanup tests were repeated.
+
+Previous registered acceptance count: 430.
+Newly registered PZPUB checks: 15.
+Current registered acceptance count: 445/445.
+
+The historical baseline explicitly excluded the pending
+PZPUB register. Its complete individual historical
+test index remains unavailable.
+
+No new migration or application source modification.
+
+| ID | Acceptance criterion | Expected and observed | Result |
+|---|---|---|---|
+| PZPUB-01 | Valid reservation with three canonical paths | Valid | PASS |
+| PZPUB-02 | No public comment before finalization | True | PASS |
+| PZPUB-03 | Reserved upload paths authorized | True | PASS |
+| PZPUB-04 | Unreserved upload path blocked | Denied | PASS |
+| PZPUB-05 | Missing Storage objects block publication | 22023 | PASS |
+| PZPUB-06 | Blank comment body rejected | 22023 | PASS |
+| PZPUB-07 | Unsupported extension rejected | 22023 | PASS |
+| PZPUB-08 | Four images rejected | 22023 | PASS |
+| PZPUB-09 | Empty image reservation rejected | 22023 | PASS |
+| PZPUB-10 | Draft recipe reservation blocked | P0002 | PASS |
+| PZPUB-11 | Foreign user upload blocked | Denied | PASS |
+| PZPUB-12 | Foreign finalization blocked | 42501 | PASS |
+| PZPUB-13 | Expired upload blocked | Denied | PASS |
+| PZPUB-14 | Expired finalization blocked | 22023 | PASS |
+| PZPUB-15 | Private reservation permissions protected | Protected | PASS |
+
+
+### Observed TEST inventory
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Completed cleanup tasks: 16.
+- Temporary Storage permits: 0.
+
+The SQL battery used authenticated PostgreSQL role
+switching and simulated JWT claims.
+
+The seven relation integrity checks are supporting
+evidence, not additional acceptance-test credits.
+
+No direct Storage modifications were performed.
+No repeated functional or cleanup tests are counted.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->

@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 4724f4d
-Registered acceptance tests: 430/430
+Previous verified technical commit: ec950e9
+Registered acceptance tests: 445/445
 
 ## Cleanup processor implementation
 
@@ -539,7 +539,7 @@ Regression executions are not counted twice.
 
 ### Next community development
 
-- Consolidate the remaining PZPUB audit results.
+- PZPUB audit completed: 15/15.
 - Recipe author attribution.
 - Ratings and quotas.
 - Comment pagination.
@@ -568,3 +568,74 @@ Do not enable production processing automatically.
 
 
 <!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 08 - PZPUB final acceptance
+
+Date: 2026-12-04.
+Previous verified commit: ec950e9.
+
+Original migration:
+20261201070000_make_comment_publication_atomic.sql
+
+Evidence:
+COCIHUB - ATOMIC COMMENT PUBLICATION.
+
+- Original acceptance criteria recovered: 15/15.
+- SQL acceptance checks passed: 15/15.
+- Failed checks: 0.
+- Expected SQLSTATE values matched.
+- Intentional rollback: confirmed.
+- Audited relations preserved: 7/7.
+- Storage metadata preserved: true.
+
+Previous functional publication evidence remains valid.
+No functional tests or cleanup tests were repeated.
+
+Previous registered acceptance count: 430.
+Newly registered PZPUB checks: 15.
+Current registered acceptance count: 445/445.
+
+The historical baseline explicitly excluded the pending
+PZPUB register. Its complete individual historical
+test index remains unavailable.
+
+No new migration or application source modification.
+
+
+## Remaining initial-release development
+
+1. Recipe author attribution.
+2. Ratings and quotas.
+3. Comment pagination.
+4. Community recipe integrity.
+5. Final visual identity and user experience.
+6. Final security, performance and release validation.
+7. Production deployment.
+
+The existing cleanup production-release requirements
+remain mandatory and are not superseded by this record.
+
+## Post-launch social expansion
+
+Owner decision: 2026-12-04.
+
+The following features are explicitly deferred until
+after the initial CociHub production launch:
+
+- Replies to comments and thread moderation.
+- Full public user profiles.
+- Friendship requests and relationship management.
+- Private messaging, privacy, blocking and reporting.
+- Notification expansion for new social events.
+
+These features remain on the product roadmap but
+are not prerequisites for the initial release.
+
+Existing comments, moderation and notification
+infrastructure remain within the current product scope.
+
+Basic recipe author attribution remains a high-priority
+initial-release feature, independently of full public
+social profiles.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->

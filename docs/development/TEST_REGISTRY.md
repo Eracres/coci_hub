@@ -53,7 +53,9 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Audit 12 real Storage integration | 8 | 8 |
 | Audit 12 automated application | 10 | 10 |
 | Audit 12 credited browser acceptance | 2 | 2 |
-| Total | 542 | 542 |
+| Audit 13 SQL acceptance | 10 | 10 |
+| Audit 13 automated application | 10 | 10 |
+| Total | 562 | 562 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -997,3 +999,53 @@ Real Storage integration cleanup passed.
 The two completed test tombstones remain intentionally.
 
 <!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 13 - Pagination acceptance
+
+| ID | Criterion | Result |
+|---|---|---|
+| PAG-S01 | Function security, permissions and index | PASS |
+| PAG-S02 | Initial page and global visible count | PASS |
+| PAG-S03 | Legacy RPC bounded consistently | PASS |
+| PAG-S04 | Complete traversal and deterministic ordering | PASS |
+| PAG-S05 | Terminal page and cursor behavior | PASS |
+| PAG-S06 | Nonpublic and missing recipes | PASS |
+| PAG-S07 | Invalid cursor rejection | PASS |
+| PAG-S08 | Anonymous ownership restrictions | PASS |
+| PAG-S09 | Authenticated comment ownership | PASS |
+| PAG-S10 | Original relation integrity | PASS |
+| PAG-A01 | Bounded RPC and initial page | PASS |
+| PAG-A02 | Exact cursor timestamp precision | PASS |
+| PAG-A03 | Ownership and protected image mapping | PASS |
+| PAG-A04 | Empty page with global total | PASS |
+| PAG-A05 | Invalid input rejected before RPC | PASS |
+| PAG-A06 | Malformed page contracts rejected | PASS |
+| PAG-A07 | Sanitized action errors | PASS |
+| PAG-A08 | Valid page returned by action | PASS |
+| PAG-A09 | Navigation and refresh source invariants | PASS |
+| PAG-A10 | Count, lazy image and UI source invariants | PASS |
+
+SQL acceptance: 10/10.
+Application acceptance: 10/10.
+New credited acceptance checks: 20.
+Accumulated registered checks: 562/562.
+
+Initial application result: 6/10.
+Superseded by the corrected 10/10 execution.
+
+Final complete regression: 240/240.
+Failures, cancellations and skipped tests: zero.
+TypeScript and production build passed.
+
+PAG-A09 and PAG-A10 are source assertions.
+Real browser pagination and large-volume performance
+validation remain pending and receive no test credit.
+
+Evidence:
+- /tmp/cocihub-audit13-validation-PwiEwW.txt
+- /tmp/cocihub-audit13-correction-vkyYVP.txt
+
+Report paths identify operator-provided execution
+evidence; temporary files are not versioned artifacts.
+
+<!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->

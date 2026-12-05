@@ -532,6 +532,18 @@ Mandatory for frontend work:
 7. Do not use Python or shell search-and-replace scripts
    for frontend source modifications.
 
+Clarification approved by the owner on 2026-12-05:
+8. Deliver complete frontend source directly in chat.
+9. Do not substitute downloadable TXT files or temporary
+   source copies for inline frontend code.
+10. For new frontend files, provide the creation and
+    opening command together with the complete source.
+
+This clarification supersedes temporary frontend
+source delivery provisions in TD-037.
+Temporary files remain appropriate for validation reports.
+
+
 For coordinated frontend changes, provide complete
 application files for their dependent service and action
 modules when these are delivered for direct replacement.
@@ -795,3 +807,54 @@ The owner approved deferring Audit 12 quota browser tests
 until release validation on 2026-12-05.
 
 <!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->
+
+## TD-038 - Bounded public comment pagination
+
+Status: Implemented and technically validated in TEST.
+
+Use keyset pagination with a fixed maximum of 10 rows.
+Order by created_at DESC and id DESC.
+
+Preserve full PostgreSQL timestamp precision.
+Do not normalize cursors through JavaScript Date.
+
+Use an additional row to determine continuation.
+Return the exact visible-comment count separately.
+
+Keep the legacy RPC bounded to prevent an alternative
+unlimited public query path.
+
+Preserve the existing legacy execution grants.
+Restrict the new pagination RPC to public application
+roles, with postgres ownership and empty search_path.
+
+Maintain only one rendered page and a cursor history.
+Reload the first page after mutation refresh.
+Preserve existing comment and image security contracts.
+
+Cursor pagination is not an immutable cross-request
+snapshot. Concurrent changes may alter page composition.
+
+Browser acceptance and large-volume performance
+measurement remain release requirements.
+
+## TD-039 - Credential and workflow friction
+
+Status: Agreed direction; credential reuse not yet implemented.
+
+Avoid unnecessary database connections after successful
+SQL acceptance.
+
+Prepare secure session-scoped PostgreSQL authentication
+reuse when database work resumes.
+
+Do not store passwords in Git, application source,
+command history or permanent plaintext configuration.
+
+Preserve TEST project identity and verified TLS.
+
+Group compatible operations and avoid unnecessary
+repetition. Continue the mandatory inline frontend
+delivery methodology established in TD-029.
+
+<!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->

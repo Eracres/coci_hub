@@ -33,8 +33,14 @@ import {
 
 import { createClient } from "@/lib/supabase/client";
 
+import {
+  getRecipeCommentsPageAction,
+} from "@/app/(public)/recipes/comment-pagination-actions";
+
 import type {
   RecipeComment,
+  RecipeCommentCursor,
+  RecipeCommentsResult,
 } from "@/services/recipes/recipe-comment-service";
 
 /* =========================================================
@@ -65,8 +71,7 @@ const COMMENT_EMOJIS = [
 
 type RecipeCommentsPanelProps = {
   recipeId: string;
-  comments: RecipeComment[];
-  isAuthenticated: boolean;
+  initialPage: RecipeCommentsResult;
 };
 
 type SelectedCommentImage = {
@@ -146,8 +151,7 @@ function createSelectedImages(
 
 export function RecipeCommentsPanel({
   recipeId,
-  comments,
-  isAuthenticated,
+  initialPage,
 }: RecipeCommentsPanelProps) {
   const router = useRouter();
 
@@ -164,6 +168,32 @@ export function RecipeCommentsPanel({
     useRef<HTMLTextAreaElement | null>(null);
 
   const [isPending, startTransition] = useTransition();
+
+  const [navigation, setNavigation] = useState<{
+    base: RecipeCommentsResult;
+    page: RecipeCommentsResult;
+    cursors: (RecipeCommentCursor | null)[];
+  } | null>(null);
+
+  // A fresh server payload invalidates previous page state.
+  const activeNavigation =
+    navigation?.base === initialPage
+      ? navigation
+      : null;
+
+  const page =
+    activeNavigation?.page ?? initialPage;
+
+  const cursors =
+    activeNavigation?.cursors ?? [null];
+
+  const {
+    comments,
+    isAuthenticated,
+    totalCount,
+    hasMore,
+    nextCursor,
+  } = page;
 
   const [newComment, setNewComment] = useState("");
 
@@ -524,6 +554,83 @@ export function RecipeCommentsPanel({
      CREATE COMMENT
   ======================================================= */
 
+  function handlePage(direction: "previous" | "next") {
+    if (isPending || editingCommentId !== null) {
+      return;
+    }
+
+    if (
+      (direction === "next" && (!hasMore || !nextCursor)) ||
+      (direction === "previous" && cursors.length <= 1)
+    ) {
+      return;
+    }
+
+    const targetCursors =
+      direction === "next"
+        ? [...cursors, nextCursor]
+        : cursors.slice(0, -1);
+
+    setMessage(null);
+
+    startTransition(async () => {
+      try {
+        let result = await getRecipeCommentsPageAction(
+          recipeId,
+          targetCursors[targetCursors.length - 1],
+        );
+
+        if (!result.success) {
+          setMessage({
+            type: "error",
+            text: result.message,
+          });
+          return;
+        }
+
+        // Deletions or moderation may empty a later page.
+        // Return to a fresh first page instead of trapping
+        // the visitor on an empty page.
+        if (
+          result.page.comments.length === 0 &&
+          targetCursors.length > 1
+        ) {
+          result = await getRecipeCommentsPageAction(
+            recipeId,
+            null,
+          );
+
+          if (!result.success) {
+            setMessage({
+              type: "error",
+              text: result.message,
+            });
+            return;
+          }
+
+          setNavigation({
+            base: initialPage,
+            page: result.page,
+            cursors: [null],
+          });
+
+          return;
+        }
+
+        setNavigation({
+          base: initialPage,
+          page: result.page,
+          cursors: targetCursors,
+        });
+      } catch {
+        setMessage({
+          type: "error",
+          text: "No se pudieron cargar los comentarios.",
+        });
+      }
+    });
+  }
+
   function handleCreate() {
     if (isPending) {
       return;
@@ -557,6 +664,7 @@ export function RecipeCommentsPanel({
             text: result.message,
           });
 
+          setNavigation(null);
           router.refresh();
           return;
         }
@@ -617,6 +725,7 @@ export function RecipeCommentsPanel({
                   "Comprueba los comentarios antes de volver a intentarlo.",
           });
 
+          setNavigation(null);
           router.refresh();
           return;
         }
@@ -629,6 +738,7 @@ export function RecipeCommentsPanel({
           text: result.message,
         });
 
+        setNavigation(null);
         router.refresh();
       } catch (error) {
         console.error(
@@ -643,6 +753,7 @@ export function RecipeCommentsPanel({
             "Comprueba los comentarios antes de volver a intentarlo.",
         });
 
+        setNavigation(null);
         router.refresh();
       }
     });
@@ -756,6 +867,7 @@ export function RecipeCommentsPanel({
             text: result.message,
           });
 
+          setNavigation(null);
           router.refresh();
           return;
         }
@@ -767,6 +879,7 @@ export function RecipeCommentsPanel({
           text: result.message,
         });
 
+        setNavigation(null);
         router.refresh();
       } catch (error) {
         console.error(
@@ -783,6 +896,7 @@ export function RecipeCommentsPanel({
             "Comprueba el comentario antes de volver a intentarlo.",
         });
 
+        setNavigation(null);
         router.refresh();
       }
     });
@@ -832,6 +946,7 @@ export function RecipeCommentsPanel({
         text: result.message,
       });
 
+      setNavigation(null);
       router.refresh();
     });
   }
@@ -863,11 +978,11 @@ export function RecipeCommentsPanel({
           </h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            {comments.length === 0
+            {totalCount === 0
               ? "Todavía no hay comentarios."
-              : comments.length === 1
+              : totalCount === 1
                 ? "1 comentario"
-                : `${comments.length} comentarios`}
+                : `${totalCount} comentarios`}
           </p>
         </div>
       </div>
@@ -1508,6 +1623,7 @@ export function RecipeCommentsPanel({
                               >
                                 <img
                                   src={image.url}
+                                  loading="lazy"
                                   alt={`Foto compartida por ${comment.authorDisplayName}`}
                                   className="max-h-[28rem] w-full object-cover transition duration-200 hover:scale-[1.01]"
                                 />
@@ -1541,6 +1657,51 @@ export function RecipeCommentsPanel({
             Comparte tu experiencia con esta receta.
           </p>
         </div>
+      )}
+
+
+      {/* COMMENT PAGINATION */}
+
+      {(hasMore || cursors.length > 1) && (
+        <nav
+          aria-label="Paginación de comentarios"
+          className="mt-6 flex flex-wrap items-center justify-between gap-3"
+        >
+          <button
+            type="button"
+            disabled={
+              isPending ||
+              editingCommentId !== null ||
+              cursors.length <= 1
+            }
+            onClick={() => handlePage("previous")}
+            className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground transition hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Anterior
+          </button>
+
+          <span
+            aria-live="polite"
+            className="text-sm text-muted-foreground"
+          >
+            {isPending
+              ? "Cargando..."
+              : `Página ${cursors.length}`}
+          </span>
+
+          <button
+            type="button"
+            disabled={
+              isPending ||
+              editingCommentId !== null ||
+              !hasMore
+            }
+            onClick={() => handlePage("next")}
+            className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Siguiente
+          </button>
+        </nav>
       )}
 
     </section>

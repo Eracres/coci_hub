@@ -6,6 +6,435 @@ Updated: 2026-12-05 UTC.
 
 Branch: feat/recipe-interactions
 Environment: CociHub-TEST
+Previous verified commit: c16c5f5
+Accumulated registered accepted checks: 562/562
+
+Cleanup phases A through H: consolidated.
+Phase I: implementation validated in TEST.
+Production release: pending explicit review and approval.
+
+Latest migrations:
+- 20261204072944_automate_scoped_comment_cleanup_claims.sql
+- 20261204074728_schedule_comment_image_reconciliation.sql
+- 20261204145248_add_public_recipe_author_attribution.sql
+- 20261205072250_harden_community_ratings_and_quotas.sql
+- 20261205102323_paginate_public_recipe_comments.sql
+
+The consolidation commit becomes the new baseline
+after successful push and remote SHA verification.
+
+## Historical cleanup inventory - 2026-12-04
+
+
+- Comments: 5.
+- Attached photographs: 10.
+- Storage objects: 10.
+- Pending cleanup tasks: 0.
+- Processing tasks: 0.
+- Completed cleanup tasks: 16.
+- Failed cleanup tasks: 0.
+- Missing attached images: 0.
+- Queued paths still attached: 0.
+- Temporary Storage permits: 0.
+- Automatic worker processing: disabled.
+- Active processing release: disabled.
+- Reconciliation cron job: disabled.
+- Reconciliation runner: disabled.
+
+
+The I.6 fixture comment was deleted through the application.
+All seven associated or previously detached fixture images
+were removed through the restricted cleanup worker.
+
+All ten original attached images retain identical SHA-256 hashes.
+All sixteen completed queue records are retained.
+
+Do not recreate the fixture or repeat its deletion.
+
+## Next action
+
+Audit 08 PZPUB: completed, 15/15.
+
+Recipe author attribution implemented and validated in TEST.
+
+Audit 12: technically validated in TEST; 72 new credited checks.
+
+Audit 13: technically validated in TEST; 20 new credited checks.
+
+Next action: Audit 14 - Community recipe integrity.
+
+Then continue:
+- Global code-quality and technical-debt review.
+- Final visual identity.
+- Release validation and production deployment.
+
+Read MASTER_AUDIT.md and DEVELOPMENT_STATUS.md
+before selecting the next implementation task.
+
+
+## Remaining release requirements
+
+TEST consolidation does not constitute production approval.
+
+- The application endpoint remains locked.
+- Permanent external HTTP scheduling is not installed.
+- Select the deployment environment and review scheduler authentication,
+  frequency, monitoring and operational shutdown before production.
+- Evaluate previously issued signed upload URLs and late/in-flight uploads.
+- A database expiration does not cancel an already authorized HTTP request.
+- Multi-page scheduled reconciliation above 100 objects requires validation.
+- Actual interrupted external deletion recovery remains to be demonstrated.
+- Personalized avatar delivery requires a configured test profile.
+- Review migration compatibility, quotas and security before production.
+
+Do not enable production processing automatically.
+
+
+## Mandatory development methodology
+
+Frontend:
+Provide the full updated file, even for one changed line.
+Provide its exact code command and copyable source in chat.
+Replace through Visual Studio Code.
+No automated search-and-replace frontend scripts.
+Always provide the complete frontend source directly
+in chat together with its exact code command.
+For new files, provide creation and opening commands.
+No downloadable or temporary frontend source substitutes.
+Temporary validation reports remain permitted.
+
+Backend and infrastructure:
+Continue the established audit, SQL, versioned migration,
+automated validation and consolidation workflow.
+
+See TD-029 for the permanent methodology.
+
+Use Terminal 1 for the development server.
+Use Terminal 2 for maintenance and Git operations.
+Use the verified TLS TEST session pooler for database validation when SQL Editor identity is uncertain.
+
+Use git --no-pager for scripted diff operations.
+Use --test-reporter=tap for TAP summaries.
+Never use indiscriminate Git staging.
+Do not store credentials in Git.
+Do not count repeated regression tests twice.
+
+Supabase CLI may require reauthentication.
+Check command success before parsing JSON.
+
+## Future functionality
+
+Recipe author attribution: implemented in TEST.
+
+Longer-term social features:
+- Replies to comments.
+- Friendship management.
+- Private messaging.
+
+<!-- CLEANUP-TEST-CONSOLIDATION: 2026-12-04 -->
+
+## Post-launch social expansion
+
+Owner decision: 2026-12-04.
+
+The following features are explicitly deferred until
+after the initial CociHub production launch:
+
+- Replies to comments and thread moderation.
+- Full public user profiles.
+- Friendship requests and relationship management.
+- Private messaging, privacy, blocking and reporting.
+- Notification expansion for new social events.
+
+These features remain on the product roadmap but
+are not prerequisites for the initial release.
+
+Existing comments, moderation and notification
+infrastructure remain within the current product scope.
+
+Basic recipe author attribution remains a high-priority
+initial-release feature, independently of full public
+social profiles.
+
+<!-- PZPUB-CONSOLIDATION: 2026-12-04 -->
+
+
+## Recipe author attribution - TEST consolidation
+
+Date: 2026-12-04.
+Previous verified commit: 37ec9d7.
+
+Migration:
+20261204145248_add_public_recipe_author_attribution.sql
+
+RPC:
+public.get_published_recipe_author(uuid)
+
+Implementation:
+- Public recipe author service.
+- Independent author attribution component.
+- Integration into the existing public rating summary.
+- Author name and avatar displayed before ratings.
+- Initials fallback for unavailable or failed avatars.
+- Existing bibliographic recipe source attribution preserved.
+
+Validation:
+- SQL acceptance checks: 15/15.
+- Audited relations preserved: 5/5.
+- Intentional rollback confirmed.
+- Existing avatar metadata verified.
+- Automated author checks: 10/10.
+- Full automated regression: 220/220.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Browser validation:
+General browser operation confirmed by the operator. Individual browser acceptance criteria remain uncredited until explicitly confirmed.
+
+Registered acceptance checks:
+- Previous baseline: 445.
+- New SQL checks: 15.
+- New automated checks: 10.
+- Newly credited browser checks: 0.
+- Current accumulated register: 470/470.
+
+Repeated regression checks are not counted twice.
+The historical acceptance baseline remains carried forward.
+
+No changes to profile or recipe RLS policies.
+No changes to Storage policies.
+No production deployment or worker activation.
+
+Full public profiles and additional social features
+remain deferred until after the initial launch.
+
+The existing personalized-avatar verification requirement
+for other application surfaces is not automatically
+resolved by this recipe author implementation.
+
+<!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 12 - Ratings and quotas
+
+Date: 2026-12-05.
+Previous verified commit: 5e727b0d9e29d7df76a3d697f556c2a38fb1f738
+Environment: CociHub-TEST.
+
+Migration:
+20261205072250_harden_community_ratings_and_quotas.sql
+
+Implemented:
+- Maximum 60 accepted rating creations or changes per hour.
+- Maximum 10 accepted comment publications per hour.
+- Independent per-account and participation-kind counters.
+- Fixed one-hour windows starting at the first accepted operation.
+- Authors cannot rate their own recipes.
+- Unchanged ratings do not consume quota or update timestamps.
+- Deletion remains permitted without consuming or refunding quota.
+- Failed transactions do not consume quota.
+- Text and photo publications share the same quota.
+- Finalized publication retries do not consume quota twice.
+- Existing photo reservation limits remain independent.
+- Private quota table with RLS and restricted privileges.
+- Friendly application messages for PT403 and PT429.
+
+Acceptance:
+- SQL: 44/44.
+- Independent concurrency: 8/8.
+- Real Auth and Storage integration: 8/8.
+- Automated application checks: 10/10.
+- Operator-confirmed browser checks: 2.
+- Total credited new checks: 72.
+- Previous registered baseline: 470.
+- Accumulated credited acceptance checks: 542/542.
+- Complete Node regression: 230/230.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Repeated regression checks are not counted twice.
+
+The two quota browser confirmations were withdrawn from
+the credited register after fixture selection failed.
+The selected account owned the available published recipe.
+The preparation scripts stopped before seeding quotas.
+No additional accounts or passwords were changed.
+
+QTA-V03 and QTA-V04 remain operator-confirmed only.
+They are not automated end-to-end browser tests.
+
+The real Storage integration uploaded and removed two
+test objects using the restricted worker RPCs and Storage API.
+Original records were preserved and two new completed
+cleanup tombstones and path guards were retained.
+
+Automatic worker processing was disabled afterwards.
+
+The integration does not constitute a new browser test
+or a new execution test of the TypeScript worker processor.
+
+A non-TEST SQL Editor inspection showed a historical
+self-rating. Its exact environment was not verified.
+No historical rating was silently deleted.
+
+TEST was independently identified using the linked
+project reference and verified TLS PostgreSQL connection.
+
+### Outstanding release validation
+
+- QTA-V01: Browser rating quota message.
+- QTA-V02: Browser text publication quota message.
+- Browser photo publication quota rejection.
+- Review historical self-ratings before production migration.
+- Review privileged rating writes and production compatibility.
+- Retain all previously registered release safeguards.
+
+The project owner explicitly approved deferring these
+visual checks on 2026-12-05.
+
+No production migration, deployment or worker activation
+is authorized by this TEST checkpoint.
+
+## Immediate continuation
+
+Audit 14 - Community recipe integrity.
+
+Inspect recipe ownership, author and administrator privileges,
+publication lifecycle, child relations and Storage references.
+Determine the actual findings before implementing changes.
+
+Do not assume the previous inventory is a live guarantee.
+Do not repeat Audit 12.
+
+Use Terminal 2 for the next grouped maintenance operation.
+Keep long reports in temporary files outside Git.
+
+
+### Migration file normalization
+
+The migration was installed and validated in TEST before
+removing redundant trailing blank lines for Git consolidation.
+
+Validated original SHA256:
+fb95662f03d0d274fd6f05b1251c131e0138954f38a62a9fb325dfb3219956a5
+
+Normalized repository SHA256:
+6a94436c6f2a07fdecf264a0f81b46c6ff3c8f6ab8bc60afc312e777515e7b05
+
+Only trailing newline bytes changed.
+All SQL content remains identical.
+No migration reapplication is required.
+
+<!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 13 - Public comment pagination
+
+Date: 2026-12-05.
+Previous verified commit: c16c5f5aa7cbe336277528e41e7b6642eba3484e
+Environment: CociHub-TEST.
+
+Migration:
+20261205102323_paginate_public_recipe_comments.sql
+
+Validated migration SHA256:
+45c9ae448b212e32027f7f4e6b48bd5862f3899f1aa4f0fa9f59210a6fad659f
+
+Implementation:
+- Maximum 10 comments per page, enforced in PostgreSQL.
+- Deterministic descending created_at and UUID ordering.
+- Keyset pagination with exact timestamp precision.
+- Partial index for visible comments and cursor ordering.
+- Exact visible-comment total independent of page size.
+- Next cursor and continuation indicator.
+- Published-recipe and visible-comment restrictions preserved.
+- Existing legacy RPC signature and ACL preserved.
+- Legacy RPC also bounded to 10 comments.
+- Dedicated pagination Server Action.
+- Previous and next page navigation.
+- One rendered comment page at a time.
+- Page reset after comment mutation refresh.
+- Lazy loading of displayed comment photographs.
+- Existing ownership, editing, moderation and quotas preserved.
+
+Validation:
+- SQL acceptance: 10/10.
+- Application acceptance: 10/10.
+- Full automated regression: 240/240.
+- TypeScript: PASS.
+- Production build: PASS.
+- Six implementation file checksums verified.
+- Original database relations preserved: 9/9.
+- Intentional fixture rollback confirmed.
+
+Previous registered acceptance checks: 542.
+New credited acceptance checks: 20.
+Accumulated registered acceptance checks: 562/562.
+
+Repeated regression checks are not counted twice.
+
+The SQL acceptance used 27 temporary comments,
+including 24 visible and three hidden comments.
+Identical timestamps exercised UUID tie-breaking.
+All temporary records and quota changes were rolled back.
+
+The original inspection observed six comments and ten
+attached photographs. Existing data was preserved.
+Do not reset the database to older fixture inventories.
+
+An initial read-only inspection stopped on an ORDER BY
+alias error. The migration preflight completed the
+missing permission and dependency checks.
+
+The first application battery passed 6/10.
+Four failures were caused by excessive escaping of
+the TypeScript timestamp regular expression.
+
+The backend expression was corrected without weakening
+the tests. The final battery passed 10/10.
+
+### Remaining release requirements
+
+- Real browser navigation across multiple comment pages.
+- Browser behavior during concurrent moderation and deletion.
+- Performance measurements with large comment inventories.
+- Review exact-count query cost and index usage at scale.
+- Coordinate database migration and application deployment.
+- Preserve all earlier release requirements.
+
+Application tests use mocked RPCs and source assertions.
+They do not establish browser end-to-end acceptance.
+The initial page remains server-rendered, even while
+the comment disclosure is collapsed.
+
+No production deployment or activation.
+
+## Next development task
+
+Audit 14 - Community recipe integrity.
+
+Do not repeat validated Audit 12 or Audit 13 work
+without a technical reason.
+
+After Audit 14, recover and reconcile the original
+defect register before undertaking global code cleanup.
+Do not assume all historical defects are resolved.
+
+Continue with visual identity and release validation.
+
+<!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->
+---
+
+## Historical continuity records
+
+# CociHub - Latest Continuity Record
+
+Updated: 2026-12-05 UTC.
+
+## Current state
+
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
 Previous verified commit: 5e727b0
 Accumulated registered accepted checks: 542/542
 
@@ -318,9 +747,6 @@ All SQL content remains identical.
 No migration reapplication is required.
 
 <!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->
----
-
-## Historical continuity records
 
 # CociHub - Latest Continuity Record
 

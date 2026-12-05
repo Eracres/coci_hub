@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 5e727b0
-Registered acceptance tests: 542/542
+Previous verified technical commit: c16c5f5
+Registered acceptance tests: 562/562
 
 ## Cleanup processor implementation
 
@@ -605,7 +605,7 @@ No new migration or application source modification.
 ## Initial-release development roadmap
 
 1. Ratings and quotas - TEST validated; release browser checks pending.
-2. Comment pagination.
+2. Comment pagination - TEST validated; release checks pending.
 3. Community recipe integrity.
 4. Final visual identity and user experience.
 5. Final security, performance and release validation.
@@ -792,3 +792,92 @@ Continue directly with source inspection.
 Do not repeat Audit 12 acceptance without a technical reason.
 
 <!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 13 - Public comment pagination
+
+Date: 2026-12-05.
+Previous verified commit: c16c5f5aa7cbe336277528e41e7b6642eba3484e
+Environment: CociHub-TEST.
+
+Migration:
+20261205102323_paginate_public_recipe_comments.sql
+
+Validated migration SHA256:
+45c9ae448b212e32027f7f4e6b48bd5862f3899f1aa4f0fa9f59210a6fad659f
+
+Implementation:
+- Maximum 10 comments per page, enforced in PostgreSQL.
+- Deterministic descending created_at and UUID ordering.
+- Keyset pagination with exact timestamp precision.
+- Partial index for visible comments and cursor ordering.
+- Exact visible-comment total independent of page size.
+- Next cursor and continuation indicator.
+- Published-recipe and visible-comment restrictions preserved.
+- Existing legacy RPC signature and ACL preserved.
+- Legacy RPC also bounded to 10 comments.
+- Dedicated pagination Server Action.
+- Previous and next page navigation.
+- One rendered comment page at a time.
+- Page reset after comment mutation refresh.
+- Lazy loading of displayed comment photographs.
+- Existing ownership, editing, moderation and quotas preserved.
+
+Validation:
+- SQL acceptance: 10/10.
+- Application acceptance: 10/10.
+- Full automated regression: 240/240.
+- TypeScript: PASS.
+- Production build: PASS.
+- Six implementation file checksums verified.
+- Original database relations preserved: 9/9.
+- Intentional fixture rollback confirmed.
+
+Previous registered acceptance checks: 542.
+New credited acceptance checks: 20.
+Accumulated registered acceptance checks: 562/562.
+
+Repeated regression checks are not counted twice.
+
+The SQL acceptance used 27 temporary comments,
+including 24 visible and three hidden comments.
+Identical timestamps exercised UUID tie-breaking.
+All temporary records and quota changes were rolled back.
+
+The original inspection observed six comments and ten
+attached photographs. Existing data was preserved.
+Do not reset the database to older fixture inventories.
+
+An initial read-only inspection stopped on an ORDER BY
+alias error. The migration preflight completed the
+missing permission and dependency checks.
+
+The first application battery passed 6/10.
+Four failures were caused by excessive escaping of
+the TypeScript timestamp regular expression.
+
+The backend expression was corrected without weakening
+the tests. The final battery passed 10/10.
+
+### Remaining release requirements
+
+- Real browser navigation across multiple comment pages.
+- Browser behavior during concurrent moderation and deletion.
+- Performance measurements with large comment inventories.
+- Review exact-count query cost and index usage at scale.
+- Coordinate database migration and application deployment.
+- Preserve all earlier release requirements.
+
+Application tests use mocked RPCs and source assertions.
+They do not establish browser end-to-end acceptance.
+The initial page remains server-rendered, even while
+the comment disclosure is collapsed.
+
+No production deployment or activation.
+
+Next implementation:
+Audit 14 - Community recipe integrity.
+
+Complete the final master-audit area before opening
+the global code-quality and visual-design workstreams.
+
+<!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->

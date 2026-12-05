@@ -29,9 +29,17 @@ export type RecipeComment = {
   isOwn: boolean;
 };
 
+export type RecipeCommentCursor = {
+  createdAt: string;
+  id: string;
+};
+
 export type RecipeCommentsResult = {
   comments: RecipeComment[];
   isAuthenticated: boolean;
+  totalCount: number;
+  hasMore: boolean;
+  nextCursor: RecipeCommentCursor | null;
 };
 
 type RecipeCommentRow = {
@@ -70,9 +78,79 @@ function getImageExtension(mimeType: string) {
    GET COMMENTS
 ========================================================= */
 
+const COMMENT_PAGE_SIZE = 10;
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value: unknown): value is string {
+  return typeof value === "string" &&
+    UUID_PATTERN.test(value);
+}
+
+function isCursorTimestamp(value: unknown): value is string {
+  return typeof value === "string" &&
+    value.length <= 64 &&
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(value) &&
+    Number.isFinite(Date.parse(value));
+}
+
+function isCommentCursor(
+  value: unknown,
+): value is RecipeCommentCursor {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const cursor = value as Record<string, unknown>;
+
+  return isUuid(cursor.id) &&
+    isCursorTimestamp(cursor.createdAt);
+}
+
+function isCommentRow(
+  value: unknown,
+): value is RecipeCommentRow {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const row = value as Record<string, unknown>;
+
+  return (
+    isUuid(row.comment_id) &&
+    isUuid(row.author_id) &&
+    typeof row.author_display_name === "string" &&
+    (
+      row.author_avatar_url === null ||
+      typeof row.author_avatar_url === "string"
+    ) &&
+    typeof row.body === "string" &&
+    Array.isArray(row.image_paths) &&
+    row.image_paths.length <= 3 &&
+    row.image_paths.every(
+      path => typeof path === "string",
+    ) &&
+    isCursorTimestamp(row.created_at) &&
+    isCursorTimestamp(row.updated_at) &&
+    (
+      row.is_own === null ||
+      typeof row.is_own === "boolean"
+    )
+  );
+}
+
 export async function getRecipeComments(
   recipeId: string,
+  cursor: unknown = null,
 ): Promise<RecipeCommentsResult> {
+  if (
+    !isUuid(recipeId) ||
+    (cursor !== null && !isCommentCursor(cursor))
+  ) {
+    throw new Error("Invalid comment pagination parameters");
+  }
+
   const supabase = await createClient();
 
   const { data: claimsData } =
@@ -83,24 +161,75 @@ export async function getRecipeComments(
   );
 
   const { data, error } = await supabase.rpc(
-    "get_recipe_comments",
+    "get_recipe_comments_page",
     {
       p_recipe_id: recipeId,
+      p_before_created_at: cursor?.createdAt ?? null,
+      p_before_id: cursor?.id ?? null,
     },
   );
 
   if (error) {
-    console.error(
-      "GET RECIPE COMMENTS ERROR:",
-      error,
-    );
+    console.error("GET COMMENT PAGE ERROR:", error);
 
     throw new Error(
       "No se pudieron cargar los comentarios.",
     );
   }
 
-  const rows = (data ?? []) as RecipeCommentRow[];
+  if (!data || typeof data !== "object") {
+    throw new Error("Invalid comment page response");
+  }
+
+  const page = data as {
+    comments: unknown[];
+    totalCount: number;
+    hasMore: boolean;
+    nextCursor: unknown;
+  };
+
+  if (
+    !Array.isArray(page.comments) ||
+    page.comments.length > COMMENT_PAGE_SIZE ||
+    !page.comments.every(isCommentRow) ||
+    !Number.isSafeInteger(page.totalCount) ||
+    page.totalCount < page.comments.length ||
+    typeof page.hasMore !== "boolean" ||
+    (
+      page.hasMore
+        ? (
+            page.comments.length !== COMMENT_PAGE_SIZE ||
+            !isCommentCursor(page.nextCursor) ||
+            page.totalCount <= page.comments.length
+          )
+        : page.nextCursor !== null
+    )
+  ) {
+    throw new Error("Invalid comment page contract");
+  }
+
+  const rows = page.comments as RecipeCommentRow[];
+
+  if (
+    new Set(rows.map(row => row.comment_id)).size !== rows.length
+  ) {
+    throw new Error("Duplicate comment identifiers");
+  }
+
+  const nextCursor = page.hasMore
+    ? page.nextCursor as RecipeCommentCursor
+    : null;
+
+  if (nextCursor) {
+    const last = rows[rows.length - 1];
+
+    if (
+      nextCursor.id !== last.comment_id ||
+      nextCursor.createdAt !== last.created_at
+    ) {
+      throw new Error("Invalid next comment cursor");
+    }
+  }
 
   return {
     comments: rows.map(row => ({
@@ -110,18 +239,11 @@ export async function getRecipeComments(
       authorAvatarUrl: row.author_avatar_url,
       body: row.body,
 
-      images: (row.image_paths ?? [])
+      images: row.image_paths
         .map(path => {
           const url = buildCommentImageUrl(path);
 
-          if (!url) {
-            return null;
-          }
-
-          return {
-            path,
-            url,
-          };
+          return url ? { path, url } : null;
         })
         .filter(
           (image): image is RecipeCommentImage =>
@@ -130,10 +252,13 @@ export async function getRecipeComments(
 
       createdAt: row.created_at,
       updatedAt: row.updated_at,
-      isOwn: Boolean(row.is_own),
+      isOwn: isAuthenticated && row.is_own === true,
     })),
 
     isAuthenticated,
+    totalCount: page.totalCount,
+    hasMore: page.hasMore,
+    nextCursor,
   };
 }
 

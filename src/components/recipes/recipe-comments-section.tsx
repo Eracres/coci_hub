@@ -6,36 +6,21 @@ import {
   getRecipeComments,
 } from "@/services/recipes/recipe-comment-service";
 
-
 type RecipeCommentsSectionProps = {
-  recipeId:
-    string;
+  recipeId: string;
 };
-
 
 export async function RecipeCommentsSection({
   recipeId,
 }: RecipeCommentsSectionProps) {
-  const {
-    comments,
-    isAuthenticated,
-  } =
-    await getRecipeComments(
-      recipeId,
-    );
-
+  const initialPage =
+    await getRecipeComments(recipeId);
 
   return (
     <RecipeCommentsPanel
-      recipeId={
-        recipeId
-      }
-      comments={
-        comments
-      }
-      isAuthenticated={
-        isAuthenticated
-      }
+      key={recipeId}
+      recipeId={recipeId}
+      initialPage={initialPage}
     />
   );
 }

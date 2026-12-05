@@ -18,8 +18,8 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: 37ec9d7
-Registered acceptance tests: 470/470
+Previous verified technical commit: 5e727b0
+Registered acceptance tests: 542/542
 
 ## Cleanup processor implementation
 
@@ -602,9 +602,9 @@ test index remains unavailable.
 No new migration or application source modification.
 
 
-## Remaining initial-release development
+## Initial-release development roadmap
 
-1. Ratings and quotas.
+1. Ratings and quotas - TEST validated; release browser checks pending.
 2. Comment pagination.
 3. Community recipe integrity.
 4. Final visual identity and user experience.
@@ -703,3 +703,92 @@ Next implementation:
 Audit 12 - Ratings and quotas.
 
 <!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 12 - Ratings and quotas
+
+Date: 2026-12-05.
+Previous verified commit: 5e727b0d9e29d7df76a3d697f556c2a38fb1f738
+Environment: CociHub-TEST.
+
+Migration:
+20261205072250_harden_community_ratings_and_quotas.sql
+
+Implemented:
+- Maximum 60 accepted rating creations or changes per hour.
+- Maximum 10 accepted comment publications per hour.
+- Independent per-account and participation-kind counters.
+- Fixed one-hour windows starting at the first accepted operation.
+- Authors cannot rate their own recipes.
+- Unchanged ratings do not consume quota or update timestamps.
+- Deletion remains permitted without consuming or refunding quota.
+- Failed transactions do not consume quota.
+- Text and photo publications share the same quota.
+- Finalized publication retries do not consume quota twice.
+- Existing photo reservation limits remain independent.
+- Private quota table with RLS and restricted privileges.
+- Friendly application messages for PT403 and PT429.
+
+Acceptance:
+- SQL: 44/44.
+- Independent concurrency: 8/8.
+- Real Auth and Storage integration: 8/8.
+- Automated application checks: 10/10.
+- Operator-confirmed browser checks: 2.
+- Total credited new checks: 72.
+- Previous registered baseline: 470.
+- Accumulated credited acceptance checks: 542/542.
+- Complete Node regression: 230/230.
+- TypeScript: PASS.
+- Production build: PASS.
+- Static page generation: 33/33.
+
+Repeated regression checks are not counted twice.
+
+The two quota browser confirmations were withdrawn from
+the credited register after fixture selection failed.
+The selected account owned the available published recipe.
+The preparation scripts stopped before seeding quotas.
+No additional accounts or passwords were changed.
+
+QTA-V03 and QTA-V04 remain operator-confirmed only.
+They are not automated end-to-end browser tests.
+
+The real Storage integration uploaded and removed two
+test objects using the restricted worker RPCs and Storage API.
+Original records were preserved and two new completed
+cleanup tombstones and path guards were retained.
+
+Automatic worker processing was disabled afterwards.
+
+The integration does not constitute a new browser test
+or a new execution test of the TypeScript worker processor.
+
+A non-TEST SQL Editor inspection showed a historical
+self-rating. Its exact environment was not verified.
+No historical rating was silently deleted.
+
+TEST was independently identified using the linked
+project reference and verified TLS PostgreSQL connection.
+
+### Outstanding release validation
+
+- QTA-V01: Browser rating quota message.
+- QTA-V02: Browser text publication quota message.
+- Browser photo publication quota rejection.
+- Review historical self-ratings before production migration.
+- Review privileged rating writes and production compatibility.
+- Retain all previously registered release safeguards.
+
+The project owner explicitly approved deferring these
+visual checks on 2026-12-05.
+
+No production migration, deployment or worker activation
+is authorized by this TEST checkpoint.
+
+Next implementation:
+Audit 13 - Comment pagination.
+
+Continue directly with source inspection.
+Do not repeat Audit 12 acceptance without a technical reason.
+
+<!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->

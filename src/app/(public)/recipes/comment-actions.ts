@@ -25,6 +25,7 @@ export type RecipeCommentActionResult = {
   success: boolean;
   message: string;
   commentId?: string;
+  reason?: "publication_quota";
 };
 
 export type RecipeCommentImageUploadActionResult = {
@@ -126,6 +127,21 @@ function getCommentErrorMessage(error: unknown) {
   return "No se pudo completar la operación.";
 }
 
+function getCommentPublicationError(
+  error: unknown,
+): Pick<RecipeCommentActionResult, "message" | "reason"> {
+  if (errorHasCode(error, "PT429")) {
+    return {
+      message: "Has alcanzado el límite de 10 comentarios por hora. Inténtalo más tarde.",
+      reason: "publication_quota",
+    };
+  }
+
+  return {
+    message: getCommentErrorMessage(error),
+  };
+}
+
 /* =========================================================
    ADD COMMENT
 ========================================================= */
@@ -165,7 +181,7 @@ export async function addRecipeCommentAction(
 
     return {
       success: false,
-      message: getCommentErrorMessage(error),
+      ...getCommentPublicationError(error),
     };
   }
 }
@@ -536,7 +552,7 @@ export async function finalizeRecipeCommentPublicationAction(
   } catch (error) {
     return {
       success: false,
-      message: getCommentErrorMessage(error),
+      ...getCommentPublicationError(error),
     };
   }
 }

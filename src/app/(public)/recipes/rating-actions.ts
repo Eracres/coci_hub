@@ -56,6 +56,26 @@ function getRatingErrorMessage(
   }
 
 
+  if (
+    errorHasCode(
+      error,
+      "PT403",
+    )
+  ) {
+    return "No puedes valorar tus propias recetas.";
+  }
+
+
+  if (
+    errorHasCode(
+      error,
+      "PT429",
+    )
+  ) {
+    return "Has alcanzado el límite de 60 operaciones de valoración por hora. Inténtalo más tarde.";
+  }
+
+
   return "No se pudo guardar la valoración.";
 }
 

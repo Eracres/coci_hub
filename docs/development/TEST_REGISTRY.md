@@ -48,7 +48,12 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Audit 08 - PZPUB atomic publication | 15 | 15 |
 | Recipe author attribution SQL | 15 | 15 |
 | Recipe author attribution automated | 10 | 10 |
-| Total | 470 | 470 |
+| Audit 12 SQL acceptance | 44 | 44 |
+| Audit 12 independent concurrency | 8 | 8 |
+| Audit 12 real Storage integration | 8 | 8 |
+| Audit 12 automated application | 10 | 10 |
+| Audit 12 credited browser acceptance | 2 | 2 |
+| Total | 542 | 542 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -934,3 +939,61 @@ resolved by this recipe author implementation.
 The complete Node regression suite includes the ten new author tests. Only the ten new tests receive credit.
 
 <!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->
+
+## Audit 12 - Acceptance register
+
+| Test identifiers | Evidence | Passed |
+|---|---|---:|
+| RAT-S01 to RAT-S24 | SQL rating security and integrity | 24/24 |
+| QTA-R01 to QTA-R07 | SQL rating quotas | 7/7 |
+| QTA-C01 to QTA-C12 | SQL comment quotas | 12/12 |
+| QTA-I01 | SQL integrity | 1/1 |
+| QTA-CON01 to QTA-CON08 | Real concurrency | 8/8 |
+| QTA-IMG01 to QTA-IMG08 | Real Storage integration | 8/8 |
+| QTA-A01 to QTA-A10 | Application acceptance | 10/10 |
+| QTA-V03 | Operator-confirmed self-rating rejection | 1/1 |
+| QTA-V04 | Operator-confirmed visual integrity | 1/1 |
+
+New credited checks: 72.
+Accumulated registered checks: 542/542.
+
+### Automated application checks
+
+| ID | Criterion | Result |
+|---|---|---|
+| QTA-A01 | Rating quota message | PASS |
+| QTA-A02 | Self-rating message | PASS |
+| QTA-A03 | Existing rating errors | PASS |
+| QTA-A04 | Rating creation and withdrawal contracts | PASS |
+| QTA-A05 | Text publication quota | PASS |
+| QTA-A06 | Photo publication quota | PASS |
+| QTA-A07 | Independent publication reservation limit | PASS |
+| QTA-A08 | Independent image editing reservation limit | PASS |
+| QTA-A09 | Unknown publication error handling | PASS |
+| QTA-A10 | Frontend message source verification | PASS |
+
+### Uncredited browser checks
+
+| ID | Criterion | Result |
+|---|---|---|
+| QTA-V01 | Exhausted rating quota | DEFERRED |
+| QTA-V02 | Exhausted text publication quota | DEFERRED |
+| Not assigned | Exhausted photo publication quota | DEFERRED |
+
+Deferred checks are excluded from the credited total.
+QTA-A10 is a source assertion, not a browser execution.
+
+Application validation report:
+- 10/10 targeted tests.
+- 230/230 full regression.
+- Zero failures, omissions or cancellations.
+- Build and TypeScript passed.
+- Five expected implementation files preserved.
+
+SQL rollback and concurrency cleanup preserved
+the original audited relations.
+
+Real Storage integration cleanup passed.
+The two completed test tombstones remain intentionally.
+
+<!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->

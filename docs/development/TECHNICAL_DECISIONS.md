@@ -733,3 +733,65 @@ classify recipes as official based on administrator role.
 Do not introduce full public profiles before launch.
 
 <!-- AUTHOR-ATTRIBUTION-CONSOLIDATION: 2026-12-04 -->
+
+## TD-036 - Community participation quotas
+
+Status: Approved, implemented and technically validated in TEST.
+
+Enforce accepted-operation quotas in PostgreSQL.
+Use independent fixed one-hour windows per account
+and participation kind.
+
+Limits:
+- Ratings: 60 creations or actual changes.
+- Comments: 10 publications, including photo publications.
+
+Do not charge unchanged ratings, rejected transactions,
+deletions or retries of finalized publications.
+
+Prohibit self-ratings in the database, including administrators.
+
+Keep quota records private.
+Serialize competing counter updates transactionally.
+Preserve existing atomic publication and image reservations.
+
+Use separate application messages for publication quotas
+and pending upload reservation limits.
+
+These quotas are not general HTTP request rate limits.
+
+## TD-037 - Efficient validation and phase consolidation
+
+Status: Approved development approach.
+
+Group compatible implementation, validation and Git operations.
+Do not repeat successful acceptance suites without a
+technical reason.
+
+Capture long reports in temporary files outside Git.
+Show a concise terminal summary and open reports with code.
+
+Frontend replacements remain manual under TD-029.
+If a temporary complete frontend source is used, give it
+a distinct plain-text filename outside the project.
+Do not interpret dependency diagnostics from an external
+temporary TSX file as application compilation failures.
+
+An Audit 12 replacement was initially not saved to the
+tracked component. Exact source verification and TypeScript
+subsequently passed.
+
+When database identity is uncertain, use the verified TEST
+session pooler with TLS verification and explicit project
+checks rather than relying on SQL Editor context.
+
+Bound database operations with connection, statement and
+lock timeouts. Never expose or commit credentials.
+
+Record deferred acceptance explicitly.
+Do not count deferred or unexecuted tests as passed.
+
+The owner approved deferring Audit 12 quota browser tests
+until release validation on 2026-12-05.
+
+<!-- AUDIT-12-CONSOLIDATION: 2026-12-05 -->

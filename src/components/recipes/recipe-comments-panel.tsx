@@ -611,8 +611,10 @@ export function RecipeCommentsPanel({
           setMessage({
             type: "error",
             text:
-              "No se pudo confirmar la publicación. " +
-              "Comprueba los comentarios antes de volver a intentarlo.",
+              result.reason === "publication_quota"
+                ? result.message
+                : "No se pudo confirmar la publicación. " +
+                  "Comprueba los comentarios antes de volver a intentarlo.",
           });
 
           router.refresh();

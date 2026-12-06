@@ -37,9 +37,17 @@ import {
 } from "@/schemas/community-recipe-image-schema";
 
 import {
-  deleteMyRecipeImageAction,
-  saveMyRecipeImageAction,
-} from "./image-actions";
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
+
+import {
+  isRecipeImageRevision,
+} from "@/lib/recipes/versioned-image-workflow";
+
+import {
+  deleteMyRecipeImageVersionedAction,
+  saveMyRecipeImageVersionedAction,
+} from "./versioned-image-actions";
 
 /* =========================================================
    CONSTANTS
@@ -65,6 +73,7 @@ type ImageFormProps = {
   initialImagePath: string | null;
   initialImageUrl: string | null;
   initialImageAlt: string | null;
+  initialImageRevision: string;
 
   previousStepHref: string;
   nextStepHref: string;
@@ -200,6 +209,7 @@ export function ImageForm({
   initialImagePath,
   initialImageUrl,
   initialImageAlt,
+  initialImageRevision,
   previousStepHref,
   nextStepHref,
 }: ImageFormProps) {
@@ -209,9 +219,6 @@ export function ImageForm({
     useRef<HTMLInputElement>(null);
 
   const selectedUrlRef =
-    useRef<string | null>(null);
-
-  const savedLocalUrlRef =
     useRef<string | null>(null);
 
   const selectionVersion = useRef(0);
@@ -225,6 +232,14 @@ export function ImageForm({
   /* =======================================================
      SAVED IMAGE
   ======================================================= */
+
+  // Retain the revision of the snapshot the user actually opened.
+  // A router refresh must never silently adopt a newer revision.
+  const [imageRevision, setImageRevision] =
+    useState(initialImageRevision);
+
+  const [reloadRequired, setReloadRequired] =
+    useState(false);
 
   const [hasSavedImage, setHasSavedImage] =
     useState(Boolean(initialImagePath));
@@ -309,6 +324,16 @@ export function ImageForm({
   const isBusy =
     isSaving || isDeleting || isReading;
 
+  // Fail closed until the page supplies a valid revision.
+  const hasValidRevision =
+    isRecipeImageRevision(imageRevision);
+
+  const mutationBlocked =
+    reloadRequired || !hasValidRevision;
+
+  const editingDisabled =
+    isBusy || mutationBlocked;
+
   const isDirty =
     selectedFile !== null ||
     imageAlt.trim() !== savedAlt.trim();
@@ -339,11 +364,6 @@ export function ImageForm({
         );
       }
 
-      if (savedLocalUrlRef.current) {
-        URL.revokeObjectURL(
-          savedLocalUrlRef.current,
-        );
-      }
     };
   }, []);
 
@@ -519,7 +539,7 @@ export function ImageForm({
   async function handleFile(
     file: File | null,
   ) {
-    if (!file || operationLock.current) {
+    if (!file || operationLock.current || mutationBlocked) {
       return;
     }
 
@@ -633,7 +653,7 @@ export function ImageForm({
   ) {
     event.preventDefault();
 
-    if (isBusy) {
+    if (editingDisabled) {
       return;
     }
 
@@ -648,7 +668,7 @@ export function ImageForm({
     event.preventDefault();
 
     event.dataTransfer.dropEffect =
-      isBusy ? "none" : "copy";
+      editingDisabled ? "none" : "copy";
   }
 
   function handleDragLeave(
@@ -675,7 +695,7 @@ export function ImageForm({
 
     setIsDragging(false);
 
-    if (isBusy) {
+    if (editingDisabled) {
       return;
     }
 
@@ -705,7 +725,8 @@ export function ImageForm({
   ) {
     if (
       operationLock.current ||
-      isReading
+      isReading ||
+      mutationBlocked
     ) {
       return;
     }
@@ -771,12 +792,22 @@ export function ImageForm({
       }
 
       const result =
-        await saveMyRecipeImageAction(
+        await saveMyRecipeImageVersionedAction(
           recipeId,
+          imageRevision,
           formData,
         );
 
       if (!result.success) {
+        if (
+          result.code === "conflict" ||
+          result.code === "uncertain" ||
+          result.code === "upload_failed"
+        ) {
+          setReloadRequired(true);
+          setConfirmDelete(false);
+        }
+
         setFeedback({
           type: "error",
 
@@ -790,54 +821,36 @@ export function ImageForm({
       }
 
       /* ===================================================
-         PROMOTE PREVIEW TO SAVED IMAGE
+         APPLY CONFIRMED SERVER SNAPSHOT
       =================================================== */
 
-      if (
-        selectedFile &&
-        selectedUrlRef.current
-      ) {
-        if (savedLocalUrlRef.current) {
-          URL.revokeObjectURL(
-            savedLocalUrlRef.current,
-          );
-        }
+      const snapshot = result.snapshot;
 
-        savedLocalUrlRef.current =
-          selectedUrlRef.current;
+      const savedImageUrl =
+        buildRecipeImageUrl(snapshot.imagePath);
 
-        setCurrentImageUrl(
-          selectedUrlRef.current,
-        );
-
-        selectedUrlRef.current = null;
-
-        setSavedMetadata(
-          selectedMetadata,
-        );
-
-        setSavedDimensions(
-          selectedMetadata,
-        );
-
-        setSelectedFile(null);
-        setSelectedMetadata(null);
-        setPreviewUrl(null);
+      if (!savedImageUrl) {
+        setReloadRequired(true);
+        setFeedback({
+          type: "error",
+          text: "No se pudo verificar la imagen guardada. Recarga la receta.",
+        });
+        return;
       }
 
+      if (selectedFile) {
+        setSavedMetadata(selectedMetadata);
+        setSavedDimensions(selectedMetadata);
+        clearSelection();
+      }
+
+      // Display the protected URL, not a local blob that could
+      // conceal a failed or superseded Storage operation.
+      setCurrentImageUrl(savedImageUrl);
       setHasSavedImage(true);
-
-      setSavedAlt(
-        altValidation.data.imageAlt,
-      );
-
-      setImageAlt(
-        altValidation.data.imageAlt,
-      );
-
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
+      setImageRevision(snapshot.revision);
+      setSavedAlt(snapshot.imageAlt ?? "");
+      setImageAlt(snapshot.imageAlt ?? "");
 
       if (advance) {
         allowNavigation.current = true;
@@ -856,11 +869,12 @@ export function ImageForm({
       }
 
     } catch {
+      setReloadRequired(true);
       setFeedback({
         type: "error",
 
         text:
-          "No se pudo guardar la fotografía. Comprueba tu conexión y el tamaño del archivo.",
+          "No se pudo confirmar el guardado de la fotografía. Recarga la receta antes de volver a intentarlo.",
       });
 
     } finally {
@@ -886,7 +900,8 @@ export function ImageForm({
     if (
       !hasSavedImage ||
       operationLock.current ||
-      isReading
+      isReading ||
+      mutationBlocked
     ) {
       return;
     }
@@ -898,11 +913,21 @@ export function ImageForm({
 
     try {
       const result =
-        await deleteMyRecipeImageAction(
+        await deleteMyRecipeImageVersionedAction(
           recipeId,
+          imageRevision,
         );
 
       if (!result.success) {
+        if (
+          result.code === "conflict" ||
+          result.code === "uncertain" ||
+          result.code === "upload_failed"
+        ) {
+          setReloadRequired(true);
+          setConfirmDelete(false);
+        }
+
         setFeedback({
           type: "error",
 
@@ -916,14 +941,7 @@ export function ImageForm({
 
       clearSelection();
 
-      if (savedLocalUrlRef.current) {
-        URL.revokeObjectURL(
-          savedLocalUrlRef.current,
-        );
-
-        savedLocalUrlRef.current = null;
-      }
-
+      setImageRevision(result.snapshot.revision);
       setHasSavedImage(false);
       setCurrentImageUrl(null);
       setSavedMetadata(null);
@@ -945,11 +963,13 @@ export function ImageForm({
       router.refresh();
 
     } catch {
+      setReloadRequired(true);
+      setConfirmDelete(false);
       setFeedback({
         type: "error",
 
         text:
-          "No se pudo eliminar la imagen. Inténtalo de nuevo.",
+          "No se pudo confirmar la retirada de la imagen. Recarga la receta antes de volver a intentarlo.",
       });
 
     } finally {
@@ -1101,7 +1121,7 @@ export function ImageForm({
               id="recipeImage"
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              disabled={isBusy}
+              disabled={editingDisabled}
               className="sr-only"
               tabIndex={-1}
               onChange={(event) => {
@@ -1223,7 +1243,7 @@ export function ImageForm({
 
                   <button
                     type="button"
-                    disabled={isBusy}
+                    disabled={editingDisabled}
                     onClick={() =>
                       fileInputRef.current?.click()
                     }
@@ -1308,7 +1328,7 @@ export function ImageForm({
 
                     <button
                       type="button"
-                      disabled={isBusy}
+                      disabled={editingDisabled}
                       onClick={() =>
                         fileInputRef.current?.click()
                       }
@@ -1328,7 +1348,7 @@ export function ImageForm({
 
                       <button
                         type="button"
-                        disabled={isBusy}
+                        disabled={editingDisabled}
                         onClick={discardSelection}
                         className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold transition hover:bg-page-muted disabled:opacity-50"
                       >
@@ -1346,7 +1366,7 @@ export function ImageForm({
 
                       <button
                         type="button"
-                        disabled={isBusy}
+                        disabled={editingDisabled}
                         onClick={() =>
                           setConfirmDelete(true)
                         }
@@ -1405,7 +1425,7 @@ export function ImageForm({
 
                     <button
                       type="button"
-                      disabled={isBusy}
+                      disabled={editingDisabled}
                       onClick={() =>
                         void handleDelete()
                       }
@@ -1429,7 +1449,7 @@ export function ImageForm({
 
                     <button
                       type="button"
-                      disabled={isBusy}
+                      disabled={editingDisabled}
                       onClick={() =>
                         setConfirmDelete(false)
                       }
@@ -1668,7 +1688,7 @@ export function ImageForm({
                   rows={3}
                   maxLength={MAX_ALT_LENGTH}
                   value={imageAlt}
-                  disabled={isBusy}
+                  disabled={editingDisabled}
                   onChange={(event) => {
                     setImageAlt(
                       event.target.value,
@@ -1754,6 +1774,59 @@ export function ImageForm({
 
           )}
 
+          {/* VERSION CONFLICT / UNCERTAIN RESULT */}
+
+          {mutationBlocked && (
+
+            <div
+              role="alert"
+              className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+            >
+
+              <p className="flex items-center gap-2 font-semibold">
+                <AlertTriangle
+                  className="size-4 shrink-0"
+                  aria-hidden="true"
+                />
+                Es necesario recargar la receta
+              </p>
+
+              <p className="text-xs leading-5">
+                {!hasValidRevision
+                  ? "No se dispone de una revisión válida de la imagen. No se pueden realizar cambios."
+                  : "La imagen ha cambiado o no se ha podido confirmar la última operación. Se conservan tus cambios locales hasta que decidas recargar."}
+              </p>
+
+              <button
+                type="button"
+                disabled={isBusy}
+                onClick={() => {
+                  if (operationLock.current || isReading) {
+                    return;
+                  }
+
+                  if (
+                    isDirty &&
+                    !window.confirm(
+                      "Al recargar se descartarán los cambios locales no guardados. ¿Quieres continuar?",
+                    )
+                  ) {
+                    return;
+                  }
+
+                  allowNavigation.current = true;
+                  window.location.reload();
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-surface px-4 py-2 text-sm font-semibold transition hover:bg-amber-100 disabled:opacity-50"
+              >
+                <RefreshCw className="size-4" aria-hidden="true" />
+                Recargar receta
+              </button>
+
+            </div>
+
+          )}
+
           {/* FEEDBACK */}
 
           {feedback && (
@@ -1829,7 +1902,7 @@ export function ImageForm({
             <button
               type="button"
               disabled={
-                isBusy ||
+                editingDisabled ||
                 !isDirty ||
                 !isComplete
               }
@@ -1852,7 +1925,7 @@ export function ImageForm({
               type="submit"
               form="recipe-image-form"
               disabled={
-                isBusy ||
+                editingDisabled ||
                 !isComplete
               }
               className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-inverse transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"

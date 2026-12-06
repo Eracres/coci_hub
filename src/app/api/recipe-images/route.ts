@@ -84,6 +84,10 @@ export async function GET(request: Request) {
 
     },
 
+    {
+      recheckAuthorization: true,
+    },
+
   );
 
 }

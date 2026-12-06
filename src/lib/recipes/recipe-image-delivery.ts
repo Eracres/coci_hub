@@ -11,7 +11,7 @@ const MAX_IMAGE_SIZE =
   5 * 1024 * 1024;
 
 const RECIPE_IMAGE_PATH_PATTERN =
-  /^recipes\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/main\.(jpg|jpeg|png|webp)$/;
+  /^recipes\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/main(-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?\.(jpg|jpeg|png|webp)$/;
 
 
 /* =========================================================

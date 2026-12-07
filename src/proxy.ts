@@ -18,6 +18,9 @@ const NOTIFICATION_WORKER_PATH =
 const COMMENT_CLEANUP_WORKER_PATH =
   "/api/internal/comment-cleanup/process";
 
+const RECIPE_CLEANUP_WORKER_PATH =
+  "/api/internal/recipe-cleanup/process";
+
 
 /* =========================================================
    REQUEST PROXY
@@ -34,6 +37,8 @@ export async function proxy(request: NextRequest) {
       NOTIFICATION_WORKER_PATH
     || request.nextUrl.pathname ===
       COMMENT_CLEANUP_WORKER_PATH
+    || request.nextUrl.pathname ===
+      RECIPE_CLEANUP_WORKER_PATH
 
   ) {
 

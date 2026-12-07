@@ -19,13 +19,16 @@ import {
   type RecipeEditorStep,
 } from "@/components/recipes/recipe-editor-stepper";
 
-import {
-  createClient,
-} from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 
 import {
   buildRecipeImageUrl,
 } from "@/lib/recipes/recipe-image-delivery";
+
+import {
+  parseRecipeImageSnapshot,
+  type RecipeImageSnapshot,
+} from "@/lib/recipes/versioned-image-workflow";
 
 import {
   getMyRecipeForEditor,
@@ -266,13 +269,75 @@ export default async function EditMyRecipePage({
   }
 
   /* =======================================================
-     IMAGE URL
+     VERSIONED IMAGE SNAPSHOT
+
+     Audit 14.4.3D.7.2B
+
+     Load path, ALT and revision together.
+
+     Do not read the revision separately from
+     the image displayed to the editor.
+
+     The revision must remain a string.
   ======================================================= */
 
-  const imageUrl =
-    buildRecipeImageUrl(
-      recipe.image_path,
+  let imageSnapshot: RecipeImageSnapshot | null =
+    null;
+
+  if (requestedStep === "image") {
+    const {
+      data: snapshotData,
+      error: snapshotError,
+    } = await supabase.rpc(
+      "get_my_recipe_image_snapshot",
+      {
+        p_recipe_id: recipe.id,
+      },
     );
+
+    if (snapshotError) {
+      console.error(
+        "COMMUNITY RECIPE IMAGE SNAPSHOT ERROR:",
+        snapshotError.code,
+      );
+
+      throw new Error(
+        "No se pudo obtener el estado actual de la imagen.",
+      );
+    }
+
+    imageSnapshot = parseRecipeImageSnapshot(
+      snapshotData,
+      recipe.id,
+    );
+
+    if (!imageSnapshot) {
+      throw new Error(
+        "No se pudo verificar la revisión de la imagen.",
+      );
+    }
+  }
+
+  /*
+   * On the image step, use the atomic snapshot.
+   *
+   * On other steps, retain the existing recipe
+   * read contract.
+   *
+   * Explicit null values must not fall back
+   * to an older recipe image.
+   */
+
+  const imagePath = imageSnapshot
+    ? imageSnapshot.imagePath
+    : recipe.image_path;
+
+  const imageAlt = imageSnapshot
+    ? imageSnapshot.imageAlt
+    : recipe.image_alt;
+
+  const imageUrl =
+    buildRecipeImageUrl(imagePath);
 
   /* =======================================================
      REAL COMPLETION
@@ -357,8 +422,8 @@ export default async function EditMyRecipePage({
   ======================================================= */
 
   const imageComplete =
-    Boolean(recipe.image_path) &&
-    Boolean(recipe.image_alt?.trim());
+    Boolean(imagePath) &&
+    Boolean(imageAlt?.trim());
 
   /* =======================================================
      ADDITIONAL INFORMATION
@@ -392,71 +457,44 @@ export default async function EditMyRecipePage({
   const reviewChecklist = [
     {
       key: "basic",
-
       label: "Información básica",
-
       complete: basicInfoComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=basic`,
     },
-
     {
       key: "servings",
-
       label: "Raciones",
-
       complete: servingsComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=servings`,
     },
-
     {
       key: "classification",
-
       label: "Clasificación",
-
       complete: classificationComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=classification`,
     },
-
     {
       key: "ingredients",
-
       label: "Ingredientes",
-
       complete: ingredientsComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=ingredients`,
     },
-
     {
       key: "steps",
-
       label: "Elaboración",
-
       complete: stepsComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=steps`,
     },
-
     {
       key: "times",
-
       label: "Tiempos",
-
       complete: timesComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=times`,
     },
-
     {
       key: "image",
-
       label: "Imagen",
-
       complete: imageComplete,
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=image`,
     },
   ];
@@ -520,6 +558,20 @@ export default async function EditMyRecipePage({
 
   const activeStep = requestedStep;
 
+  /*
+   * Never render an image editor with an
+   * unknown or fabricated revision.
+   */
+
+  if (
+    activeStep === "image" &&
+    !imageSnapshot
+  ) {
+    throw new Error(
+      "El estado inicial de la imagen no está disponible.",
+    );
+  }
+
   /* =======================================================
      CLASSIFICATION OPTIONS
   ======================================================= */
@@ -535,38 +587,24 @@ export default async function EditMyRecipePage({
 
   const completion: Record<EditorStep, boolean> = {
     basic: basicInfoComplete,
-
     servings: servingsComplete,
-
     classification: classificationComplete,
-
     ingredients: ingredientsComplete,
-
     steps: stepsComplete,
-
     times: timesComplete,
-
     image: imageComplete,
-
     additional: additionalInfoComplete,
-
     review: false,
   };
 
   const stepperItems: RecipeEditorStep[] =
     editorSteps.map((step) => ({
       key: step,
-
       label: stepLabels[step],
-
       href: `/mi-cocihub/recetas/${recipe.id}/editar?step=${step}`,
-
       completed: completion[step],
-
       current: step === activeStep,
-
       optional: step === "additional",
-
       final: step === "review",
     }));
 
@@ -591,14 +629,12 @@ export default async function EditMyRecipePage({
           href="/mi-cocihub/recetas"
           className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-brand"
         >
-
           <ArrowLeft
             className="size-4"
             aria-hidden="true"
           />
 
           Volver a Mis recetas
-
         </Link>
 
         {/* EDITOR HEADER */}
@@ -629,9 +665,7 @@ export default async function EditMyRecipePage({
               <div className="mt-1 flex flex-wrap items-center gap-3">
 
                 <h1 className="min-w-0 font-serif text-4xl font-bold tracking-tight sm:text-5xl">
-
                   {recipe.title}
-
                 </h1>
 
                 <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-warning">
@@ -675,19 +709,15 @@ export default async function EditMyRecipePage({
                 </span>
 
                 <p className="text-sm font-bold">
-
                   {completedRequired} de{" "}
                   {requiredTotal} apartados
                   obligatorios
-
                 </p>
 
               </div>
 
               <span className="rounded-full border border-secondary/25 bg-secondary/10 px-3 py-1 text-sm font-bold text-secondary-hover">
-
                 {progressPercentage} %
-
               </span>
 
             </div>
@@ -733,12 +763,9 @@ export default async function EditMyRecipePage({
                 nextStepHref={`/mi-cocihub/recetas/${recipe.id}/editar?step=servings`}
                 initialValues={{
                   title: recipe.title,
-
                   slug: recipe.slug,
-
                   shortDescription:
                     recipe.short_description,
-
                   introduction:
                     recipe.introduction,
                 }}
@@ -780,13 +807,10 @@ export default async function EditMyRecipePage({
                 initialValues={{
                   recipeTypeId:
                     recipe.recipe_type_id,
-
                   difficulty:
                     recipe.difficulty,
-
                   categoryIds:
                     classificationRelations.categoryIds,
-
                   tagIds:
                     classificationRelations.tagIds,
                 }}
@@ -832,7 +856,6 @@ export default async function EditMyRecipePage({
                 initialValues={{
                   preparationMinutes:
                     recipeDetails.preparation_minutes,
-
                   elaborationMinutes:
                     recipeDetails.elaboration_minutes,
                 }}
@@ -842,18 +865,23 @@ export default async function EditMyRecipePage({
 
             ) : null}
 
-            {/* 07 IMAGE */}
+            {/* 07 VERSIONED IMAGE */}
 
-            {activeStep === "image" ? (
+            {activeStep === "image" &&
+            imageSnapshot ? (
 
               <ImageForm
+                key={recipe.id}
                 recipeId={recipe.id}
                 initialImagePath={
-                  recipe.image_path
+                  imageSnapshot.imagePath
                 }
                 initialImageUrl={imageUrl}
                 initialImageAlt={
-                  recipe.image_alt
+                  imageSnapshot.imageAlt
+                }
+                initialImageRevision={
+                  imageSnapshot.revision
                 }
                 previousStepHref={`/mi-cocihub/recetas/${recipe.id}/editar?step=times`}
                 nextStepHref={`/mi-cocihub/recetas/${recipe.id}/editar?step=additional`}
@@ -870,34 +898,24 @@ export default async function EditMyRecipePage({
                 initialValues={{
                   tips:
                     recipeDetails.tips,
-
                   substitutions:
                     recipeDetails.substitutions,
-
                   storage:
                     recipeDetails.storage,
-
                   freezing:
                     recipeDetails.freezing,
-
                   reheating:
                     recipeDetails.reheating,
-
                   sourceType:
                     recipeDetails.source_type,
-
                   sourceTitle:
                     recipeDetails.source_title,
-
                   sourceAuthor:
                     recipeDetails.source_author,
-
                   sourcePage:
                     recipeDetails.source_page,
-
                   sourceUrl:
                     recipeDetails.source_url,
-
                   sourceNotes:
                     recipeDetails.source_notes,
                 }}
@@ -918,7 +936,7 @@ export default async function EditMyRecipePage({
                   recipe.short_description
                 }
                 imageUrl={imageUrl}
-                imageAlt={recipe.image_alt}
+                imageAlt={imageAlt}
                 baseServings={
                   recipe.base_servings
                 }
@@ -928,10 +946,8 @@ export default async function EditMyRecipePage({
                 times={{
                   preparationMinutes:
                     recipeDetails.preparation_minutes,
-
                   elaborationMinutes:
                     recipeDetails.elaboration_minutes,
-
                   totalMinutes,
                 }}
                 checklist={reviewChecklist}

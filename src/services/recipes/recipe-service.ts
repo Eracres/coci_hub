@@ -188,10 +188,7 @@ export type AllergenOption = {
 };
 
 
-export type DeleteRecipeServiceResult = {
-  storageCleanupWarning:
-    boolean;
-};
+
 
 
 type CreateRecipeDraftInput = {
@@ -423,48 +420,6 @@ export async function updateRecipeBasicInfo(
 
   if (error) {
     throw error;
-  }
-
-  return data;
-}
-
-
-/* =========================================================
-   UPDATE IMAGE PATH
-========================================================= */
-
-export async function updateRecipeImagePath(
-  recipeId: string,
-  imagePath: string | null,
-) {
-  const supabase =
-    await createClient();
-
-  const {
-    data,
-    error,
-  } =
-    await supabase
-      .from("recipes")
-      .update({
-        image_path:
-          imagePath,
-      })
-      .eq(
-        "id",
-        recipeId,
-      )
-      .select(`
-        id,
-        image_path,
-        updated_at
-      `)
-      .single();
-
-  if (error) {
-    throw new Error(
-      `No se pudo actualizar la imagen de la receta: ${error.message}`,
-    );
   }
 
   return data;
@@ -1265,101 +1220,25 @@ export async function updateRecipeStatus(
 export async function deleteRecipe(
   recipeId: string,
   confirmationTitle: string,
-): Promise<DeleteRecipeServiceResult> {
-  const supabase =
-    await createClient();
+): Promise<void> {
 
+  const supabase = await createClient();
 
-  /*
-   * Guardamos la ruta antes de borrar la receta.
-   * Después del DELETE ya no podremos recuperarla.
-   */
-  const {
-    data: recipe,
-    error: recipeError,
-  } =
-    await supabase
-      .from("recipes")
-      .select(`
-        id,
-        image_path
-      `)
-      .eq(
-        "id",
-        recipeId,
-      )
-      .single();
+  const { error } = await supabase.rpc(
+    "delete_recipe",
+    {
+      p_recipe_id: recipeId,
+      p_confirmation_title: confirmationTitle,
+    },
+  );
 
-
-  if (recipeError) {
-    throw new Error(
-      `No se pudo obtener la receta antes de eliminarla: ${recipeError.message}`,
-    );
+  if (error) {
+    throw error;
   }
 
+  // Recipe deletion and cleanup queue admission
+  // belong to the same database transaction.
+  //
+  // Physical image deletion is never performed here.
 
-  const {
-    error: deleteError,
-  } =
-    await supabase.rpc(
-      "delete_recipe",
-      {
-        p_recipe_id:
-          recipeId,
-
-        p_confirmation_title:
-          confirmationTitle,
-      },
-    );
-
-
-  if (deleteError) {
-    throw deleteError;
-  }
-
-
-  let storageCleanupWarning =
-    false;
-
-
-  /*
-   * La eliminación de PostgreSQL ya ha terminado.
-   *
-   * Ahora limpiamos la imagen principal de Storage.
-   * Si Storage falla no restauramos la receta:
-   * simplemente registramos el fichero huérfano
-   * para poder limpiarlo posteriormente.
-   */
-  if (
-    recipe.image_path
-  ) {
-    const {
-      error: storageError,
-    } =
-      await supabase.storage
-        .from(
-          "recipe-images",
-        )
-        .remove([
-          recipe.image_path,
-        ]);
-
-
-    if (
-      storageError
-    ) {
-      storageCleanupWarning =
-        true;
-
-      console.error(
-        "DELETE RECIPE STORAGE CLEANUP ERROR:",
-        storageError,
-      );
-    }
-  }
-
-
-  return {
-    storageCleanupWarning,
-  };
 }

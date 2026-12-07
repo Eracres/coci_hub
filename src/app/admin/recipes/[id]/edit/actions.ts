@@ -70,7 +70,6 @@ import {
   updateRecipeAdditionalInfo,
   updateRecipeBasicInfo,
   updateRecipeClassification,
-  updateRecipeImagePath,
   updateRecipeServings,
   updateRecipeStatus,
   updateRecipeTimes,
@@ -303,60 +302,6 @@ function getDeleteRecipeErrorMessage(
     error,
     "No se pudo eliminar la receta.",
   );
-}
-
-
-/* =========================================================
-   IMAGE
-========================================================= */
-
-export async function updateRecipeImageAction(
-  recipeId: string,
-  imagePath: string | null,
-) {
-  if (!recipeId) {
-    throw new Error(
-      "La receta no tiene un identificador válido.",
-    );
-  }
-
-
-  if (
-    imagePath !== null &&
-    !imagePath.startsWith(
-      `recipes/${recipeId}/`,
-    )
-  ) {
-    throw new Error(
-      "La ruta de imagen no pertenece a esta receta.",
-    );
-  }
-
-
-  try {
-    await updateRecipeImagePath(
-      recipeId,
-      imagePath,
-    );
-
-
-    revalidateRecipeAdminPaths(
-      recipeId,
-    );
-  } catch (error) {
-    console.error(
-      "UPDATE RECIPE IMAGE ERROR:",
-      error,
-    );
-
-
-    throw new Error(
-      getCommonRecipeErrorMessage(
-        error,
-        "No se pudo actualizar la imagen principal.",
-      ),
-    );
-  }
 }
 
 
@@ -1240,11 +1185,10 @@ export async function deleteRecipeAction(
 
 
   try {
-    const result =
-      await deleteRecipe(
-        recipeId,
-        confirmationTitle,
-      );
+    await deleteRecipe(
+      recipeId,
+      confirmationTitle,
+    );
 
 
     revalidatePath(
@@ -1262,9 +1206,7 @@ export async function deleteRecipeAction(
         true,
 
       message:
-        result.storageCleanupWarning
-          ? "La receta se eliminó, pero no se pudo limpiar completamente su imagen de Storage."
-          : "Receta eliminada correctamente.",
+        "Receta eliminada correctamente. La limpieza de imágenes se gestiona de forma diferida.",
     };
   } catch (error) {
     console.error(

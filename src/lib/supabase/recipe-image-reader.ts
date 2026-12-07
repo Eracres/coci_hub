@@ -3,6 +3,15 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 
 import {
+  classifyRecipeImageResponse,
+  type StorageAbsenceResult,
+} from "@/lib/recipe-image-cleanup/connection-contract";
+
+import {
+  isVersionedRecipeCleanupPath,
+} from "@/lib/recipe-image-cleanup/processor";
+
+import {
   createClient,
   type Session,
 } from "@supabase/supabase-js";
@@ -392,5 +401,86 @@ async function downloadImageFromBucket(
   }
 
   return data;
+
+}
+
+
+/* =========================================================
+   AUDIT 14.4.5B.3
+   Independent Storage absence verification
+
+   Preserve the existing reader identity and session cache.
+   This function must remain server-only.
+========================================================= */
+
+export async function verifyRecipeImageAbsence(
+  path: string,
+): Promise<StorageAbsenceResult> {
+
+  if (
+    !isVersionedRecipeCleanupPath(
+      path,
+      path.split("/")[1],
+    )
+  ) {
+
+    return "unknown";
+
+  }
+
+  try {
+
+    const config =
+      getConfiguration();
+
+    const session =
+      await getReaderSession();
+
+    const encodedPath =
+      path
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
+
+    const url = new URL(
+      `/storage/v1/object/authenticated/recipe-images/${encodedPath}`,
+      config.url,
+    );
+
+    url.searchParams.set(
+      "cacheNonce",
+      randomUUID(),
+    );
+
+    const response =
+      await privateFetch(
+        url,
+        {
+          method: "GET",
+
+          headers: {
+            apikey: config.key,
+
+            Authorization:
+              `Bearer ${session.access_token}`,
+
+            "Cache-Control": "no-cache",
+          },
+
+          cache: "no-store",
+
+          redirect: "error",
+        },
+      );
+
+    return classifyRecipeImageResponse(
+      response,
+    );
+
+  } catch {
+
+    return "unknown";
+
+  }
 
 }

@@ -25,7 +25,13 @@ export const maxDuration = 60;
    and direct-deletion safeguards have been validated.
 ========================================================= */
 
-const RECIPE_IMAGE_CLEANUP_CUTOVER_READY = false;
+// Integrated TEST cutover.
+// Production activation requires a separate deployment decision.
+const RECIPE_IMAGE_CLEANUP_CUTOVER_READY =
+  process.env.NEXT_PUBLIC_SUPABASE_URL ===
+    "https://vvceibaxtpljppibrwyk.supabase.co" ||
+  process.env.NEXT_PUBLIC_SUPABASE_URL ===
+    "https://vvceibaxtpljppibrwyk.supabase.co/";
 
 async function handle(request: Request) {
 

@@ -31,11 +31,15 @@ This document must be expanded when the original register is available.
 | 11 | Cleanup and reconciliation processor | Validated in TEST; production release pending |
 | 12 | Ratings and quotas | TEST technically validated; release browser checks pending |
 | 13 | Comment pagination | TEST technically validated; release browser and performance checks pending |
-| 14 | Community recipe integrity | Pending |
+| 14 | Community recipe integrity | Technically validated in TEST: 280 new credited checks |
 
-Summary: 10 validated, 3 TEST-validated with release requirements, 1 pending.
+Summary: 10 validated, 4 TEST-validated with release requirements, 0 pending community audit areas.
 
-## Cleanup findings
+All 14 areas have reached validation within their documented scope. This is not production release approval or a claim that every historical AUD-XXX finding has been recovered.
+
+## Historical cleanup findings
+
+Initial findings below are retained for traceability. See subsequent dispositions for their latest documented status.
 
 | ID | Finding | Status |
 |---|---|---|
@@ -49,7 +53,9 @@ Summary: 10 validated, 3 TEST-validated with release requirements, 1 pending.
 CLN-08 through CLN-12 are static audit findings.
 Real runtime validation remains necessary.
 
-## Outstanding security work
+## Historical security work list
+
+This initial list is superseded by subsequent implementation records and remaining release requirements.
 
 - PZPUB register consolidated: 15/15.
 - Validate previously issued signed upload URLs.
@@ -806,3 +812,156 @@ the comment disclosure is collapsed.
 No production deployment or activation.
 
 <!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 14 - Community recipe integrity
+
+Date: 2026-12-08.
+Environment: CociHub-TEST only.
+Technical checkpoint:
+dcf8d4a768a73c5c77300094169d9f71a31d104e
+
+Status: Technically validated and ready for documentary closure.
+Documentary closure becomes effective after successful commit,
+push and matching local/remote SHA verification.
+
+### Scope
+
+- Community recipe ownership and lifecycle integrity.
+- Required publication fields and image metadata protection.
+- Ingredient and preparation-step payload validation.
+- Versioned image paths and optimistic concurrency.
+- Reserved uploads with immutable object paths.
+- Community and administrative image editors.
+- Moderation restrictions during pending review.
+- Transactional cleanup queue and permanent path seals.
+- Restricted worker identity and session-bound Storage permits.
+- Automatic TypeScript processing and protected HTTP endpoint.
+- Scheduled reconciliation and local HTTP scheduling.
+- Retirement of direct legacy image mutations.
+- Catalog integrity and general regression.
+
+### Fixed closure roadmap
+
+| ID | Area | Status |
+|---|---|---|
+| 01 | Versioned image architecture | Complete |
+| 02 | Mi CociHub image editor | Complete |
+| 03 | Physical cleanup and idempotency | Complete |
+| 04 | Administrative image editor | Complete |
+| 05 | SQL moderation protection | Complete |
+| 06 | Restricted worker RPCs | Complete |
+| 07 | Automatic TypeScript processor | Complete |
+| 08 | Supabase technical connection | Complete |
+| 09 | Protected worker endpoint | Complete |
+| 10 | Scheduling | Complete |
+| 11 | Legacy mutation retirement | Complete |
+| 12 | Integrated TEST activation | Complete |
+| 13 | Catalog integrity | Complete |
+| 14 | General regression | Complete |
+| 15 | Documentary consolidation | Effective after verified push |
+
+No additional main tasks were added to the agreed closure roadmap.
+
+### Acceptance accounting
+
+- Previous credited register: 562/562.
+- Audit 14 credited checks: 280/280.
+- Accumulated credited register: 842/842.
+- Final JavaScript regression: 304/304 in 26 files.
+- Current SQL regression: 12/12.
+- Historical SQL compatibility replay: 3/3.
+- General regression relation fingerprints: 29/29.
+- TypeScript: PASS.
+- Next.js production build performed locally: PASS.
+- Static page generation: 33/33.
+- ESLint: zero errors and 15 warnings.
+- Five visual checks confirmed by the operator.
+
+Repeated regressions receive no additional acceptance credit.
+The individual traceability of the early 152 Audit 14 checks
+is incomplete. Their historical credited subtotal is retained
+without invented identifiers. See TEST_REGISTRY.md.
+
+### Final image acceptance
+
+Checkpoint:
+9b88a3ebbb6917ce54c2c2a1c2aa17190fdef2e3
+
+- Real author and administrator sessions validated.
+- Direct overwrite, deletion and unreserved uploads rejected.
+- Unauthorized new signed upload URLs rejected.
+- Legacy external RPC and direct metadata updates rejected.
+- Reserved attachment and direct replacement validated.
+- Concurrent stale revision rejected.
+- Conditional detachment and deferred cleanup validated.
+- Four real worker completions verified.
+- Independent Storage absence verification: 4/4.
+- Fourteen original binary fingerprints preserved.
+- Two original profile objects checked through metadata only.
+- Scoped final activation fingerprints: 21/21.
+- Six completed fixture cleanup records retained.
+- Real scheduled Cron execution and HTTP scheduler verified.
+- Final Storage inventory restored to 16.
+- Installed migrations: 139.
+
+Last observed image controls: t|t|0|0|t|t.
+
+The HTTP scheduler was manually started after acceptance
+and returned idle. Continuous local processing depends
+on Codespaces, Next.js and the scheduler remaining active.
+
+### Catalog acceptance
+
+CAT-S01 through CAT-S12: 12/12 PASS.
+
+No persistent database, Storage or repository changes
+were required for Audit 14.5.
+
+### General regression and correction
+
+Initial regression exposed ten global ESLint errors.
+JavaScript, SQL, TypeScript, build and integrity checks passed.
+
+Five React components and five test harnesses were corrected
+without disabling lint rules or changing database migrations.
+
+Final JavaScript regression: 304/304.
+Final ESLint: zero errors, 15 warnings.
+
+The ten corrected source fingerprints were verified before
+and after Git consolidation. Local and remote technical
+checkpoint: dcf8d4a768a73c5c77300094169d9f71a31d104e.
+
+### Limits and remaining release safeguards
+
+- Production release and migration execution are not authorized.
+- Previously issued signed upload URLs and late/in-flight
+  external operations remain release-review concerns.
+- A successful stale-revision conflict does not establish
+  precise overlap during PostgreSQL lock acquisition.
+- The four final fixture grace timestamps were advanced
+  by one hour for controlled TEST acceptance.
+  The global grace policy was not changed.
+- This accelerated test does not demonstrate natural
+  expiration of a full one-hour grace period.
+- Storage absence was verified through API and metadata,
+  not direct inspection of the physical storage backend.
+- Automatic main-image cleanup accepts versioned paths only.
+  Legacy orphan paths must not be deleted automatically.
+- Multi-page scheduled reconciliation above 100 objects,
+  external interruption recovery and permanent deployment
+  scheduling remain release-review concerns.
+- Eight pre-cutover historical SQL suites were not replayed.
+  Their original evidence is retained, not represented
+  as a new successful execution.
+- VUI-01/02/03/09/10 are not individually recovered.
+  Do not invent their criteria or award extra credit.
+- Earlier Audit 11, 12 and 13 release requirements remain.
+- The complete historical AUD-XXX defect register remains
+  to be recovered and reconciled.
+
+No new development task is opened by this consolidation.
+The next development block begins only after documentary
+closure has been confirmed.
+
+<!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->

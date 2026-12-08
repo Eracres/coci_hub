@@ -1,5 +1,213 @@
 # CociHub - Latest Continuity Record
 
+Updated: 2026-12-08 UTC.
+
+## Current authoritative state
+
+Repository: https://github.com/Eracres/coci_hub
+Workspace: /workspaces/coci_hub
+Branch: feat/recipe-interactions
+Environment: CociHub-TEST
+Project reference: vvceibaxtpljppibrwyk
+
+Latest verified technical checkpoint:
+dcf8d4a768a73c5c77300094169d9f71a31d104e
+
+Accumulated credited acceptance checks: 842/842.
+Audit 14 credited checks: 280/280.
+Community audit areas validated within scope: 14/14.
+
+Audit 14 technical tasks: 14/14 complete.
+Final documentary task: effective after matching
+local/remote consolidation commit verification.
+
+Once the documentary push is verified, the fixed
+Audit 14 closure roadmap is complete: 15/15.
+
+Do not reopen validated tasks without a technical reason.
+
+The documentation-only commit becomes the new working
+baseline after its SHA has been verified.
+
+Production: NOT AUTHORIZED.
+
+## Latest technical checkpoints
+
+- 10fd3c6883781c57448e41e0b51a937686b4a21e:
+  administrative versioned image editor.
+- 6ddc6fc8395e42c997b12f3c77312211894c2eaf:
+  image cleanup scheduling.
+- bc251bef803542bb7986ce2e1c92156a919eed33:
+  retirement of legacy image mutations.
+- 9b88a3ebbb6917ce54c2c2a1c2aa17190fdef2e3:
+  integrated image activation restricted to TEST.
+- dcf8d4a768a73c5c77300094169d9f71a31d104e:
+  global regression lint corrections and technical closure.
+
+Catalog integrity passed without a repository change.
+
+## Latest verified acceptance
+
+- JavaScript: 304/304 in 26 files.
+- Current SQL contract: 12/12.
+- Historical versioned editing compatibility: 3/3.
+- General regression fingerprints: 29/29.
+- TypeScript: PASS.
+- ESLint: 0 errors, 15 warnings.
+- Next.js 16.2.12 production build performed locally: PASS.
+- Static page generation: 33/33.
+- Operator-confirmed visual acceptance: 5/5.
+- Final image activation: ACT-H01..18 PASS.
+- Catalog integrity: CAT-S01..12 PASS.
+
+Regressions do not increase the credited counter.
+
+The earliest 152 Audit 14 credited checks retain their
+historical subtotal. Complete individual traceability
+has not been recovered.
+
+## Main image subsystem
+
+Versioned workflow and the dedicated worker are enabled.
+
+Reconciliation is enabled and scheduled hourly.
+
+Last observed state: t|t|0|0|t|t.
+
+Order:
+workflow, worker, permits, active runs,
+reconciliation runner, Cron active.
+
+Last observed Storage inventory: 16 objects.
+Installed migrations: 139.
+
+Four final fixture images were processed by the real
+worker and independently verified absent.
+
+The fourteen original recipe/comment binaries retain
+matching fingerprints. Two profile images were
+verified through metadata.
+
+These values are historical snapshots, not live guarantees.
+
+## Retained main recipe fixture
+
+Recipe ID:
+bac7f744-6631-4089-ba1e-62b98932b32a
+
+Status: draft.
+Image revision: 15.
+Image path and ALT: NULL.
+Finalized reservations: 6.
+Completed sealed cleanup records: 6.
+Remaining fixture objects: 0.
+
+Do not recreate or delete the fixture merely to
+repeat a historical test.
+
+## Terminal organization
+
+Terminal 1:
+npm run dev
+
+Terminal 2:
+Maintenance, secure SQL connection, migrations,
+validation reports and targeted Git operations.
+
+Terminal 3:
+node --env-file=.env.local scripts/recipe-image-cleanup-scheduler.mjs
+
+The operator started the HTTP scheduler after final
+acceptance and confirmed an idle execution.
+
+The scheduler does not continue while its local
+process or Codespaces is suspended.
+
+If the environment is restarted, verify the linked
+TEST project and restore the development server and
+scheduler as required.
+
+Restore cocihub_test_connect and cocihub_test_psql
+when their shell definitions are unavailable.
+
+Never expose database passwords, worker credentials,
+JWTs, endpoint secrets or private environment values.
+
+## Permanent methodology
+
+- Inspect the actual source and state before modifying it.
+- Complete frontend files in chat and exact code commands.
+- Use versioned migrations for persistent schema changes.
+- Verify TEST identity and dry-run before deployment.
+- Preserve rollback protection and scoped real API tests.
+- Generate report.txt automatically for every validation.
+- Include the real exit code and open it with VS Code.
+- Group compatible operations without skipping safeguards.
+- Do not expand an agreed main-task list without approval.
+- Never count the same acceptance criterion twice.
+- Inform the operator of reasoning-effort changes.
+- Maintain all five living documents at consolidation.
+- Verify local and remote SHA after every checkpoint.
+
+See TECHNICAL_DECISIONS.md, especially TD-029
+and TD-040 through TD-047.
+
+## Remaining release requirements
+
+Retain previous unresolved release safeguards.
+
+In particular:
+
+- Recover the original historical AUD-XXX register.
+- Resolve production migration and permission review.
+- Validate deferred quota and multipage browser scenarios.
+- Evaluate pagination performance at larger volumes.
+- Validate personalized avatar scenarios as previously agreed.
+- Review previously issued signed upload URLs and late requests.
+- Review interruption recovery and multipage reconciliation.
+- Select and validate permanent HTTP worker scheduling.
+- Preserve legacy orphan paths outside automated cleanup.
+- Document and address technical debt in its future workstream.
+
+The final grace-period test used accelerated fixture timestamps.
+The two concurrent editor sessions prove stale revision
+rejection, not exact lock-acquisition overlap.
+Storage verification used the API and database metadata.
+
+No new release operation is authorized by this record.
+
+## Next development action
+
+First verify the documentation-only consolidation commit.
+
+After successful documentary closure, Audit 14 is finished.
+Do not start another Audit 14 task.
+
+The next development block is recovery and reconciliation
+of the original defect register before the global
+code-quality and technical-debt review.
+
+Subsequently continue the agreed visual identity,
+frontend design and release-validation workstreams.
+
+Read MASTER_AUDIT.md, DEVELOPMENT_STATUS.md,
+TEST_REGISTRY.md and TECHNICAL_DECISIONS.md before
+selecting the next implementation task.
+
+Do not initiate production deployment automatically.
+
+<!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->
+
+---
+
+## Historical continuity records
+
+The previous continuity document is retained below in full.
+Its historical next actions, counters and activation states
+are superseded by the latest record above.
+
+# CociHub - Latest Continuity Record
+
 Updated: 2026-12-05 UTC.
 
 ## Current state

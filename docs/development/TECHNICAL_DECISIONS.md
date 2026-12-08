@@ -858,3 +858,223 @@ repetition. Continue the mandatory inline frontend
 delivery methodology established in TD-029.
 
 <!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->
+
+## TD-040 - Versioned main recipe image lifecycle
+
+Status: Implemented and validated in TEST.
+
+Use immutable reserved object paths and an image-specific
+optimistic revision.
+
+A reservation binds the recipe, requester, expected revision
+and exact object path.
+
+Reservation lifetime: 20 minutes.
+Active reservation limit: 3 per recipe and 9 per account.
+Hourly reservation limit: 30 per account.
+
+Uploads must not overwrite existing objects.
+
+Finalization verifies authorization, reservation state,
+current revision and Storage metadata.
+
+ALT-only editing and detachment use conditional RPCs.
+Image mutations are prohibited during pending review.
+
+Existing legacy images remain readable.
+Their ALT can be updated through the conditional interface.
+External execution of the legacy mutation RPC is retired.
+
+No new fixed legacy image attachment is permitted.
+
+## TD-041 - Main recipe image cleanup
+
+Status: Implemented and validated in TEST.
+
+Keep a transactional cleanup queue independent from the
+comment image cleanup subsystem.
+
+Reasons:
+replaced, detached, recipe_deleted, orphan_detected,
+reservation_inactive.
+
+Default grace period: one hour.
+Processing lease: five minutes.
+Maximum attempts: five.
+Retry delays: 1, 5, 15 and 60 minutes.
+
+Preserve completed records and permanent versioned path seals.
+
+Only versioned canonical paths are eligible for automatic
+physical cleanup. Preserve legacy orphan records for
+separate review.
+
+The private dispatcher permits a single active run.
+
+Storage authorization binds the exact object identity,
+metadata version, claim token, worker identity and session.
+The permit lifetime is 45 seconds.
+
+Use Storage SDK removal, not direct metadata deletion.
+An independent reader must verify absence before completion.
+Ambiguous network or authorization errors are not absence.
+
+## TD-042 - Dedicated TEST worker and scheduling
+
+Status: Implemented and activated in TEST.
+
+Use cocihub_recipe_cleanup_worker, separate from the
+technical image reader and comment cleanup worker.
+
+Expose only the restricted worker claim and finish RPCs
+required by the processor.
+
+The protected HTTP endpoint requires POST, explicit
+activation and an independent 256-bit bearer secret.
+
+The cutover is explicitly restricted to the TEST project URL.
+
+Keep technical credentials in ignored private environment
+configuration with restricted permissions.
+Base64 encoding is not encryption.
+
+The reconciliation runner is private and bounded to
+100 objects per page.
+
+Use hourly Supabase Cron for reconciliation.
+Cron discovers candidates rather than deleting binaries.
+
+Use the HTTP scheduler from Terminal 3 for local processing.
+It requires Codespaces and Next.js to remain available.
+
+A permanent production scheduler, monitoring, failure
+recovery and shutdown procedure require separate approval.
+
+## TD-043 - Secure session-scoped PostgreSQL connection
+
+Status: Implemented. Supersedes the pending direction in TD-039.
+
+Use cocihub_test_connect and cocihub_test_psql in Terminal 2.
+
+Verify the linked TEST project reference.
+Use the approved session pooler on port 5432.
+Require TLS verify-full and the dedicated CA certificate.
+
+Read passwords interactively with echo disabled.
+Do not place passwords in Git, chat, logs, command history
+or persistent plaintext PostgreSQL configuration.
+
+Keep authentication scoped to the current terminal session.
+Restore shell functions when a new terminal is created.
+
+The connection probe uses an explicit read-only transaction.
+Subsequent SQL operations require their own transaction
+and statement/lock timeout controls.
+
+Do not assume PGOPTIONS is enforced by the pooler.
+Unset PGPASSWORD when database work concludes.
+
+## TD-044 - Reasoning effort management
+
+Status: Approved permanent working methodology.
+
+Inform the operator visibly whenever the recommended
+reasoning effort should increase or decrease.
+
+- Medium: routine maintenance, straightforward Git
+  operations and simple documentary work.
+- High: complex implementation, debugging, regression
+  and substantial documentary reconciliation.
+- Extra high: critical security, permissions, architecture,
+  concurrency and destructive-operation design.
+
+The operator changes the product setting manually.
+Do not claim to have changed it automatically.
+
+Avoid unnecessary changes of reasoning effort.
+
+## TD-045 - Automatic validation reports
+
+Status: Approved permanent working methodology.
+
+Each validation script must automatically create a
+private temporary report.txt under /tmp.
+
+Capture standard output and standard error.
+Preserve the actual execution exit code when using tee.
+Include an explicit final result and report path.
+
+Open the report automatically using:
+
+code "$REPORT"
+
+This must occur even after failed validation.
+Provide the exact path if opening fails.
+
+Do not request a separate report retrieval command
+unless recovery from an actual failure is necessary.
+
+A short connection-only probe does not require
+a separate validation report.
+
+## TD-046 - Fixed scope and acceptance accounting
+
+Status: Approved permanent working methodology.
+
+Group compatible operations without omitting checks.
+
+Do not expand an agreed main-task roadmap unless a real
+critical defect requires it and the operator explicitly
+agrees to the scope change.
+
+Subtasks remain inside their corresponding existing task.
+
+Do not credit repeated regression, deployment replay
+or already accepted checks a second time.
+
+Preserve historical subtotals where individual evidence
+is incomplete; do not fabricate missing tests.
+
+When a script fails after persistent changes, inspect
+the actual state before resuming. Never rerun it blindly.
+
+Distinguish application defects from validation-script
+expectation mismatches.
+
+Frontend delivery remains governed by TD-029:
+complete copyable source in chat and exact code command.
+The targeted source transformations used during Audit 14
+were bounded exceptions, not a general replacement
+of the agreed frontend delivery methodology.
+
+## TD-047 - Final regression and release separation
+
+Status: Accepted for Audit 14 TEST consolidation.
+
+Replay all compatible JavaScript suites and verify
+TypeScript, project ESLint and a local production build.
+
+Do not recreate deleted historical fixtures or disable
+an activated subsystem solely to satisfy obsolete
+pre-cutover acceptance assumptions.
+
+Retain historical SQL execution evidence and explicitly
+record which suites were not replayed.
+
+Validate the current database contract separately.
+
+Do not interpret the 842 credited checks as exhaustive
+certification of the complete product.
+
+Record remaining warnings and release limitations
+without silently expanding the completed audit scope.
+
+The final technical commit is distinct from the
+documentation-only consolidation commit.
+
+Do not embed a commit's own unknown SHA inside itself.
+Verify the documentary SHA after the push.
+
+Production deployment remains unauthorized.
+
+<!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->

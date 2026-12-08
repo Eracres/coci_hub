@@ -18,8 +18,11 @@ Database environment: CociHub-TEST
 
 ## Current baseline
 
-Previous verified technical commit: c16c5f5
-Registered acceptance tests: 562/562
+Latest verified technical commit: dcf8d4a768a73c5c77300094169d9f71a31d104e
+Registered acceptance checks: 842/842
+Audit 14 credited checks: 280/280
+Community audit areas validated within scope: 14/14
+Production release: NOT AUTHORIZED
 
 ## Cleanup processor implementation
 
@@ -75,7 +78,7 @@ Migration:
 - Final validation checks: 10/10.
 - Production build successful: 33/33 generated pages.
 
-## Last verified inventory
+## Historical Phase A inventory
 
 - Pending cleanup tasks: 5.
 - Processing, completed and failed tasks: 0.
@@ -88,7 +91,7 @@ Migration:
 
 Inventory values are historical snapshots, not live guarantees.
 
-## Current safety boundary
+## Historical Phase A safety boundary
 
 No automatic cleanup processor is active.
 No new physical deletion permissions are enabled.
@@ -881,3 +884,190 @@ Complete the final master-audit area before opening
 the global code-quality and visual-design workstreams.
 
 <!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 14 - Final technical development status
+
+Date: 2026-12-08.
+Environment: CociHub-TEST.
+Linked project: vvceibaxtpljppibrwyk.
+Branch: feat/recipe-interactions.
+Technical baseline:
+dcf8d4a768a73c5c77300094169d9f71a31d104e
+
+This section supersedes earlier operational snapshots.
+Historical records remain valid only for their own dates.
+
+### Installed Audit 14 migrations
+
+- 20261205144618_harden_community_recipe_integrity.sql
+- 20261205152531_guard_main_recipe_image_deletion.sql
+- 20261206065403_add_recipe_image_revision.sql
+- 20261206070919_add_recipe_image_upload_reservations.sql
+- 20261206072024_prepare_versioned_recipe_image_paths.sql
+- 20261206074121_prepare_reserved_recipe_image_workflow.sql
+- 20261206075721_prepare_recipe_image_cleanup_queue.sql
+- 20261206081906_prepare_recipe_image_cleanup_processing.sql
+- 20261206085054_prepare_scoped_recipe_image_cleanup_authorization.sql
+- 20261206102957_support_versioned_recipe_image_alt.sql
+- 20261207212951_guard_recipe_image_moderation.sql
+- 20261207213824_prepare_recipe_image_cleanup_worker_rpc.sql
+- 20261207234601_schedule_recipe_image_cleanup.sql
+- 20261207235534_retire_legacy_recipe_image_mutations.sql
+
+Total installed migrations at final verification: 139.
+
+### Main recipe image architecture
+
+- Server-controlled image revision and authorized snapshot.
+- Unique versioned paths derived from upload reservations.
+- Exact reserved uploads with upsert disabled.
+- Atomic finalization with metadata and revision validation.
+- Conditional ALT updates and image detachment.
+- Compatible protected delivery of existing legacy images.
+- Community and administrative editors using versioned workflow.
+- Image mutations blocked during pending_review.
+- Legacy external mutation interfaces retired.
+- Recipe deletion delegates cleanup to the database queue.
+
+### Automatic processing
+
+The main recipe image worker uses an independent technical
+identity and restricted claim/finish RPCs.
+
+Storage authorization is bound to the exact object,
+claim token, worker identity and authenticated session.
+
+Binary removal uses the Storage SDK.
+Completion also requires independent absence verification.
+
+The protected endpoint is:
+
+/api/internal/recipe-cleanup/process
+
+The endpoint is explicitly restricted to CociHub-TEST.
+
+Dedicated Cron reconciliation:
+
+cocihub-recipe-image-reconciliation
+
+Schedule: 0 * * * *
+
+The Cron job discovers candidates; it does not delete binaries.
+
+The HTTP scheduler invokes the protected worker endpoint:
+
+node --env-file=.env.local scripts/recipe-image-cleanup-scheduler.mjs
+
+Run it in Terminal 3, with Next.js active in Terminal 1.
+The scheduler waits approximately 60 seconds between runs.
+It is not a permanent production hosting solution.
+
+### Last observed TEST inventory
+
+| Relation or object | Count |
+|---|---:|
+| Recipes including the retained test draft | 6 |
+| Original recipes | 5 |
+| Profiles | 7 |
+| Comments | 6 |
+| Ratings | 1 |
+| Categories | 42 |
+| Recipe types | 16 |
+| Tags | 0 |
+| Allergens | 14 |
+| Food items | 38 |
+| Food aliases | 72 |
+| Food keywords | 2 |
+| Food-allergen relations | 39 |
+| Food catalog suggestions | 0 |
+| Ingredient groups | 4 |
+| Ingredients | 13 |
+| Recipe steps | 8 |
+| Recipe-category relations | 19 |
+| Recipe-tag relations | 0 |
+| Recipe-allergen relations | 9 |
+| Storage objects | 16 |
+| Comment image objects | 10 |
+| Recipe image objects | 4 |
+| Profile image objects | 2 |
+| Installed migrations | 139 |
+
+Inventory values are historical observations from the
+validated TEST environment, not live guarantees.
+
+### Retained fixture
+
+Recipe: bac7f744-6631-4089-ba1e-62b98932b32a
+Status: draft.
+Image revision: 15.
+Image path: NULL.
+Image ALT: NULL.
+Finalized reservations: 6.
+Completed and sealed fixture cleanup records: 6.
+Remaining fixture objects: 0.
+
+Do not recreate the fixture or repeat its cleanup.
+
+### Latest operational controls
+
+| Control | Last observed state |
+|---|---|
+| Versioned workflow | Enabled |
+| Dedicated main-image worker | Enabled |
+| Storage permits | 0 |
+| Active runs | 0 |
+| Reconciliation runner | Enabled |
+| Dedicated Cron job | Active |
+| HTTP scheduler | Started; idle confirmed |
+| Production cutover | Not authorized |
+
+State: t|t|0|0|t|t.
+
+These controls refer to the main recipe image subsystem,
+not to the independent comment or notification processors.
+
+### Catalog integrity
+
+Audit 14.5: 12/12 PASS.
+No new migration or remediation required.
+
+### Final application regression
+
+- 26 JavaScript files, 304/304 tests passed.
+- Current SQL contract: 12/12.
+- Historical versioned editing compatibility: 3/3.
+- Relation integrity: 29/29.
+- Five operator-confirmed visual checks.
+- TypeScript and local production build passed.
+- Next.js 16.2.12 with Turbopack.
+- Static generation: 33/33.
+- ESLint: 0 errors, 15 warnings.
+
+Five React components and five test harnesses were corrected.
+All ten files were consolidated at the technical checkpoint.
+
+### Nonblocking technical debt
+
+- Five React Hook Form watch incompatibility warnings.
+- Eight image/directive warnings.
+- One ARIA role warning in search autocomplete.
+- One unused test variable warning.
+- Node MODULE_TYPELESS_PACKAGE_JSON advisory.
+
+These findings are documented for future quality review.
+They are not additional Audit 14 closure tasks.
+
+### Development continuation
+
+After the documentation-only commit has been verified:
+
+1. Recover and reconcile the original AUD-XXX defect register.
+2. Plan the global code-quality and technical-debt review.
+3. Continue the agreed visual identity and frontend work.
+4. Perform outstanding release validation.
+5. Seek explicit production deployment approval.
+
+Keep previously documented release requirements.
+Do not start a new audit merely to repeat validated work.
+
+<!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->

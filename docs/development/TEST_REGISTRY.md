@@ -55,7 +55,18 @@ Technical baseline: 5ccddc65d4772f5d7e7b3d27dcc05db13904efb8 -->
 | Audit 12 credited browser acceptance | 2 | 2 |
 | Audit 13 SQL acceptance | 10 | 10 |
 | Audit 13 automated application | 10 | 10 |
-| Total | 562 | 562 |
+| Audit 14 early credited subtotal | 152 | 152 |
+| Audit 14 recovered VUI acceptance | 5 | 5 |
+| Audit 14 moderation SQL | 12 | 12 |
+| Audit 14 restricted worker SQL | 14 | 14 |
+| Audit 14 TypeScript processor | 20 | 20 |
+| Audit 14 connection contract | 8 | 8 |
+| Audit 14 endpoint and real HTTP | 17 | 17 |
+| Audit 14 scheduler SQL and application | 12 | 12 |
+| Audit 14 legacy retirement | 10 | 10 |
+| Audit 14 integrated activation | 18 | 18 |
+| Audit 14 catalog integrity | 12 | 12 |
+| Total | 842 | 842 |
 
 The historical total is carried forward from the previous audit.
 Its complete individual registry has not yet been recovered.
@@ -1049,3 +1060,219 @@ Report paths identify operator-provided execution
 evidence; temporary files are not versioned artifacts.
 
 <!-- AUDIT-13-CONSOLIDATION: 2026-12-05 -->
+
+## Audit 14 - Consolidated acceptance register
+
+Date: 2026-12-08.
+Technical checkpoint:
+dcf8d4a768a73c5c77300094169d9f71a31d104e
+
+Previous credited baseline: 562.
+New credited checks: 280.
+Accumulated registered checks: 842/842.
+
+### Credit reconciliation
+
+| Group | New credit | Accumulated |
+|---|---:|---:|
+| Previous Audit 13 baseline | 0 | 562 |
+| Early Audit 14 subtotal | 152 | 714 |
+| VUI-04 through VUI-08 recovered subset | 5 | 719 |
+| MOD-S01..12 | 12 | 731 |
+| WRK-S01..14 | 14 | 745 |
+| RCP-A01..20 | 20 | 765 |
+| RCC-A01..08 | 8 | 773 |
+| RCE-A01..15 and RCE-H01..02 | 17 | 790 |
+| RCS-S01..06 and RCS-A01..06 | 12 | 802 |
+| RET-S01..10 | 10 | 812 |
+| ACT-H01..04 | 4 | 816 |
+| ACT-H05..12 | 8 | 824 |
+| ACT-H13..18 | 6 | 830 |
+| CAT-S01..12 | 12 | 842 |
+| General regression and corrections | 0 | 842 |
+
+### Early historical acceptance
+
+The subtotal of 152 was already recorded before VUI-04.
+It is retained as a historical credited subtotal.
+
+Complete individual traceability of this early subtotal
+has not been recovered. Do not invent missing IDs,
+criteria, reports or credit allocations.
+
+Recoverable source suite identifiers include:
+
+- WF-S01..12: reserved main-image workflow.
+- CLQ-S01..10: transactional cleanup queue.
+- CLP-S01..08: cleanup processing and retry semantics.
+- RCA-S01..08: scoped worker authorization.
+- VEDIT-S01..03: versioned editing compatibility.
+- VWF-A01..10: versioned application workflow.
+- DLV-A01..05: protected versioned delivery.
+
+These source references are not additional credit rows.
+The existence of a source test does not independently
+establish its historical execution or credit allocation.
+
+### Recovered VUI acceptance
+
+| ID | Criterion | Result |
+|---|---|---|
+| VUI-04 | Real initial reserved upload and delivery | PASS |
+| VUI-05 | Image replacement | PASS |
+| VUI-06 | ALT-only edit | PASS |
+| VUI-07 | Image detachment | PASS |
+| VUI-08 | Stale editor rejection | PASS |
+
+VUI-04 used a JPEG and an alternative valid ALT rather
+than the originally planned PNG and literal ALT.
+
+VUI-01/02/03/09/10 are not individually recovered.
+No additional credits are assigned to those identifiers.
+
+### Moderation, worker and processing suites
+
+| Suite | Count | Result |
+|---|---:|---|
+| MOD-S01..12 | 12 | PASS |
+| WRK-S01..14 | 14 | PASS |
+| RCP-A01..20 | 20 | PASS |
+| RCC-A01..08 | 8 | PASS |
+| RCE-A01..15 | 15 | PASS |
+| RCE-H01..02 | 2 | PASS |
+| RCS-S01..06 | 6 | PASS |
+| RCS-A01..06 | 6 | PASS |
+| RET-S01..10 | 10 | PASS |
+
+Individual SQL criteria remain in the versioned tests/sql
+files. Application criteria remain in the corresponding
+versioned tests/*.test.mjs suites.
+
+Pre-install rollback acceptance and post-install replay
+of the same checks are credited only once.
+
+### Integrated TEST acceptance
+
+| ID | Criterion | Result |
+|---|---|---|
+| ACT-H01 | Independent reader identity | PASS |
+| ACT-H02 | Existing object correctly classified | PASS |
+| ACT-H03 | Absent object correctly classified | PASS |
+| ACT-H04 | Real worker identity and session | PASS |
+| ACT-H05 | Independent administrator and author sessions | PASS |
+| ACT-H06 | Direct overwrite and deletion rejected | PASS |
+| ACT-H07 | Legacy/unreserved uploads and signed URLs rejected | PASS |
+| ACT-H08 | Legacy RPC and direct metadata update rejected | PASS |
+| ACT-H09 | Real reserved attachment | PASS |
+| ACT-H10 | Concurrent stale revision rejected | PASS |
+| ACT-H11 | Direct atomic administrative replacement | PASS |
+| ACT-H12 | Detachment preserves binary for deferred cleanup | PASS |
+| ACT-H13 | Live endpoint method and secret restrictions | PASS |
+| ACT-H14 | Four worker completions and independent absence | PASS |
+| ACT-H15 | Additional execution returns idle | PASS |
+| ACT-H16 | Fourteen original binary fingerprints preserved | PASS |
+| ACT-H17 | Real scheduled Cron execution | PASS |
+| ACT-H18 | Actual HTTP scheduler execution | PASS |
+
+The preflight initially ended with a failed final-state
+assertion after ACT-H01..04 had passed.
+
+Recovery established the actual database state.
+Subsequent browser operations produced revision 11
+rather than the expected revision 10 because the previous
+image was detached before attaching another image.
+
+The direct replacement criterion was not credited from
+that browser report. ACT-H11 later validated the direct
+replacement through the real API.
+
+Four fixture grace timestamps were accelerated during
+final worker acceptance. No extra acceptance credit
+is assigned to the natural passage of the grace period.
+
+### Catalog integrity
+
+| ID | Criterion | Result |
+|---|---|---|
+| CAT-S01 | Catalog labels and slugs | PASS |
+| CAT-S02 | Duplicate catalog identifiers | PASS |
+| CAT-S03 | Recipe classification references | PASS |
+| CAT-S04 | Ingredient relationships | PASS |
+| CAT-S05 | Ingredient values and positions | PASS |
+| CAT-S06 | Direct global catalog write privileges | PASS |
+| CAT-S07 | Child relation write restrictions | PASS |
+| CAT-S08 | Food catalog reference integrity | PASS |
+| CAT-S09 | Cross-catalog active name ambiguity | PASS |
+| CAT-S10 | Stored allergen evidence | PASS |
+| CAT-S11 | Automatic allergen synchronization | PASS |
+| CAT-S12 | Public allergen coverage | PASS |
+
+Read-only acceptance: 12/12.
+No persistent changes.
+
+### Final general regression
+
+| Validation | Result |
+|---|---|
+| JavaScript | 304/304 |
+| JavaScript files | 26 |
+| Failures, skips, cancellations and TODOs | 0 |
+| Current SQL contract REG-S01..12 | 12/12 |
+| Historical compatibility VEDIT-S01..03 | 3/3 |
+| Persistent relation integrity | 29/29 |
+| TypeScript | PASS |
+| ESLint | 0 errors, 15 warnings |
+| Next.js build | PASS |
+| Static page generation | 33/33 |
+| Visual checks | 5/5, operator-confirmed |
+| Corrected file fingerprints | 10/10 |
+
+Visual confirmations concern login, registration,
+administrative allergen loading, autocomplete and ratings.
+They are not automated browser end-to-end tests.
+
+Eight historical pre-cutover SQL suites were not replayed:
+
+- audit14-reserved-recipe-images.test.sql
+- audit14-recipe-image-cleanup.test.sql
+- audit14-recipe-image-processing.test.sql
+- audit14-recipe-image-authorization.test.sql
+- audit14-recipe-image-moderation.test.sql
+- audit14-recipe-image-worker.test.sql
+- audit14-recipe-image-retirement.test.sql
+- audit14-recipe-image-schedule.test.sql
+
+Their original evidence is retained because the original
+fixtures, permissions or activation states differ from
+the final active environment.
+
+Regression credits added: 0.
+
+### Operator-provided evidence paths
+
+- /tmp/cocihub-recipe-processor-stBhJQ/report.txt
+- /tmp/cocihub-recipe-connection-erpuVP/report.txt
+- /tmp/cocihub-recipe-endpoint-xyPro9/report.txt
+- /tmp/cocihub-scheduler-deploy-sCw2Vf/report.txt
+- /tmp/cocihub-recipe-retirement-uYHKaJ/report.txt
+- /tmp/cocihub-retirement-deploy-1QPAFH/report.txt
+- /tmp/cocihub-recipe-activation-vCmTB8/report.txt
+- /tmp/cocihub-activation-recovery-iZ0qQD/report.txt
+- /tmp/cocihub-admin-acceptance-RCfapN/report.txt
+- /tmp/cocihub-integrated-acceptance-Cn7Tay/report.txt
+- /tmp/cocihub-final-image-activation-oRAGg2/report.txt
+- /tmp/cocihub-catalog-integrity-Fi2rGk/report.txt
+- Initial general regression report, 2026-12-08 (original path to be recovered if required).
+- /tmp/cocihub-regression-lint-tVhwGG/report.txt
+- /tmp/cocihub-regression-checkpoint-GwSmXN/report.txt
+
+Report paths identify historical execution evidence.
+Temporary report availability is not guaranteed.
+
+The initial activation, recovery and administrative
+reports include failed expectations and are retained
+as incident evidence, not marked wholly successful.
+
+Final credited register: 842/842.
+
+<!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->

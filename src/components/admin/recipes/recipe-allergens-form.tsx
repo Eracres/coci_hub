@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 import {
-  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -97,7 +96,19 @@ function getPresenceLabel(
 }
 
 
-export function RecipeAllergensForm({
+export function RecipeAllergensForm(
+  props: RecipeAllergensFormProps,
+) {
+  return (
+    <RecipeAllergensFormContent
+      key={props.recipeId}
+      {...props}
+    />
+  );
+}
+
+
+function RecipeAllergensFormContent({
   recipeId,
   allergens,
   initialValues,
@@ -183,115 +194,86 @@ export function RecipeAllergensForm({
      LOAD REAL ALLERGEN EVIDENCE
   ===================================================== */
 
-  const loadEvidence =
-    useCallback(
-      async () => {
-        setIsLoadingEvidence(
-          true,
-        );
+  useEffect(() => {
 
+    let cancelled = false;
 
-        setEvidenceLoadFailed(
-          false,
-        );
+    async function loadEvidence() {
 
+      try {
 
         const result =
           await getRecipeAllergenReviewStateAction(
             recipeId,
           );
 
-
-        if (
-          !result.success
-        ) {
-          setEvidenceRows(
-            [],
-          );
-
-
-          setManualSelections(
-            {},
-          );
-
-
-          setBaselineSelections(
-            {},
-          );
-
-
-          setEvidenceLoadFailed(
-            true,
-          );
-
-
-          setMessage(
-            result.message,
-          );
-
-
-          setIsLoadingEvidence(
-            false,
-          );
-
-
+        if (cancelled) {
           return;
         }
 
+        if (!result.success) {
+
+          setEvidenceRows([]);
+          setManualSelections({});
+          setBaselineSelections({});
+          setEvidenceLoadFailed(true);
+          setMessage(result.message);
+
+          return;
+
+        }
 
         const nextManualSelections:
           ManualSelections = {};
 
+        for (const row of result.rows) {
 
-        result.rows.forEach(
-          (
-            row,
-          ) => {
-            if (
-              row.manualPresence
-            ) {
-              nextManualSelections[
-                row.allergenId
-              ] =
-                row.manualPresence;
-            }
-          },
-        );
+          if (row.manualPresence) {
 
+            nextManualSelections[row.allergenId] =
+              row.manualPresence;
 
-        setEvidenceRows(
-          result.rows,
-        );
+          }
 
+        }
 
-        setManualSelections(
-          nextManualSelections,
-        );
+        setEvidenceRows(result.rows);
+        setManualSelections(nextManualSelections);
+        setBaselineSelections(nextManualSelections);
+        setEvidenceLoadFailed(false);
 
+      } catch {
 
-        setBaselineSelections(
-          nextManualSelections,
-        );
+        if (!cancelled) {
 
+          setEvidenceRows([]);
+          setManualSelections({});
+          setBaselineSelections({});
+          setEvidenceLoadFailed(true);
 
-        setIsLoadingEvidence(
-          false,
-        );
-      },
-      [
-        recipeId,
-      ],
-    );
+          setMessage(
+            "No se ha podido recuperar la información de alérgenos.",
+          );
 
+        }
 
-  useEffect(
-    () => {
-      void loadEvidence();
-    },
-    [
-      loadEvidence,
-    ],
-  );
+      } finally {
+
+        if (!cancelled) {
+          setIsLoadingEvidence(false);
+        }
+
+      }
+
+    }
+
+    void Promise.resolve().then(loadEvidence);
+
+    return () => {
+      cancelled = true;
+    };
+
+  }, [recipeId]);
 
 
   /* =====================================================

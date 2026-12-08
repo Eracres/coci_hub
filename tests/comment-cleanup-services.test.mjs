@@ -43,7 +43,7 @@ function load(path, imports) {
     },
   }).outputText;
 
-  const module = { exports: {} };
+  const testModule = { exports: {} };
 
   const require = (name) => {
     if (!Object.hasOwn(imports, name)) {
@@ -64,9 +64,9 @@ function load(path, imports) {
     "exports",
     "console",
     compiled,
-  )(require, module, module.exports, logger);
+  )(require, testModule, testModule.exports, logger);
 
-  return module.exports;
+  return testModule.exports;
 }
 
 function fixtures(rpcError = null) {

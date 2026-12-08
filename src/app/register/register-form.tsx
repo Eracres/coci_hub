@@ -13,7 +13,6 @@ import Link from "next/link";
 
 import {
   useActionState,
-  useEffect,
   useState,
 } from "react";
 
@@ -126,51 +125,21 @@ export function RegisterForm() {
     );
 
 
-  useEffect(
-    () => {
-      if (
-        state.attempt ===
-        0
-      ) {
-        return;
-      }
+  const [previousAttempt, setPreviousAttempt] =
+    useState(state.attempt);
 
+  if (state.attempt !== previousAttempt) {
+    setPreviousAttempt(state.attempt);
 
-      setPassword(
-        "",
-      );
+    setPassword("");
+    setConfirmPassword("");
 
-      setConfirmPassword(
-        "",
-      );
-
-
-      if (
-        state.status ===
-        "error"
-      ) {
-        setDisplayName(
-          state.values
-            .displayName,
-        );
-
-        setUsername(
-          state.values
-            .username,
-        );
-
-        setEmail(
-          state.values
-            .email,
-        );
-      }
-    },
-    [
-      state.attempt,
-      state.status,
-      state.values,
-    ],
-  );
+    if (state.status === "error") {
+      setDisplayName(state.values.displayName);
+      setUsername(state.values.username);
+      setEmail(state.values.email);
+    }
+  }
 
 
   if (

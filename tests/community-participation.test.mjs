@@ -46,7 +46,7 @@ function load(path, imports = {}) {
     },
   ).outputText;
 
-  const module = { exports: {} };
+  const testModule = { exports: {} };
 
   const require = name => {
     assert.ok(
@@ -65,12 +65,12 @@ function load(path, imports = {}) {
     code,
   )(
     require,
-    module,
-    module.exports,
+    testModule,
+    testModule.exports,
     { ...console, error() {} },
   );
 
-  return module.exports;
+  return testModule.exports;
 }
 
 function fixtures(rpcError = null) {

@@ -12,7 +12,6 @@ import Link from "next/link";
 
 import {
   useActionState,
-  useEffect,
   useState,
 } from "react";
 
@@ -78,28 +77,17 @@ export function LoginForm() {
     );
 
 
-  useEffect(
-    () => {
-      if (
-        state.status !==
-        "error"
-      ) {
-        return;
-      }
+  const [previousState, setPreviousState] =
+    useState(state);
 
+  if (state !== previousState) {
+    setPreviousState(state);
 
-      setEmail(
-        state.email,
-      );
-
-      setPassword(
-        "",
-      );
-    },
-    [
-      state,
-    ],
-  );
+    if (state.status === "error") {
+      setEmail(state.email);
+      setPassword("");
+    }
+  }
 
 
   return (

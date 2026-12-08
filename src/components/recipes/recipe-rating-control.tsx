@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useEffect,
   useState,
   useTransition,
 } from "react";
@@ -123,16 +122,13 @@ export function RecipeRatingControl({
     );
 
 
-  useEffect(
-    () => {
-      setSelectedRating(
-        currentUserRating,
-      );
-    },
-    [
-      currentUserRating,
-    ],
-  );
+  const [previousRating, setPreviousRating] =
+    useState(currentUserRating);
+
+  if (currentUserRating !== previousRating) {
+    setPreviousRating(currentUserRating);
+    setSelectedRating(currentUserRating);
+  }
 
 
   const roundedAverage =

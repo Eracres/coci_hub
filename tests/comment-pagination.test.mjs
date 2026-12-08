@@ -46,7 +46,7 @@ function load(path, imports) {
     },
   ).outputText;
 
-  const module = { exports: {} };
+  const testModule = { exports: {} };
 
   new Function(
     "require",
@@ -59,12 +59,12 @@ function load(path, imports) {
       assert.ok(Object.hasOwn(imports, name), name);
       return imports[name];
     },
-    module,
-    module.exports,
+    testModule,
+    testModule.exports,
     { ...console, error() {} },
   );
 
-  return module.exports;
+  return testModule.exports;
 }
 
 function fixtures(data, authenticated = false, error = null) {

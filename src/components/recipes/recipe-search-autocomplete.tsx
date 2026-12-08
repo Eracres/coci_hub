@@ -168,26 +168,6 @@ export function RecipeSearchAutocomplete() {
         trimmedQuery.length <
         MIN_SEARCH_LENGTH
       ) {
-        setResults(
-          [],
-        );
-
-        setTotal(
-          0,
-        );
-
-        setLoading(
-          false,
-        );
-
-        setOpen(
-          false,
-        );
-
-        setSelectedIndex(
-          -1,
-        );
-
         return;
       }
 
@@ -234,6 +214,9 @@ export function RecipeSearchAutocomplete() {
                   await response.json()
                 ) as SearchSuggestionResponse;
 
+              if (controller.signal.aborted) {
+                return;
+              }
 
               setResults(
                 data.results ??
@@ -257,9 +240,11 @@ export function RecipeSearchAutocomplete() {
               error
             ) {
               if (
-                error instanceof DOMException &&
-                error.name ===
-                  "AbortError"
+                controller.signal.aborted ||
+                (
+                  error instanceof DOMException &&
+                  error.name === "AbortError"
+                )
               ) {
                 return;
               }
@@ -489,19 +474,21 @@ export function RecipeSearchAutocomplete() {
                 (
                   event,
                 ) => {
-                  setQuery(
-                    event.target.value,
-                  );
+                  const nextQuery = event.target.value;
+
+                  setQuery(nextQuery);
 
                   if (
-                    event.target.value
-                      .trim()
-                      .length >=
+                    nextQuery.trim().length >=
                     MIN_SEARCH_LENGTH
                   ) {
-                    setOpen(
-                      true,
-                    );
+                    setOpen(true);
+                  } else {
+                    setResults([]);
+                    setTotal(0);
+                    setLoading(false);
+                    setOpen(false);
+                    setSelectedIndex(-1);
                   }
                 }
               }

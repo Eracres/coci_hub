@@ -329,15 +329,17 @@ export async function analyzeRecipeImage(
   } catch (
     error
   ) {
+    const normalizedError =
+      normalizeProviderError(
+        error,
+      );
+
     console.error(
       "GEMINI PROVIDER ERROR:",
-      error,
+      normalizedError.code,
     );
 
-
-    throw normalizeProviderError(
-      error,
-    );
+    throw normalizedError;
   }
 
 
@@ -350,14 +352,6 @@ export async function analyzeRecipeImage(
   ) {
     console.error(
       "GEMINI EMPTY RESPONSE",
-      {
-        fileName:
-          input.fileName ??
-          null,
-
-        mimeType:
-          input.mimeType,
-      },
     );
 
 
@@ -377,18 +371,9 @@ export async function analyzeRecipeImage(
       JSON.parse(
         rawText,
       );
-  } catch (
-    error
-  ) {
+  } catch {
     console.error(
-      "GEMINI RECIPE JSON PARSE ERROR:",
-      error,
-    );
-
-
-    console.error(
-      "GEMINI RAW RESPONSE:",
-      rawText,
+      "GEMINI RECIPE JSON PARSE ERROR",
     );
 
 
@@ -409,18 +394,7 @@ export async function analyzeRecipeImage(
     !validation.success
   ) {
     console.error(
-      "GEMINI RECIPE VALIDATION ERROR:",
-      validation.errors,
-    );
-
-
-    console.error(
-      "GEMINI RECIPE RECEIVED:",
-      JSON.stringify(
-        parsed,
-        null,
-        2,
-      ),
+      "GEMINI RECIPE VALIDATION ERROR",
     );
 
 

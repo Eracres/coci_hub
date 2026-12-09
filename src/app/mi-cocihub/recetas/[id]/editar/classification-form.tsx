@@ -29,6 +29,7 @@ import {
 
 import {
   useForm,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -492,7 +493,7 @@ export function ClassificationForm({
     setError,
     clearErrors,
     reset,
-    watch,
+    control,
 
     formState: {
       errors,
@@ -531,30 +532,34 @@ export function ClassificationForm({
 
 
   const selectedRecipeTypeId =
-    watch(
-      "recipeTypeId",
-    ) ??
+    useWatch({
+      control,
+      name: "recipeTypeId",
+    }) ??
     "";
 
 
   const selectedDifficulty =
-    watch(
-      "difficulty",
-    ) ??
+    useWatch({
+      control,
+      name: "difficulty",
+    }) ??
     "";
 
 
   const selectedCategoryIds =
-    watch(
-      "categoryIds",
-    ) ??
+    useWatch({
+      control,
+      name: "categoryIds",
+    }) ??
     [];
 
 
   const selectedTagIds =
-    watch(
-      "tagIds",
-    ) ??
+    useWatch({
+      control,
+      name: "tagIds",
+    }) ??
     [];
 
 

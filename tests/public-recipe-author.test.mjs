@@ -271,6 +271,12 @@ const attribution = load(ATTRIBUTION, {
     unoptimized,
     ...props
   }) {
+    assert.equal(
+      unoptimized,
+      true,
+      "Author avatar must bypass shared image optimization",
+    );
+
     return React.createElement("img", props);
   },
 });

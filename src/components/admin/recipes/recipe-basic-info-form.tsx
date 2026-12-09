@@ -16,6 +16,7 @@ import {
 
 import {
   useForm,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -89,7 +90,7 @@ export function RecipeBasicInfoForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     setError,
     reset,
@@ -127,15 +128,17 @@ export function RecipeBasicInfoForm({
 
 
   const title =
-    watch(
-      "title",
-    );
+    useWatch({
+      control,
+      name: "title",
+    });
 
 
   const slug =
-    watch(
-      "slug",
-    );
+    useWatch({
+      control,
+      name: "slug",
+    });
 
 
   useEffect(

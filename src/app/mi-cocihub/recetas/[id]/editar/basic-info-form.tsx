@@ -23,6 +23,7 @@ import {
 
 import {
   useForm,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -99,7 +100,7 @@ export function BasicInfoForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     setError,
     clearErrors,
@@ -136,30 +137,34 @@ export function BasicInfoForm({
 
 
   const title =
-    watch(
-      "title",
-    ) ??
+    useWatch({
+      control,
+      name: "title",
+    }) ??
     "";
 
 
   const slug =
-    watch(
-      "slug",
-    ) ??
+    useWatch({
+      control,
+      name: "slug",
+    }) ??
     "";
 
 
   const shortDescription =
-    watch(
-      "shortDescription",
-    ) ??
+    useWatch({
+      control,
+      name: "shortDescription",
+    }) ??
     "";
 
 
   const introduction =
-    watch(
-      "introduction",
-    ) ??
+    useWatch({
+      control,
+      name: "introduction",
+    }) ??
     "";
 
 

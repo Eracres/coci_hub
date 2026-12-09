@@ -4,6 +4,7 @@
 
 import {
   useEffect,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -95,6 +96,9 @@ export function RecipeSearchAutocomplete() {
   const router =
     useRouter();
 
+  const listboxId =
+    useId();
+
 
   const containerRef =
     useRef<HTMLDivElement>(
@@ -160,6 +164,18 @@ export function RecipeSearchAutocomplete() {
 
   const trimmedQuery =
     query.trim();
+
+  const listVisible =
+    open &&
+    !loading &&
+    results.length > 0;
+
+  const activeOptionId =
+    listVisible &&
+    selectedIndex >= 0 &&
+    selectedIndex < results.length
+      ? `${listboxId}-option-${selectedIndex}`
+      : undefined;
 
 
   useEffect(
@@ -228,9 +244,6 @@ export function RecipeSearchAutocomplete() {
                   0,
               );
 
-              setOpen(
-                true,
-              );
 
               setSelectedIndex(
                 -1,
@@ -264,9 +277,6 @@ export function RecipeSearchAutocomplete() {
                 0,
               );
 
-              setOpen(
-                true,
-              );
 
               setSelectedIndex(
                 -1,
@@ -304,10 +314,18 @@ export function RecipeSearchAutocomplete() {
     event:
       React.KeyboardEvent<HTMLInputElement>,
   ) {
+    if (event.nativeEvent.isComposing) {
+      return;
+    }
+
     if (
       event.key ===
       "Escape"
     ) {
+      if (open) {
+        event.preventDefault();
+      }
+
       setOpen(
         false,
       );
@@ -321,9 +339,16 @@ export function RecipeSearchAutocomplete() {
 
 
     if (
-      !open ||
-      results.length ===
-        0
+      loading ||
+      results.length === 0
+    ) {
+      return;
+    }
+
+    if (
+      !open &&
+      event.key !== "ArrowDown" &&
+      event.key !== "ArrowUp"
     ) {
       return;
     }
@@ -334,6 +359,7 @@ export function RecipeSearchAutocomplete() {
       "ArrowDown"
     ) {
       event.preventDefault();
+      setOpen(true);
 
 
       setSelectedIndex(
@@ -357,6 +383,7 @@ export function RecipeSearchAutocomplete() {
       "ArrowUp"
     ) {
       event.preventDefault();
+      setOpen(true);
 
 
       setSelectedIndex(
@@ -458,6 +485,7 @@ export function RecipeSearchAutocomplete() {
 
             <input
               type="search"
+              role="combobox"
               name="search"
               value={
                 query
@@ -465,10 +493,11 @@ export function RecipeSearchAutocomplete() {
               placeholder="Buscar recetas..."
               aria-label="Buscar recetas"
               aria-autocomplete="list"
-              aria-expanded={
-                open
+              aria-expanded={listVisible}
+              aria-controls={
+                listVisible ? listboxId : undefined
               }
-              aria-controls="recipe-search-suggestions"
+              aria-activedescendant={activeOptionId}
               autoComplete="off"
               onChange={
                 (
@@ -476,20 +505,25 @@ export function RecipeSearchAutocomplete() {
                 ) => {
                   const nextQuery = event.target.value;
 
+                  const nextTrimmedQuery =
+                    nextQuery.trim();
+
+                  const canSearch =
+                    nextTrimmedQuery.length >=
+                    MIN_SEARCH_LENGTH;
+
                   setQuery(nextQuery);
 
                   if (
-                    nextQuery.trim().length >=
-                    MIN_SEARCH_LENGTH
+                    nextTrimmedQuery !== trimmedQuery
                   ) {
-                    setOpen(true);
-                  } else {
                     setResults([]);
                     setTotal(0);
-                    setLoading(false);
-                    setOpen(false);
                     setSelectedIndex(-1);
+                    setLoading(canSearch);
                   }
+
+                  setOpen(canSearch);
                 }
               }
               onFocus={
@@ -524,13 +558,13 @@ export function RecipeSearchAutocomplete() {
 
       {open ? (
         <div
-          id="recipe-search-suggestions"
-          role="listbox"
-          aria-label="Sugerencias de recetas"
           className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-xl"
         >
           {loading ? (
-            <div className="flex items-center justify-center gap-2 px-5 py-6 text-sm text-muted-foreground">
+            <div
+              role="status"
+              className="flex items-center justify-center gap-2 px-5 py-6 text-sm text-muted-foreground"
+            >
               <LoaderCircle
                 className="size-4 animate-spin"
                 aria-hidden="true"
@@ -541,7 +575,12 @@ export function RecipeSearchAutocomplete() {
           ) : results.length >
             0 ? (
             <>
-              <div className="p-2">
+              <div
+                id={listboxId}
+                role="listbox"
+                aria-label="Sugerencias de recetas"
+                className="p-2"
+              >
                 {results.map(
                   (
                     recipe,
@@ -559,7 +598,9 @@ export function RecipeSearchAutocomplete() {
                           recipe.id
                         }
                         href={`/recipes/${recipe.slug}`}
+                        id={`${listboxId}-option-${index}`}
                         role="option"
+                        tabIndex={-1}
                         aria-selected={
                           selectedIndex ===
                           index
@@ -690,7 +731,10 @@ export function RecipeSearchAutocomplete() {
               </Link>
             </>
           ) : (
-            <div className="px-5 py-6 text-center">
+            <div
+              role="status"
+              className="px-5 py-6 text-center"
+            >
               <p className="text-sm font-semibold text-foreground">
                 No encontramos coincidencias
               </p>

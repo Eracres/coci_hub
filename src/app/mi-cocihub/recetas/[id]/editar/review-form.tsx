@@ -597,8 +597,7 @@ export function ReviewForm({
 
             {imageUrl && (
 
-              /* eslint-disable-next-line @next/next/no-img-element */
-
+              /* eslint-disable-next-line @next/next/no-img-element -- Protected or local preview; avoid shared image optimization */
               <img
                 src={imageUrl}
                 alt={imageAlt || recipeTitle}
@@ -909,8 +908,7 @@ export function ReviewForm({
 
               <div className="relative overflow-hidden bg-page-muted">
 
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-
+                {/* eslint-disable-next-line @next/next/no-img-element -- Protected or local preview; avoid shared image optimization */}
                 <img
                   src={imageUrl}
                   alt={

@@ -40,7 +40,7 @@ function normalizeUsername(
 
 
 export async function completeProfile(
-  previousState:
+  _previousState:
     CompleteProfileState,
 
   formData:

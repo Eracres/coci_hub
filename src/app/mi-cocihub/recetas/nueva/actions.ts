@@ -48,7 +48,7 @@ function getValue(
 
 
 export async function createRecipe(
-  previousState:
+  _previousState:
     NewRecipeState,
 
   formData:

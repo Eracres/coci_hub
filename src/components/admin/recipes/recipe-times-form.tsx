@@ -20,6 +20,7 @@ import {
 
 import {
   useForm,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -112,7 +113,7 @@ export function RecipeTimesForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setError,
     clearErrors,
     reset,
@@ -144,9 +145,10 @@ export function RecipeTimesForm({
 
 
   const preparationMinutes =
-    watch(
-      "preparationMinutes",
-    );
+    useWatch({
+      control,
+      name: "preparationMinutes",
+    });
 
 
   const preparationValue =

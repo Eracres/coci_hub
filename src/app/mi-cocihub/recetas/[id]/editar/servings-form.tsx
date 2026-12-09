@@ -24,6 +24,7 @@ import {
 
 import {
   useForm,
+  useWatch,
 } from "react-hook-form";
 
 import {
@@ -99,7 +100,7 @@ export function ServingsForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     setError,
     clearErrors,
@@ -130,9 +131,10 @@ export function ServingsForm({
 
 
   const baseServings =
-    watch(
-      "baseServings",
-    ) ??
+    useWatch({
+      control,
+      name: "baseServings",
+    }) ??
     "";
 
 

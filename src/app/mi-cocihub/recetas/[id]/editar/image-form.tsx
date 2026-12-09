@@ -1279,8 +1279,7 @@ export function ImageForm({
                     }`}
                   >
 
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Protected or local preview; avoid shared image optimization */}
                     <img
                       src={displayedImageUrl}
                       alt={
@@ -2158,8 +2157,7 @@ export function ImageForm({
 
               <div className="mt-4 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
 
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-
+                {/* eslint-disable-next-line @next/next/no-img-element -- Protected or local preview; avoid shared image optimization */}
                 <img
                   src={displayedImageUrl}
                   alt={

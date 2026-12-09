@@ -1,6 +1,6 @@
-import type {
-  Metadata,
-} from "next";
+import type { Metadata } from "next";
+
+import Link from "next/link";
 
 import {
   Container,
@@ -16,7 +16,10 @@ import {
 
 import {
   getPublicRecipeFilterOptions,
-  searchPublishedRecipes,
+  isPublicRecipeSearchWithinLimits,
+  PUBLIC_RECIPE_MAX_OFFSET,
+  PUBLIC_RECIPE_PAGE_SIZE,
+  searchPublishedRecipePage,
 } from "@/services/recipes/public-recipe-list-service";
 
 import {
@@ -34,8 +37,7 @@ import type {
 
 
 export const metadata: Metadata = {
-  title:
-    "Recetas",
+  title: "Recetas",
 
   description:
     "Descubre las recetas publicadas en CociHub.",
@@ -43,187 +45,342 @@ export const metadata: Metadata = {
 
 
 type RecipesPageProps = {
-  searchParams:
-    Promise<{
-      search?:
-        string | string[];
+  searchParams: Promise<{
+    search?: string | string[];
 
-      category?:
-        string | string[];
+    category?: string | string[];
 
-      type?:
-        string | string[];
+    type?: string | string[];
 
-      difficulty?:
-        string | string[];
+    difficulty?: string | string[];
 
-      tag?:
-        string | string[];
+    tag?: string | string[];
 
-      order?:
-        string | string[];
-    }>;
+    order?: string | string[];
+
+    page?: string | string[];
+  }>;
 };
 
 
+/* =========================================================
+   SEARCH PARAMETER PARSING
+========================================================= */
+
 function getFirstParam(
-  value:
-    string |
-    string[] |
-    undefined,
-) {
-  if (
-    Array.isArray(
-      value,
-    )
-  ) {
-    return (
-      value[0] ??
-      ""
-    );
-  }
-
-
-  return (
-    value ??
-    ""
-  );
+  value: string | string[] | undefined,
+): string {
+  return Array.isArray(value)
+    ? value[0] ?? ""
+    : value ?? "";
 }
 
 
 function parseDifficulty(
-  value:
-    string,
+  value: string,
 ): PublicRecipeDifficulty | "" {
   if (
-    value ===
-      "easy" ||
-    value ===
-      "medium" ||
-    value ===
-      "hard"
+    value === "easy"
+
+    || value === "medium"
+
+    || value === "hard"
   ) {
     return value;
   }
-
 
   return "";
 }
 
 
 function parseOrder(
-  value:
-    string,
+  value: string,
 ): PublicRecipeOrder {
-  const validOrders:
-    PublicRecipeOrder[] =
-    [
-      "featured",
-      "newest",
-      "oldest",
-      "title-asc",
-      "title-desc",
-      "time-asc",
-      "time-desc",
-    ];
+  const validOrders: PublicRecipeOrder[] = [
+    "featured",
 
+    "newest",
 
-  if (
-    validOrders.includes(
-      value as PublicRecipeOrder,
-    )
-  ) {
-    return (
-      value as PublicRecipeOrder
-    );
-  }
+    "oldest",
 
+    "title-asc",
 
-  return "featured";
+    "title-desc",
+
+    "time-asc",
+
+    "time-desc",
+  ];
+
+  return validOrders.includes(
+    value as PublicRecipeOrder,
+  )
+    ? value as PublicRecipeOrder
+    : "featured";
 }
 
+
+function parsePage(
+  value: string,
+): number {
+  if (!/^[1-9]\d*$/.test(value)) {
+    return 1;
+  }
+
+  const page = Number(value);
+
+  if (
+    !Number.isSafeInteger(page)
+
+    || page < 1
+
+    || page >
+      Math.floor(
+        PUBLIC_RECIPE_MAX_OFFSET
+          / PUBLIC_RECIPE_PAGE_SIZE,
+      ) + 1
+  ) {
+    return 1;
+  }
+
+  return page;
+}
+
+
+/* =========================================================
+   FILTER-PRESERVING PAGINATION URL
+========================================================= */
+
+function buildPageHref(
+  filters: PublicRecipeFilters,
+
+  page: number,
+): string {
+  const params = new URLSearchParams();
+
+  if (filters.search) {
+    params.set("search", filters.search);
+  }
+
+  if (filters.category) {
+    params.set("category", filters.category);
+  }
+
+  if (filters.recipeType) {
+    params.set("type", filters.recipeType);
+  }
+
+  if (filters.difficulty) {
+    params.set("difficulty", filters.difficulty);
+  }
+
+  if (filters.tag) {
+    params.set("tag", filters.tag);
+  }
+
+  if (filters.order !== "featured") {
+    params.set("order", filters.order);
+  }
+
+  if (page > 1) {
+    params.set("page", String(page));
+  }
+
+  const query = params.toString();
+
+  return query
+    ? `/recipes?${query}`
+    : "/recipes";
+}
+
+
+/* =========================================================
+   PAGINATION COMPONENT
+========================================================= */
+
+function RecipePagination({
+  filters,
+
+  currentPage,
+
+  totalPages,
+}: {
+  filters: PublicRecipeFilters;
+
+  currentPage: number;
+
+  totalPages: number;
+}) {
+  if (
+    totalPages <= 1
+
+    || currentPage > totalPages
+  ) {
+    return null;
+  }
+
+  const linkClass =
+    "inline-flex min-h-11 items-center justify-center "
+    + "rounded-xl border border-border bg-surface px-4 "
+    + "text-sm font-semibold text-foreground "
+    + "transition hover:border-brand/40 hover:text-brand "
+    + "focus-visible:outline-2 focus-visible:outline-brand";
+
+  return (
+    <nav
+      aria-label="Paginación de recetas"
+      className="mt-10 flex flex-wrap items-center justify-center gap-3"
+    >
+      {currentPage > 1 ? (
+        <Link
+          href={buildPageHref(
+            filters,
+            currentPage - 1,
+          )}
+          prefetch={false}
+          rel="prev"
+          className={linkClass}
+        >
+          Anterior
+        </Link>
+      ) : (
+        <span
+          aria-disabled="true"
+          className="min-h-11 rounded-xl border border-border px-4 py-2.5 text-sm text-muted-foreground opacity-60"
+        >
+          Anterior
+        </span>
+      )}
+
+      <span
+        aria-current="page"
+        className="px-3 text-sm font-medium text-muted-foreground"
+      >
+        Página {currentPage} de {totalPages}
+      </span>
+
+      {currentPage < totalPages ? (
+        <Link
+          href={buildPageHref(
+            filters,
+            currentPage + 1,
+          )}
+          prefetch={false}
+          rel="next"
+          className={linkClass}
+        >
+          Siguiente
+        </Link>
+      ) : (
+        <span
+          aria-disabled="true"
+          className="min-h-11 rounded-xl border border-border px-4 py-2.5 text-sm text-muted-foreground opacity-60"
+        >
+          Siguiente
+        </span>
+      )}
+    </nav>
+  );
+}
+
+
+/* =========================================================
+   PUBLIC RECIPES PAGE
+========================================================= */
 
 export default async function RecipesPage({
   searchParams,
 }: RecipesPageProps) {
-  const params =
-    await searchParams;
+  const params = await searchParams;
 
+  const filters: PublicRecipeFilters = {
+    search: getFirstParam(
+      params.search,
+    ).trim(),
 
-  const filters:
-    PublicRecipeFilters =
-    {
-      search:
-        getFirstParam(
-          params.search,
-        ).trim(),
+    category: getFirstParam(
+      params.category,
+    ),
 
-      category:
-        getFirstParam(
-          params.category,
-        ),
+    recipeType: getFirstParam(
+      params.type,
+    ),
 
-      recipeType:
-        getFirstParam(
-          params.type,
-        ),
+    difficulty: parseDifficulty(
+      getFirstParam(params.difficulty),
+    ),
 
-      difficulty:
-        parseDifficulty(
-          getFirstParam(
-            params.difficulty,
-          ),
-        ),
+    tag: getFirstParam(
+      params.tag,
+    ),
 
-      tag:
-        getFirstParam(
-          params.tag,
-        ),
+    order: parseOrder(
+      getFirstParam(params.order),
+    ),
+  };
 
-      order:
-        parseOrder(
-          getFirstParam(
-            params.order,
-          ),
-        ),
-    };
+  const currentPage = parsePage(
+    getFirstParam(params.page),
+  );
 
+  const offset =
+    (currentPage - 1)
+    * PUBLIC_RECIPE_PAGE_SIZE;
+
+  const invalidSearch =
+    !isPublicRecipeSearchWithinLimits(filters);
 
   const [
     result,
     filterOptions,
-  ] =
-    await Promise.all([
-      searchPublishedRecipes(
-        filters,
-      ),
+  ] = await Promise.all([
+    invalidSearch
+      ? Promise.resolve({
+          recipes: [],
+          total: 0,
+        })
+      : searchPublishedRecipePage(
+          filters,
+          {
+            pageSize: PUBLIC_RECIPE_PAGE_SIZE,
 
-      getPublicRecipeFilterOptions(),
-    ]);
+            offset,
+          },
+        ),
 
+    getPublicRecipeFilterOptions(),
+  ]);
 
   const ratingSummaries =
     await getRecipeRatingSummaries(
       result.recipes.map(
-        (
-          recipe,
-        ) =>
-          recipe.id,
+        recipe => recipe.id,
       ),
     );
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(
+      result.total / PUBLIC_RECIPE_PAGE_SIZE,
+    ),
+  );
 
-  const hasActiveFilters =
-    Boolean(
-      filters.search ||
-        filters.category ||
-        filters.recipeType ||
-        filters.difficulty ||
-        filters.tag ||
-        filters.order !==
-          "featured",
-    );
+  const pageOutOfRange =
+    currentPage > totalPages;
 
+  const hasActiveFilters = Boolean(
+    filters.search
+
+    || filters.category
+
+    || filters.recipeType
+
+    || filters.difficulty
+
+    || filters.tag
+
+    || filters.order !== "featured",
+  );
 
   return (
     <main className="min-h-screen py-12 md:py-16">
@@ -233,11 +390,9 @@ export default async function RecipesPage({
             CociHub
           </p>
 
-
           <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Recetas
           </h1>
-
 
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
             Descubre recetas,
@@ -248,61 +403,101 @@ export default async function RecipesPage({
           </p>
         </header>
 
-
         <RecipeFilters
-          filters={
-            filters
-          }
-          options={
-            filterOptions
-          }
+          filters={filters}
+          options={filterOptions}
         />
 
+        {!invalidSearch && (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+            <div className="text-sm text-muted-foreground">
+              <p>
+                {result.total === 1
+                  ? "1 receta encontrada"
+                  : `${result.total} recetas encontradas`}
+              </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">
-            {result.total ===
-            1
-              ? "1 receta encontrada"
-              : `${result.total} recetas encontradas`}
-          </p>
+              {result.recipes.length > 0 && (
+                <p className="mt-1 text-xs">
+                  Mostrando {offset + 1}–{
+                    offset + result.recipes.length
+                  } de {result.total}
+                </p>
+              )}
+            </div>
 
+            {hasActiveFilters ? (
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand">
+                Filtros activos
+              </p>
+            ) : null}
+          </div>
+        )}
 
-          {hasActiveFilters ? (
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand">
-              Filtros activos
+        {invalidSearch ? (
+          <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
+            <h2 className="font-serif text-2xl font-bold text-foreground">
+              Búsqueda no válida
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              Acorta el texto de búsqueda o revisa
+              los filtros seleccionados.
             </p>
-          ) : null}
-        </div>
 
+            <Link
+              href="/recipes"
+              className="mt-5 inline-flex font-semibold text-brand hover:underline"
+            >
+              Limpiar búsqueda y filtros
+            </Link>
+          </section>
+        ) : pageOutOfRange ? (
+          <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
+            <h2 className="font-serif text-2xl font-bold text-foreground">
+              Esta página no está disponible
+            </h2>
 
-        {result.recipes.length >
-        0 ? (
-          <section
-            aria-label="Listado de recetas"
-            className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
-          >
-            {result.recipes.map(
-              (
-                recipe,
-              ) => (
+            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              El número de resultados puede haber cambiado.
+              Vuelve a una página disponible.
+            </p>
+
+            <Link
+              href={buildPageHref(
+                filters,
+                totalPages,
+              )}
+              prefetch={false}
+              className="mt-5 inline-flex font-semibold text-brand hover:underline"
+            >
+              Volver a los resultados
+            </Link>
+          </section>
+        ) : result.recipes.length > 0 ? (
+          <>
+            <section
+              aria-label="Listado de recetas"
+              className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+            >
+              {result.recipes.map(recipe => (
                 <RecipeCard
-                  key={
-                    recipe.id
-                  }
-                  recipe={
-                    recipe
-                  }
+                  key={recipe.id}
+                  recipe={recipe}
                   ratingSummary={
-                    ratingSummaries[
-                      recipe.id
-                    ] ??
-                    null
+                    ratingSummaries[recipe.id]
+                    ?? null
                   }
                 />
-              ),
-            )}
-          </section>
+              ))}
+            </section>
+
+            <RecipePagination
+              filters={filters}
+              currentPage={currentPage}
+              totalPages={totalPages}
+            />
+          </>
         ) : (
           <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
             <h2 className="font-serif text-2xl font-bold text-foreground">
@@ -310,7 +505,6 @@ export default async function RecipesPage({
                 ? "No encontramos recetas"
                 : "Todavía no hay recetas publicadas"}
             </h2>
-
 
             <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
               {hasActiveFilters

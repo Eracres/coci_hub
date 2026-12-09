@@ -1,10 +1,10 @@
-import {
-  createClient,
-} from "@/lib/supabase/server";
+import { z } from "zod";
+
+import { createClient } from "@/lib/supabase/server";
 
 import {
-  getPublishedRecipes,
-} from "@/services/recipes/public-recipe-service";
+  buildRecipeImageUrl,
+} from "@/lib/recipes/recipe-image-delivery";
 
 import type {
   PublicRecipeListItem,
@@ -18,784 +18,417 @@ import type {
 } from "@/types/public-recipe-filters";
 
 
-type RelationRow = {
-  recipe_id: string;
+/* =========================================================
+   CociHub - Public recipe search
+   Phase 15.09
+========================================================= */
+
+export const PUBLIC_RECIPE_PAGE_SIZE = 24;
+
+export const PUBLIC_RECIPE_SUGGESTION_LIMIT = 5;
+
+export const PUBLIC_RECIPE_MAX_PAGE_SIZE = 100;
+
+export const PUBLIC_RECIPE_MAX_OFFSET = 2147483647;
+
+export const PUBLIC_RECIPE_MAX_SEARCH_LENGTH = 512;
+
+const MAX_FILTER_LENGTH = 160;
+
+
+/* =========================================================
+   RPC RESPONSE CONTRACT
+========================================================= */
+
+const recipeRowSchema = z.object({
+  id: z.string().min(1),
+
+  title: z.string(),
+
+  slug: z.string().min(1),
+
+  short_description: z.string().nullable(),
+
+  image_path: z.string().nullable(),
+
+  difficulty: z.enum([
+    "easy",
+    "medium",
+    "hard",
+  ]).nullable(),
+
+  base_servings: z.number().nullable(),
+
+  preparation_minutes: z.number().nullable(),
+
+  elaboration_minutes: z.number().nullable(),
+
+  featured: z.boolean(),
+
+  published_at: z.string().nullable(),
+}).strict();
+
+
+const searchResultSchema = z.object({
+  total: z.number()
+    .int()
+    .nonnegative()
+    .max(Number.MAX_SAFE_INTEGER),
+
+  recipes: z.array(recipeRowSchema),
+}).strict();
+
+
+type RecipeSearchRow = z.infer<
+  typeof recipeRowSchema
+>;
+
+
+type SearchPagination = {
+  pageSize: number;
+
+  offset: number;
 };
 
 
-type RecipeTypeIdRow = {
-  id: string;
-};
+/* =========================================================
+   INPUT VALIDATION
+========================================================= */
 
+export function isPublicRecipeSearchWithinLimits(
+  filters: PublicRecipeFilters,
+): boolean {
+  const values = [
+    filters.search,
+    filters.category,
+    filters.recipeType,
+    filters.tag,
+  ];
 
-function normalizeText(
-  value: string,
-) {
-  return value
-    .normalize(
-      "NFD",
+  if (
+    values.some(value =>
+      value.includes("\u0000"),
     )
-    .replace(
-      /\p{Diacritic}/gu,
-      "",
-    )
-    .toLocaleLowerCase(
-      "es-ES",
-    )
-    .trim();
-}
+  ) {
+    return false;
+  }
 
+  return (
+    Array.from(filters.search).length
+      <= PUBLIC_RECIPE_MAX_SEARCH_LENGTH
 
-function filterByRecipeIds(
-  recipes:
-    PublicRecipeListItem[],
+    && Array.from(filters.category).length
+      <= MAX_FILTER_LENGTH
 
-  recipeIds:
-    Set<string>,
-) {
-  return recipes.filter(
-    (
-      recipe,
-    ) =>
-      recipeIds.has(
-        recipe.id,
-      ),
+    && Array.from(filters.recipeType).length
+      <= MAX_FILTER_LENGTH
+
+    && Array.from(filters.tag).length
+      <= MAX_FILTER_LENGTH
   );
 }
 
 
-function comparePublishedDates(
-  first:
-    PublicRecipeListItem,
+function validatePagination({
+  pageSize,
+  offset,
+}: SearchPagination): void {
+  if (
+    !Number.isSafeInteger(pageSize)
 
-  second:
-    PublicRecipeListItem,
-) {
-  const firstTime =
-    first.publishedAt
-      ? new Date(
-          first.publishedAt,
-        ).getTime()
-      : 0;
+    || pageSize < 1
+
+    || pageSize > PUBLIC_RECIPE_MAX_PAGE_SIZE
+
+    || !Number.isSafeInteger(offset)
+
+    || offset < 0
+
+    || offset > PUBLIC_RECIPE_MAX_OFFSET
+  ) {
+    throw new Error(
+      "La paginación de recetas no es válida.",
+    );
+  }
+}
 
 
-  const secondTime =
-    second.publishedAt
-      ? new Date(
-          second.publishedAt,
-        ).getTime()
-      : 0;
+/* =========================================================
+   MAP PROTECTED RECIPE CARD
+========================================================= */
 
-
+function mapRecipe(
+  row: RecipeSearchRow,
+): PublicRecipeListItem {
   return {
-    firstTime,
-    secondTime,
+    id: row.id,
+
+    title: row.title,
+
+    slug: row.slug,
+
+    shortDescription: row.short_description,
+
+    imagePath: row.image_path,
+
+    imageUrl: buildRecipeImageUrl(
+      row.image_path,
+    ),
+
+    difficulty: row.difficulty,
+
+    baseServings: row.base_servings,
+
+    preparationMinutes: row.preparation_minutes,
+
+    elaborationMinutes: row.elaboration_minutes,
+
+    totalMinutes:
+      (row.preparation_minutes ?? 0)
+      + (row.elaboration_minutes ?? 0),
+
+    featured: row.featured,
+
+    publishedAt: row.published_at,
   };
 }
 
 
-function sortRecipes(
-  recipes:
-    PublicRecipeListItem[],
+/* =========================================================
+   BOUNDED DATABASE SEARCH
+========================================================= */
 
-  order:
-    PublicRecipeFilters["order"],
-) {
-  const sorted =
-    [
-      ...recipes,
-    ];
+export async function searchPublishedRecipePage(
+  filters: PublicRecipeFilters,
 
+  pagination: SearchPagination = {
+    pageSize: PUBLIC_RECIPE_PAGE_SIZE,
 
-  switch (
-    order
+    offset: 0,
+  },
+): Promise<PublicRecipeSearchResult> {
+  validatePagination(pagination);
+
+  if (
+    !isPublicRecipeSearchWithinLimits(filters)
   ) {
-    case "newest":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) => {
-          const {
-            firstTime,
-            secondTime,
-          } =
-            comparePublishedDates(
-              first,
-              second,
-            );
-
-
-          return (
-            secondTime -
-            firstTime
-          );
-        },
-      );
-
-
-    case "oldest":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) => {
-          const {
-            firstTime,
-            secondTime,
-          } =
-            comparePublishedDates(
-              first,
-              second,
-            );
-
-
-          return (
-            firstTime -
-            secondTime
-          );
-        },
-      );
-
-
-    case "title-asc":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) =>
-          first.title.localeCompare(
-            second.title,
-            "es",
-            {
-              sensitivity:
-                "base",
-            },
-          ),
-      );
-
-
-    case "title-desc":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) =>
-          second.title.localeCompare(
-            first.title,
-            "es",
-            {
-              sensitivity:
-                "base",
-            },
-          ),
-      );
-
-
-    case "time-asc":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) =>
-          first.totalMinutes -
-          second.totalMinutes,
-      );
-
-
-    case "time-desc":
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) =>
-          second.totalMinutes -
-          first.totalMinutes,
-      );
-
-
-    case "featured":
-    default:
-      return sorted.sort(
-        (
-          first,
-          second,
-        ) => {
-          if (
-            first.featured !==
-            second.featured
-          ) {
-            return first.featured
-              ? -1
-              : 1;
-          }
-
-
-          const {
-            firstTime,
-            secondTime,
-          } =
-            comparePublishedDates(
-              first,
-              second,
-            );
-
-
-          return (
-            secondTime -
-            firstTime
-          );
-        },
-      );
+    throw new Error(
+      "Los parámetros de búsqueda no son válidos.",
+    );
   }
-}
 
+  const supabase = await createClient();
 
-async function getRecipeTypeIdBySlug(
-  slug: string,
-) {
-  const supabase =
-    await createClient();
+  const { pageSize, offset } = pagination;
 
+  let payload: unknown;
 
-  const {
-    data,
-    error,
-  } =
-    await supabase
-      .from(
-        "recipe_types",
-      )
-      .select(
-        "id",
-      )
-      .eq(
-        "slug",
-        slug,
-      )
-      .maybeSingle();
+  try {
+    const { data, error } = await supabase.rpc(
+      "search_published_recipes",
+      {
+        p_search: filters.search,
 
+        p_category: filters.category,
 
-  if (error) {
-    console.error(
-      "GET PUBLIC RECIPE TYPE FILTER ERROR:",
-      error,
+        p_recipe_type: filters.recipeType,
+
+        p_difficulty: filters.difficulty,
+
+        p_tag: filters.tag,
+
+        p_order: filters.order,
+
+        p_page_size: pageSize,
+
+        p_page_offset: offset,
+      },
     );
 
+    if (error) {
+      throw new Error(
+        "Public recipe search RPC failed",
+      );
+    }
+
+    payload = data;
+  } catch {
+    console.error(
+      "PUBLIC RECIPE SEARCH RPC ERROR",
+    );
 
     throw new Error(
-      "No se pudo aplicar el filtro por tipo de receta.",
+      "No se pudieron cargar las recetas.",
     );
   }
 
-
-  return (
-    data as RecipeTypeIdRow | null
+  const parsed = searchResultSchema.safeParse(
+    payload,
   );
-}
 
-
-async function getCategoryRecipeIds(
-  categorySlug: string,
-) {
-  const supabase =
-    await createClient();
-
-
-  const {
-    data:
-      category,
-
-    error:
-      categoryError,
-  } =
-    await supabase
-      .from(
-        "categories",
-      )
-      .select(
-        "id",
-      )
-      .eq(
-        "slug",
-        categorySlug,
-      )
-      .maybeSingle();
-
-
-  if (
-    categoryError
-  ) {
-    console.error(
-      "GET PUBLIC CATEGORY FILTER ERROR:",
-      categoryError,
-    );
-
-
+  if (!parsed.success) {
     throw new Error(
-      "No se pudo aplicar el filtro por categoría.",
+      "La respuesta del buscador no es válida.",
     );
   }
 
+  const { total, recipes } = parsed.data;
 
-  if (!category) {
-    return new Set<
-      string
-    >();
-  }
-
-
-  const {
-    data:
-      relations,
-
-    error:
-      relationError,
-  } =
-    await supabase
-      .from(
-        "recipe_categories",
-      )
-      .select(
-        "recipe_id",
-      )
-      .eq(
-        "category_id",
-        category.id,
-      );
-
-
-  if (
-    relationError
-  ) {
-    console.error(
-      "GET PUBLIC CATEGORY RELATIONS ERROR:",
-      relationError,
-    );
-
-
-    throw new Error(
-      "No se pudieron cargar las recetas de la categoría.",
-    );
-  }
-
-
-  return new Set(
-    (
-      relations ??
-      []
-    )
-      .map(
-        (
-          relation,
-        ) =>
-          (
-            relation as RelationRow
-          ).recipe_id,
-      ),
+  const expectedLength = Math.min(
+    pageSize,
+    Math.max(0, total - offset),
   );
+
+  if (
+    recipes.length !== expectedLength
+
+    || new Set(
+      recipes.map(recipe => recipe.id),
+    ).size !== recipes.length
+  ) {
+    throw new Error(
+      "La página de recetas es inconsistente.",
+    );
+  }
+
+  return {
+    total,
+
+    recipes: recipes.map(mapRecipe),
+  };
 }
 
 
-async function getTagRecipeIds(
-  tagSlug: string,
-) {
-  const supabase =
-    await createClient();
+/* =========================================================
+   COMPLETE SEARCH COMPATIBILITY
 
+   Preserve consumers that require the complete filtered
+   recipe collection, such as category detail pages.
 
-  const {
-    data:
-      tag,
+   Each individual database request remains bounded.
+========================================================= */
 
-    error:
-      tagError,
-  } =
-    await supabase
-      .from(
-        "tags",
-      )
-      .select(
-        "id",
-      )
-      .eq(
-        "slug",
-        tagSlug,
-      )
-      .maybeSingle();
+export async function searchPublishedRecipes(
+  filters: PublicRecipeFilters,
+): Promise<PublicRecipeSearchResult> {
+  const firstPage = await searchPublishedRecipePage(
+    filters,
+    {
+      pageSize: PUBLIC_RECIPE_MAX_PAGE_SIZE,
 
-
-  if (
-    tagError
-  ) {
-    console.error(
-      "GET PUBLIC TAG FILTER ERROR:",
-      tagError,
-    );
-
-
-    throw new Error(
-      "No se pudo aplicar el filtro por etiqueta.",
-    );
-  }
-
-
-  if (!tag) {
-    return new Set<
-      string
-    >();
-  }
-
-
-  const {
-    data:
-      relations,
-
-    error:
-      relationError,
-  } =
-    await supabase
-      .from(
-        "recipe_tags",
-      )
-      .select(
-        "recipe_id",
-      )
-      .eq(
-        "tag_id",
-        tag.id,
-      );
-
-
-  if (
-    relationError
-  ) {
-    console.error(
-      "GET PUBLIC TAG RELATIONS ERROR:",
-      relationError,
-    );
-
-
-    throw new Error(
-      "No se pudieron cargar las recetas de la etiqueta.",
-    );
-  }
-
-
-  return new Set(
-    (
-      relations ??
-      []
-    )
-      .map(
-        (
-          relation,
-        ) =>
-          (
-            relation as RelationRow
-          ).recipe_id,
-      ),
+      offset: 0,
+    },
   );
+
+  const total = firstPage.total;
+
+  const recipes = [...firstPage.recipes];
+
+  const seenIds = new Set(
+    recipes.map(recipe => recipe.id),
+  );
+
+  while (recipes.length < total) {
+    const nextPage = await searchPublishedRecipePage(
+      filters,
+      {
+        pageSize: PUBLIC_RECIPE_MAX_PAGE_SIZE,
+
+        offset: recipes.length,
+      },
+    );
+
+    if (
+      nextPage.total !== total
+
+      || nextPage.recipes.length === 0
+
+      || nextPage.recipes.some(
+        recipe => seenIds.has(recipe.id),
+      )
+    ) {
+      throw new Error(
+        "El catálogo ha cambiado durante la búsqueda. Inténtalo de nuevo.",
+      );
+    }
+
+    for (const recipe of nextPage.recipes) {
+      seenIds.add(recipe.id);
+
+      recipes.push(recipe);
+    }
+  }
+
+  return {
+    recipes,
+
+    total,
+  };
 }
 
 
-export async function getPublicRecipeFilterOptions(): Promise<
-  PublicRecipeFilterOptions
-> {
-  const supabase =
-    await createClient();
+/* =========================================================
+   PUBLIC FILTER OPTIONS
+========================================================= */
 
+export async function getPublicRecipeFilterOptions():
+  Promise<PublicRecipeFilterOptions> {
+  const supabase = await createClient();
 
   const [
     categoriesResult,
     recipeTypesResult,
     tagsResult,
-  ] =
-    await Promise.all([
-      supabase
-        .from(
-          "categories",
-        )
-        .select(
-          "id, name, slug",
-        )
-        .order(
-          "name",
-          {
-            ascending:
-              true,
-          },
-        ),
+  ] = await Promise.all([
+    supabase
+      .from("categories")
+      .select("id, name, slug")
+      .order("name", {
+        ascending: true,
+      }),
 
-      supabase
-        .from(
-          "recipe_types",
-        )
-        .select(
-          "id, name, slug",
-        )
-        .order(
-          "name",
-          {
-            ascending:
-              true,
-          },
-        ),
+    supabase
+      .from("recipe_types")
+      .select("id, name, slug")
+      .order("name", {
+        ascending: true,
+      }),
 
-      supabase
-        .from(
-          "tags",
-        )
-        .select(
-          "id, name, slug",
-        )
-        .order(
-          "name",
-          {
-            ascending:
-              true,
-          },
-        ),
-    ]);
-
-
-  const errors = [
-    categoriesResult.error,
-    recipeTypesResult.error,
-    tagsResult.error,
-  ].filter(
-    Boolean,
-  );
-
+    supabase
+      .from("tags")
+      .select("id, name, slug")
+      .order("name", {
+        ascending: true,
+      }),
+  ]);
 
   if (
-    errors.length >
-    0
+    categoriesResult.error
+
+    || recipeTypesResult.error
+
+    || tagsResult.error
   ) {
     console.error(
-      "GET PUBLIC RECIPE FILTER OPTIONS ERROR:",
-      errors,
+      "GET PUBLIC RECIPE FILTER OPTIONS ERROR",
     );
-
 
     throw new Error(
       "No se pudieron cargar los filtros de recetas.",
     );
   }
 
-
   return {
-    categories:
-      (
-        categoriesResult.data ??
-        []
-      ) as PublicRecipeFilterOption[],
+    categories: (
+      categoriesResult.data ?? []
+    ) as PublicRecipeFilterOption[],
 
-    recipeTypes:
-      (
-        recipeTypesResult.data ??
-        []
-      ) as PublicRecipeFilterOption[],
+    recipeTypes: (
+      recipeTypesResult.data ?? []
+    ) as PublicRecipeFilterOption[],
 
-    tags:
-      (
-        tagsResult.data ??
-        []
-      ) as PublicRecipeFilterOption[],
-  };
-}
-
-
-export async function searchPublishedRecipes(
-  filters:
-    PublicRecipeFilters,
-): Promise<
-  PublicRecipeSearchResult
-> {
-  let recipes =
-    await getPublishedRecipes();
-
-
-  if (
-    filters.search
-  ) {
-    const normalizedSearch =
-      normalizeText(
-        filters.search,
-      );
-
-
-    recipes =
-      recipes.filter(
-        (
-          recipe,
-        ) => {
-          const searchableText =
-            normalizeText(
-              [
-                recipe.title,
-                recipe.shortDescription ??
-                  "",
-              ].join(
-                " ",
-              ),
-            );
-
-
-          return searchableText.includes(
-            normalizedSearch,
-          );
-        },
-      );
-  }
-
-
-  if (
-    filters.difficulty
-  ) {
-    recipes =
-      recipes.filter(
-        (
-          recipe,
-        ) =>
-          recipe.difficulty ===
-          filters.difficulty,
-      );
-  }
-
-
-  if (
-    filters.recipeType
-  ) {
-    const recipeType =
-      await getRecipeTypeIdBySlug(
-        filters.recipeType,
-      );
-
-
-    if (!recipeType) {
-      recipes =
-        [];
-    } else if (
-      recipes.length >
-      0
-    ) {
-      const supabase =
-        await createClient();
-
-
-      const {
-        data,
-        error,
-      } =
-        await supabase
-          .from(
-            "recipes",
-          )
-          .select(
-            "id",
-          )
-          .eq(
-            "status",
-            "published",
-          )
-          .eq(
-            "recipe_type_id",
-            recipeType.id,
-          )
-          .in(
-            "id",
-            recipes.map(
-              (
-                recipe,
-              ) =>
-                recipe.id,
-            ),
-          );
-
-
-      if (error) {
-        console.error(
-          "FILTER PUBLIC RECIPES BY TYPE ERROR:",
-          error,
-        );
-
-
-        throw new Error(
-          "No se pudo aplicar el filtro por tipo.",
-        );
-      }
-
-
-      const allowedIds =
-        new Set(
-          (
-            data ??
-            []
-          ).map(
-            (
-              row,
-            ) =>
-              row.id,
-          ),
-        );
-
-
-      recipes =
-        filterByRecipeIds(
-          recipes,
-          allowedIds,
-        );
-    }
-  }
-
-
-  if (
-    filters.category
-  ) {
-    const recipeIds =
-      await getCategoryRecipeIds(
-        filters.category,
-      );
-
-
-    recipes =
-      filterByRecipeIds(
-        recipes,
-        recipeIds,
-      );
-  }
-
-
-  if (
-    filters.tag
-  ) {
-    const recipeIds =
-      await getTagRecipeIds(
-        filters.tag,
-      );
-
-
-    recipes =
-      filterByRecipeIds(
-        recipes,
-        recipeIds,
-      );
-  }
-
-
-  const sortedRecipes =
-    sortRecipes(
-      recipes,
-      filters.order,
-    );
-
-
-  return {
-    recipes:
-      sortedRecipes,
-
-    total:
-      sortedRecipes.length,
+    tags: (
+      tagsResult.data ?? []
+    ) as PublicRecipeFilterOption[],
   };
 }

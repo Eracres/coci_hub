@@ -1,234 +1,44 @@
-import {
-  createClient,
-} from "@/lib/supabase/server";
+import { cache } from "react";
+import { z } from "zod";
 
-import {
-  searchPublishedRecipes,
-} from "@/services/recipes/public-recipe-list-service";
+import { createClient } from "@/lib/supabase/server";
+import { searchPublishedRecipes } from "@/services/recipes/public-recipe-list-service";
+import type { PublicCategoryDetail, PublicCategorySummary } from "@/types/public-category";
 
-import {
-  getPublishedRecipes,
-} from "@/services/recipes/public-recipe-service";
+type CategoryRow = { id: string; name: string; slug: string };
 
-import type {
-  PublicCategoryDetail,
-  PublicCategorySummary,
-} from "@/types/public-category";
+const categorySummariesSchema = z.array(z.object({
+  id: z.string().min(1),
+  name: z.string(),
+  slug: z.string().min(1),
+  recipe_count: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+}).strict());
 
-
-type CategoryRow = {
-  id: string;
-
-  name: string;
-
-  slug: string;
-};
-
-
-type RecipeCategoryRow = {
-  recipe_id: string;
-
-  category_id: string;
-};
-
-
-export async function getPublicCategories(): Promise<
-  PublicCategorySummary[]
-> {
-  const supabase =
-    await createClient();
-
-
-  const {
-    data:
-      categoriesData,
-
-    error:
-      categoriesError,
-  } =
-    await supabase
-      .from(
-        "categories",
-      )
-      .select(
-        `
-          id,
-          name,
-          slug
-        `,
-      )
-      .order(
-        "name",
-        {
-          ascending:
-            true,
-        },
-      );
-
-
-  if (
-    categoriesError
-  ) {
-    console.error(
-      "GET PUBLIC CATEGORIES ERROR:",
-      categoriesError,
-    );
-
-
-    throw new Error(
-      "No se pudieron cargar las categorías.",
-    );
+export async function getPublicCategories(): Promise<PublicCategorySummary[]> {
+  let payload: unknown;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("get_public_category_summaries");
+    if (error) throw new Error("Category summaries RPC failed");
+    payload = data;
+  } catch {
+    console.error("PUBLIC CATEGORY SUMMARIES RPC ERROR");
+    throw new Error("No se pudieron cargar las categorías.");
   }
 
-
-  const categories =
-    (
-      categoriesData ??
-      []
-    ) as CategoryRow[];
-
-
-  if (
-    categories.length ===
-    0
-  ) {
-    return [];
+  const parsed = categorySummariesSchema.safeParse(payload);
+  if (!parsed.success || new Set(parsed.data.map(row => row.id)).size !== parsed.data.length) {
+    throw new Error("La respuesta de categorías no es válida.");
   }
-
-
-  const publishedRecipes =
-    await getPublishedRecipes();
-
-
-  if (
-    publishedRecipes.length ===
-    0
-  ) {
-    return categories.map(
-      (
-        category,
-      ) => ({
-        id:
-          category.id,
-
-        name:
-          category.name,
-
-        slug:
-          category.slug,
-
-        recipeCount:
-          0,
-      }),
-    );
-  }
-
-
-  const publishedRecipeIds =
-    publishedRecipes.map(
-      (
-        recipe,
-      ) =>
-        recipe.id,
-    );
-
-
-  const {
-    data:
-      relationsData,
-
-    error:
-      relationsError,
-  } =
-    await supabase
-      .from(
-        "recipe_categories",
-      )
-      .select(
-        `
-          recipe_id,
-          category_id
-        `,
-      )
-      .in(
-        "recipe_id",
-        publishedRecipeIds,
-      );
-
-
-  if (
-    relationsError
-  ) {
-    console.error(
-      "GET PUBLIC CATEGORY RELATIONS ERROR:",
-      relationsError,
-    );
-
-
-    throw new Error(
-      "No se pudieron cargar las relaciones de categorías.",
-    );
-  }
-
-
-  const relations =
-    (
-      relationsData ??
-      []
-    ) as RecipeCategoryRow[];
-
-
-  const counts =
-    new Map<
-      string,
-      number
-    >();
-
-
-  relations.forEach(
-    (
-      relation,
-    ) => {
-      const currentCount =
-        counts.get(
-          relation.category_id,
-        ) ??
-        0;
-
-
-      counts.set(
-        relation.category_id,
-        currentCount +
-          1,
-      );
-    },
-  );
-
-
-  return categories.map(
-    (
-      category,
-    ) => ({
-      id:
-        category.id,
-
-      name:
-        category.name,
-
-      slug:
-        category.slug,
-
-      recipeCount:
-        counts.get(
-          category.id,
-        ) ??
-        0,
-    }),
-  );
+  return parsed.data.map(row => ({
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    recipeCount: row.recipe_count,
+  }));
 }
 
-
-export async function getPublicCategoryBySlug(
+async function loadPublicCategoryBySlug(
   slug: string,
 ): Promise<
   PublicCategoryDetail | null
@@ -327,3 +137,6 @@ export async function getPublicCategoryBySlug(
       result.total,
   };
 }
+
+// React request-scoped memoization: shared by metadata and page rendering.
+export const getPublicCategoryBySlug = cache(loadPublicCategoryBySlug);

@@ -40,7 +40,7 @@ const MAX_FILTER_LENGTH = 160;
    RPC RESPONSE CONTRACT
 ========================================================= */
 
-const recipeRowSchema = z.object({
+export const recipeRowSchema = z.object({
   id: z.string().min(1),
 
   title: z.string(),
@@ -157,7 +157,7 @@ function validatePagination({
    MAP PROTECTED RECIPE CARD
 ========================================================= */
 
-function mapRecipe(
+export function mapRecipe(
   row: RecipeSearchRow,
 ): PublicRecipeListItem {
   return {

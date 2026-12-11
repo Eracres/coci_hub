@@ -31,87 +31,21 @@ import {
 } from "@/services/categories/public-category-service";
 
 import {
-  getPublishedRecipes,
-} from "@/services/recipes/public-recipe-service";
+  getPublicHomeRecipeSelection,
+} from "@/services/recipes/public-home-recipe-service";
 
 
 export default async function HomePage() {
-  const [
-    recipes,
-    categories,
-  ] =
-    await Promise.all([
-      getPublishedRecipes(),
-      getPublicCategories(),
-    ]);
+  const [selection, categories] = await Promise.all([
+    getPublicHomeRecipeSelection(),
+    getPublicCategories(),
+  ]);
 
-
-  const featuredRecipes =
-    recipes
-      .filter(
-        (
-          recipe,
-        ) =>
-          recipe.featured,
-      )
-      .slice(
-        0,
-        3,
-      );
-
-
-  const featuredRecipeIds =
-    new Set(
-      featuredRecipes.map(
-        (
-          recipe,
-        ) =>
-          recipe.id,
-      ),
-    );
-
-
-  const latestRecipes =
-    recipes
-      .filter(
-        (
-          recipe,
-        ) =>
-          !featuredRecipeIds.has(
-            recipe.id,
-          ),
-      )
-      .sort(
-        (
-          first,
-          second,
-        ) => {
-          const firstDate =
-            first.publishedAt
-              ? new Date(
-                  first.publishedAt,
-                ).getTime()
-              : 0;
-
-
-          const secondDate =
-            second.publishedAt
-              ? new Date(
-                  second.publishedAt,
-                ).getTime()
-              : 0;
-
-
-          return (
-            secondDate -
-            firstDate
-          );
-        },
-      )
-      .slice(
-        0,
-        3,
-      );
+  const {
+    featured: featuredRecipes,
+    latest: latestRecipes,
+    total: publishedRecipeCount,
+  } = selection;
 
 
   const activeCategories =
@@ -132,7 +66,7 @@ export default async function HomePage() {
 
 
   const hasRecipes =
-    recipes.length >
+    publishedRecipeCount >
     0;
 
 
@@ -330,12 +264,12 @@ export default async function HomePage() {
               <div className="text-left">
                 <p className="font-serif text-2xl font-bold text-foreground">
                   {
-                    recipes.length
+                    publishedRecipeCount
                   }
                 </p>
 
                 <p className="text-xs text-muted-foreground">
-                  {recipes.length ===
+                  {publishedRecipeCount ===
                   1
                     ? "receta publicada"
                     : "recetas publicadas"}

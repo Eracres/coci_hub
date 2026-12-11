@@ -2354,7 +2354,7 @@ export function IngredientsForm({
         <div className="border-b border-border px-6 py-6 text-center">
 
           <Image
-            src="/brand/cocihub-mark-outline.png"
+            src="/brand/cocihub-mark-outline.webp"
             alt=""
             width={72}
             height={72}

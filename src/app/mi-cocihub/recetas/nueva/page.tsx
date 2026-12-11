@@ -178,7 +178,7 @@ export default async function NewRecipePage() {
           <div className="flex items-center gap-4">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-brand/15 bg-surface shadow-sm">
               <Image
-                src="/brand/cocihub-mark-outline.png"
+                src="/brand/cocihub-mark-outline.webp"
                 alt=""
                 width={34}
                 height={34}

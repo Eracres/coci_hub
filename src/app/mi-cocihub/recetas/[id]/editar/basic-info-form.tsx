@@ -850,7 +850,7 @@ export function BasicInfoForm({
       <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm xl:sticky xl:top-6">
         <div className="border-b border-border px-6 py-6 text-center">
           <Image
-            src="/brand/cocihub-mark-outline.png"
+            src="/brand/cocihub-mark-outline.webp"
             alt=""
             width={72}
             height={72}

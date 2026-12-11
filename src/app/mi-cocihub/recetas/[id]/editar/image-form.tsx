@@ -1,5 +1,8 @@
 "use client";
 
+import { prepareUserPhoto } from "@/lib/images/user-photo-preparation";
+
+
 import {
   Accessibility,
   AlertTriangle,
@@ -576,10 +579,12 @@ export function ImageForm({
 
     setIsReading(true);
 
-    const objectUrl =
-      URL.createObjectURL(file);
+    let objectUrl: string | null = null;
 
     try {
+      file = await prepareUserPhoto(file, "recipe");
+      if (version !== selectionVersion.current) return;
+      objectUrl = URL.createObjectURL(file);
       const dimensions =
         await readImageDimensions(objectUrl);
 
@@ -623,7 +628,7 @@ export function ImageForm({
       });
 
     } catch {
-      URL.revokeObjectURL(objectUrl);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
 
       if (
         version === selectionVersion.current

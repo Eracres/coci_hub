@@ -2,6 +2,9 @@
 
 "use client";
 
+import { prepareUserPhoto } from "@/lib/images/user-photo-preparation";
+
+
 import {
   useRef,
   useState,
@@ -126,13 +129,21 @@ function validateSelectedFiles(
 
   if (
     files.some(
-      file => file.size > MAX_IMAGE_SIZE,
+      file => file.size <= 0 || file.size > MAX_IMAGE_SIZE,
     )
   ) {
     return "Cada foto puede ocupar como máximo 5 MB.";
   }
 
   return null;
+}
+
+async function prepareCommentPhotos(images: SelectedCommentImage[]): Promise<SelectedCommentImage[]> {
+  const prepared: SelectedCommentImage[] = [];
+  for (const image of images) {
+    prepared.push({ ...image, file: await prepareUserPhoto(image.file, "comment") });
+  }
+  return prepared;
 }
 
 function createSelectedImages(
@@ -669,11 +680,19 @@ export function RecipeCommentsPanel({
           return;
         }
 
+        let preparedImages: SelectedCommentImage[];
+        try {
+          preparedImages = await prepareCommentPhotos(selectedImages);
+        } catch {
+          setMessage({ type: "error", text: "No se pudo preparar una fotografía. Comprueba los archivos seleccionados." });
+          return;
+        }
+
         const reservation =
           await reserveRecipeCommentPublicationAction(
             recipeId,
             newComment,
-            selectedImages.map(
+            preparedImages.map(
               image => image.file.type,
             ),
           );
@@ -682,7 +701,7 @@ export function RecipeCommentsPanel({
           !reservation.success ||
           !reservation.commentId ||
           !reservation.paths ||
-          reservation.paths.length !== selectedImages.length
+          reservation.paths.length !== preparedImages.length
         ) {
           setMessage({
             type: "error",
@@ -694,8 +713,8 @@ export function RecipeCommentsPanel({
 
         const supabase = createClient();
 
-        for (let i = 0; i < selectedImages.length; i++) {
-          const file = selectedImages[i].file;
+        for (let i = 0; i < preparedImages.length; i++) {
+          const file = preparedImages[i].file;
 
           const { error } = await supabase.storage
             .from(COMMENT_IMAGES_BUCKET)
@@ -839,9 +858,17 @@ export function RecipeCommentsPanel({
 
     startTransition(async () => {
       try {
+        let preparedImages: SelectedCommentImage[];
+        try {
+          preparedImages = await prepareCommentPhotos(editingSelectedImages);
+        } catch {
+          setMessage({ type: "error", text: "No se pudo preparar una fotografía. Comprueba los archivos seleccionados." });
+          return;
+        }
+
         const uploadedPaths = await uploadCommentImages(
           comment.id,
-          editingSelectedImages,
+          preparedImages,
           expectedPaths,
           removedPaths,
         );

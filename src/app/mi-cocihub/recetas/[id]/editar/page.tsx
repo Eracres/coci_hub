@@ -646,7 +646,7 @@ export default async function EditMyRecipePage({
             <span className="flex size-24 shrink-0 items-center justify-center rounded-[1.6rem] border border-brand/15 bg-brand/[0.04] shadow-sm">
 
               <Image
-                src="/brand/cocihub-mark-outline.png"
+                src="/brand/cocihub-mark-outline.webp"
                 alt=""
                 width={68}
                 height={68}

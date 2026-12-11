@@ -97,6 +97,8 @@ export function RecipeCard({
         <div className="relative aspect-[16/10] overflow-hidden bg-page-muted">
           {recipe.imageUrl ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={
                 recipe.imageUrl
               }

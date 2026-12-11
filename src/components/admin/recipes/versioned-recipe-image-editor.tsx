@@ -1,5 +1,8 @@
 "use client";
 
+import { prepareUserPhoto } from "@/lib/images/user-photo-preparation";
+
+
 import {
   useEffect,
   useRef,
@@ -385,10 +388,12 @@ export function VersionedRecipeImageEditor({
     operationLock.current = true;
     setBusy("reading");
 
-    const objectUrl =
-      URL.createObjectURL(file);
+    let objectUrl: string | null = null;
 
     try {
+      file = await prepareUserPhoto(file, "recipe");
+      if (!mounted.current) return;
+      objectUrl = URL.createObjectURL(file);
       const dimensions =
         await readDimensions(objectUrl);
 
@@ -412,7 +417,7 @@ export function VersionedRecipeImageEditor({
         ...dimensions,
       });
     } catch {
-      URL.revokeObjectURL(objectUrl);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
 
       if (mounted.current) {
         setFeedback({

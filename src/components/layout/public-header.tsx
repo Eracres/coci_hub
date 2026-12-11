@@ -454,7 +454,7 @@ export async function PublicHeader() {
         >
           <span className="relative flex size-12 items-center justify-center">
             <Image
-              src="/brand/cocihub-mark.png"
+              src="/brand/cocihub-mark.webp"
               alt=""
               width={
                 48

@@ -866,6 +866,8 @@ export default async function CategoryPage({
                 >
                   {featuredRecipe.imageUrl ? (
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={
                         featuredRecipe.imageUrl
                       }

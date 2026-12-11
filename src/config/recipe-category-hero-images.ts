@@ -37,7 +37,7 @@ const CATEGORY_HERO_IMAGES:
   > = {
     "cocina-mexicana": {
       src:
-        "/category-heroes/cocina-mexicana.png",
+        "/category-heroes/cocina-mexicana.webp",
 
       alt:
         "Ilustración al óleo de un molcajete con guacamole, chile y lima sobre un textil mexicano.",

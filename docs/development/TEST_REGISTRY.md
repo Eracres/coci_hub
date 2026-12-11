@@ -1276,3 +1276,63 @@ as incident evidence, not marked wholly successful.
 Final credited register: 842/842.
 
 <!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->
+
+
+## Phase 15 interim consolidation — 2026-12-11
+
+This dated section supersedes earlier current-status and next-action statements, without rewriting historical evidence. Technical baseline: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f` (`feat/recipe-interactions`). Scope fixed at 16 main tasks; 11 consolidated (68.75%), with documented acceptance limitations. TEST only; production deployment not authorized.
+
+Official accredited total remains **842/842**. This interim update registers new evidence separately, not as additional credited totals. Historical identifiers and coverage are incomplete; reconcile distinct cases before awarding credit, do not add repeat regression counts or duplicate SQL/HTTP/browser variants automatically.
+
+| Evidence group | Reported outcome | Credit treatment |
+|---|---|---|
+| 15.08 quality/security regression | 304/304 JS; extended TS, lint, build PASS | replay, no additional credit |
+| AI diagnostic tests | 8/8 mocked provider cases | candidate, pending deduplication |
+| 15.09 search logical contract | 59/59 (31 actual, 28 synthetic; 1600 synthetic rows) | pending reconciliation |
+| Search SQL and HTTP | 39/39 SQL; 38/38 anonymous HTTP; 19 integrity checks | overlap with contract; no automatic addition |
+| SEARCH-A01..12 | 12 new JS; suite 316/316 | candidate |
+| Search manual acceptance | 9/9 operator-reported | manual evidence |
+| 15.10 NEXT-S01..18 | 18/18 transactional SQL; real PostgREST acceptance retained | candidate; avoid duplicate credit |
+| NEXT-A01..12 | 12 new JS; suite 328/328 | candidate |
+| Next HTTP performance | 21/21 observations; 7/7 route budgets | descriptive sequential sample |
+| Next manual | 7/7 final operator-reported; reader recovery PASS | manual/operational evidence |
+| 15.11 initial delivery | 6/6 public image GET, 3/3 negative checks | evidence, overlap review |
+| Static conversions | 12 conversions; dimensions/alpha presence retained; visual 8/8 operator-reported | evidence |
+| Sharp user images | 15 conversions, 2 real public + 1 synthetic | experimental evidence |
+| Firefox prototype | 39/39, 6 samples, 12 conversions; no upload | operator report, distinctness pending |
+| IMG-A01..14 | 14 new policy/contract checks; suite 342/342 | candidate |
+| User/admin/comment functional acceptance | 13/13 operator-reported | manual evidence |
+| Storage audit | read-only checks PASS; coverage INCOMPLETE, exit 2 retained | not full acceptance |
+
+Storage details: one finalized recipe reservation, two consumed comment edit reservations, two retired comment binaries checked, anonymous authorization rejects checked private/retired paths. Both original public image hashes unchanged; third public image additional (80415 bytes, JPEG 956x538). Independent user/admin attribution and authenticated delivery remain unresolved. No browser-wide waterfall, other browser compatibility, concurrency or real large catalogue tests demonstrated.
+
+Evidence paths (operator-supplied; temporary files not guaranteed durable):
+
+- /tmp/cocihub-phase15-recovery-HCrsYj/report.txt
+- /tmp/cocihub-phase15-security-checkpoint-YRy6CU/report.txt
+- /tmp/cocihub-phase15-quality-checkpoint-3VKs4B/report.txt
+- /tmp/cocihub-phase15-postgres-inventory-5KBphJ/report.txt
+- /tmp/cocihub-phase15-postgres-analysis-Ya8FmT/report.txt
+- /tmp/cocihub-phase15-search-contract-1EmpWZ/report.txt
+- /tmp/cocihub-phase15-search-rpc-xmyqCN/report.txt
+- /tmp/cocihub-phase15-search-deploy-oZoDgZ/report.txt (exit 1 whitespace guard; HTTP accepted separately)
+- /tmp/cocihub-phase15-search-integration-LoSCr1/report.txt
+- /tmp/cocihub-phase15-next-performance-Rpoi4a/report.txt
+- /tmp/cocihub-phase15-next-backend-vxThai/report.txt
+- /tmp/cocihub-phase15-next-deploy-WT4or5/report.txt
+- /tmp/cocihub-phase15-next-resume-I8V4LV/report.txt
+- /tmp/cocihub-image-reader-aiSu4A/report.txt
+- /tmp/cocihub-phase15-next-final-checkpoint-SMYsVP/report.txt
+- /tmp/cocihub-phase15-image-baseline-LoQBaF/report.txt
+- /tmp/cocihub-phase15-image-preview-Q8YAad/report.txt
+- /tmp/cocihub-phase15-image-integration-dHG3ho/report.txt
+- /tmp/cocihub-phase15-user-images-JYJnYK/report.txt
+- /tmp/cocihub-phase15-browser-images-YvDz0J/report.txt
+- /tmp/cocihub-browser-repair-FuzCCo/report.txt; Firefox report 2026-12-11T17:16:26.394Z
+- /tmp/cocihub-phase15-user-image-integration-HEweRV/report.txt
+- /tmp/cocihub-phase15-image-storage-IpNzDW/report.txt (exit 2)
+- /tmp/cocihub-phase15-image-checkpoint-hDCmDj/report.txt (exit 0)
+
+Latest evidence SHA-256: user integration manifest 06676be7a6b8c18d91d5c8f8f76f9e52d8fcd696730ccedb0d385d9a2e94e080; JS ad2ae376bdfff38b76d529b70e94182dcc53eb54e8789cedb175d55620010efb; storage snapshot 103cf417d541b840df485a03b231ecb4cad2c86b14026ba2c3b72879e1147024; binary evidence 297aa902e07c4b1dc483458c65d141eacf25f2ed41343e572fec2a0ba339b6be; coverage 2a71ad819c39626ac79268baa7fbe217ddf217f9cafbf2124ae67542533ae244. Hashes transcribed from operator reports, not recomputed in this documentary update.
+
+<!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->

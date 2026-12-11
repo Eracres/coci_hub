@@ -1078,3 +1078,25 @@ Verify the documentary SHA after the push.
 Production deployment remains unauthorized.
 
 <!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->
+
+
+## Phase 15 interim consolidation — 2026-12-11
+
+This dated section supersedes earlier current-status and next-action statements, without rewriting historical evidence. Technical baseline: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f` (`feat/recipe-interactions`). Scope fixed at 16 main tasks; 11 consolidated (68.75%), with documented acceptance limitations. TEST only; production deployment not authorized.
+
+### TD-048 — Phase 15 bounded technical review
+Keep 16 tasks; consolidate confirmed defects, no blanket refactors, no speculative indexes. Historical register gaps remain explicit. Dependency remediation without forced audit upgrades; retain security and release gates.
+
+### TD-049 — Public data access and rendering
+Bounded search RPC (page 1–100, offset, exact total, Spanish normalization, stable ordering); public Home max 3 featured + 3 disjoint latest, category counts including zero, related max 24 and public seed only. SECURITY INVOKER, empty search_path, explicit anon/auth grants. Preserve RLS and session validation. React request-local cache, no shared cache of protected/user-specific data. Keep existing indexes absent proven bottleneck. ICU collation pg-delta warning unresolved; Docker catalog-cache warning nonblocking in observed deployment. No forced infrastructure changes.
+
+### TD-050 — Image delivery and preparation
+Keep PNG masters and SVG masks; active outline/mark lossless WebP, Mexican artwork WebP Q85. Preserve protected reader, authorization before/after download, private no-store, path reservations, revision checks and cleanup safeguards. Do not blanket-enable Next optimizer for private URLs. Lazy load selected cards; preserve hero priority. Shared browser preparation targets 1600/Q85 recipes and 1200/Q82 comments, preserve original when smaller, avoid enlargement, preserve animated files, reject invalid inputs; 40 MP post-decode limit does not eliminate decoding memory risk. Prepare final MIME/content before reservation. No existing Storage recompression; avatar/hero and AI import unchanged. Targets are optimization, not new Storage limits. Prototype results not full browser or upload certification.
+
+### TD-051 — Portable development and documentary checkpoints
+Linux Mint replaces Codespaces for current work; restore existing TEST reader credentials without reset, never disclose secrets; local environment ignored and mode 600. Long scripts delivered as actual downloadable .sh files with private report and exit code, open report in VS Code even on failure. Group compatible operations; verify exact source baselines and manifests, never blindly retry persistent actions. Maintain all five living documents at each consolidated task, with documentation-only commit when needed. Preserve original evidence and incomplete acceptance statuses; no credit inflation. Technical SHA distinct from documentary SHA.
+
+### TD-052 — 15.11 qualified closure
+Accepted consolidation of 18 files with manual 13/13 and automated 342/342; Storage read-only checks pass but coverage incomplete (exit 2). Defer independent user/admin upload attribution, authenticated/private delivery, browser waterfall and compatibility to 15.15. No production access or worker activation. No new main task.
+
+<!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->

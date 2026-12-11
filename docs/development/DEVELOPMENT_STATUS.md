@@ -1071,3 +1071,29 @@ Keep previously documented release requirements.
 Do not start a new audit merely to repeat validated work.
 
 <!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->
+
+
+## Phase 15 interim consolidation — 2026-12-11
+
+This dated section supersedes earlier current-status and next-action statements, without rewriting historical evidence. Technical baseline: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f` (`feat/recipe-interactions`). Scope fixed at 16 main tasks; 11 consolidated (68.75%), with documented acceptance limitations. TEST only; production deployment not authorized.
+
+Current technical environment: Linux Mint VM, local repository `$HOME/Escritorio/coci_hub`, branch `feat/recipe-interactions`; Node 24.21.0/npm 11.19.0 (reported). Next 16.5.1, React 19.2.4, TypeScript 5.9.3, Tailwind 4.3.3, Supabase JS 2.112.2, Zod 4.6.6, ESLint 9.39.5, RHF 7.87.0, local Supabase CLI 2.113.0. TEST project vvceibaxtpljppibrwyk; 141 migrations. No dependency or migration change in 15.11.
+
+Latest regression 342/342 JavaScript, extended TypeScript PASS, ESLint PASS, build PASS (33/33 previously verified). Official historical credit 842/842 retained, new credits pending deduplicated reconciliation. Image static and client-side preparation consolidated in 18 files, 170 insertions/20 deletions; original PNG retained. Storage inspection passed with incomplete coverage, not full acceptance. Both original public images unchanged; third additional. No production access.
+
+Latest technical checkpoints (verified Git history):
+
+- 65f5789469e64f86f64d70220d36d609150b026a — dependency remediation.
+- fd06180480e688edf10015e5bd9afe029529ffb4 — legacy removal.
+- b9e35dc3fd2176fd1ad3b77054a71ca465a49644 — quality/accessibility.
+- 1c1e1a0233a18c78697116d3541edef5c42404a3 — generated AGENTS instructions.
+- c3219821437d5ef6c023be1b886b3b9dfe42b73c — AI diagnostic privacy.
+- a86a3aff1090f2f68ce0d4799bdccb0bed4d79bb — search RPC.
+- 4d0b4d06de20ab0382c007c4b3342851bb8740c8 — search integration.
+- 0e7a0256fb08a044ca97da2b9095a705256bb495 — public performance RPCs.
+- fdc1ee4c6019b18b2c097222155ca65cc5362c29 — Next performance integration.
+- b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f — image optimization.
+
+Next task 15.12 (accessibility and responsive foundations), then 15.13 visual inventory, 15.14 restricted asset review, 15.15 regression, 15.16 final documentation/handoff. No aesthetic redesign until technical handoff. Terminal 3 HTTP cleanup scheduler remains stopped pending TEST worker credential verification after migration; do not infer current runtime status from Audit 14 records.
+
+<!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->

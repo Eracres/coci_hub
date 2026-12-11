@@ -2371,3 +2371,21 @@ and their runtime tests are complete.
 <!-- PHASE-H-VALIDATED: 2026-12-03 -->
 
 <!-- PHASE-I-CHECKPOINT: 2026-12-03 -->
+
+
+## Phase 15 interim consolidation — 2026-12-11
+
+This dated section supersedes earlier current-status and next-action statements, without rewriting historical evidence. Technical baseline: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f` (`feat/recipe-interactions`). Scope fixed at 16 main tasks; 11 consolidated (68.75%), with documented acceptance limitations. TEST only; production deployment not authorized.
+
+### Resume point (supersedes prior handovers)
+Technical HEAD: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f`, parent `fdc1ee4c6019b18b2c097222155ca65cc5362c29`. Latest technical report /tmp/cocihub-phase15-image-checkpoint-hDCmDj/report.txt, exit 0. Documentary commit follows this technical baseline; verify actual remote SHA and fast-forward local branch before editing. Do not embed its own unknown SHA here.
+
+Repository Eracres/coci_hub; branch feat/recipe-interactions; Linux Mint VM path `$HOME/Escritorio/coci_hub`. TEST vvceibaxtpljppibrwyk, 141 migrations, production unauthorized. Terminal 1 local Next on 127.0.0.1:3100 as needed, terminal 2 maintenance, terminal 3 cleanup scheduler stopped pending credential verification. Check port ownership before starting temporary server. No secret values in reports or Git; no password reset needed for recovered reader.
+
+Phase 15.01–15.11 consolidated (11/16, 68.75%). Latest JS 342/342, TS/lint/build PASS, official credits 842/842 pending deduplicated reconciliation. 15.11 Storage coverage incomplete despite read-only PASS; retain exit 2 and follow-ups as described in TEST_REGISTRY and TD-052. Historical AUD register incomplete; do not invent entries. Previous pg-delta collation and Docker cache warnings retained. No production interventions or release approval.
+
+Next: **15.12 accessibility and responsive foundations**. Inventory actual semantic/keyboard/focus/contrast/responsive defects, group confirmed corrections, validate with automated and manual evidence; do not redesign aesthetics. Then 15.13 visual component/style/resource inventory; 15.14 restricted graphical access to production assets only with explicit authorization; 15.15 general regression including documented follow-ups; 15.16 final documentation and design handoff. Keep fixed scope.
+
+At every task closure: technical checkpoint, update all five living docs with evidence and limitations, documentary checkpoint, verify remote and local sync. Do not repeat already validated tests without technical reason. Long scripts as downloadable files; report even on failure. Stop after this documentary synchronization for the day.
+
+<!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->

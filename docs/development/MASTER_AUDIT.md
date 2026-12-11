@@ -965,3 +965,26 @@ The next development block begins only after documentary
 closure has been confirmed.
 
 <!-- AUDIT-14-CONSOLIDATION: 2026-12-08 -->
+
+
+## Phase 15 interim consolidation — 2026-12-11
+
+This dated section supersedes earlier current-status and next-action statements, without rewriting historical evidence. Technical baseline: `b6f58c1a8e9f8d117e7e10c85ee2c7ba9bc8e42f` (`feat/recipe-interactions`). Scope fixed at 16 main tasks; 11 consolidated (68.75%), with documented acceptance limitations. TEST only; production deployment not authorized.
+
+| Task | Consolidated findings and disposition |
+|---|---|
+| 15.01 Historical recovery | 224 commits, 139 migrations, 26 JS and 9 SQL test files inventoried; 16 literal AUD identifiers expanded to 17. Original register not fully recovered. |
+| 15.02 Reconciliation | Preserve 842 historical credits; distinguish recovered evidence, gaps and repeat checks. |
+| 15.03 Classification | Fixed 16-task scope; no invented historical defects or new main tasks. |
+| 15.04 Architecture | 245 source files, 244 TS, 46 client modules, 33 server actions, 15 server-only modules; 365 dependency edges; no direct cycle or invalid client-to-server-only edge detected by static analysis. |
+| 15.05 Duplication/legacy | 15 unused candidates, 8 retained for reuse, 7 removed in 15.08; 51 duplicate block pairs not automatically defects. |
+| 15.06 TS/ESLint | Initial TS pass, ESLint 0 errors/15 warnings; extended TS 3 unused findings; quality corrections in 15.08. |
+| 15.07 Dependencies/configuration | Initial npm audit 17 affected, production 7; remediation in 15.08. |
+| 15.08 Confirmed defects | Next and eslint-config-next 16.5.1; dependency audits zero at validation; seven legacy files removed; RHF, autocomplete ARIA, unused symbols and lint corrected; AI logs sanitized. Final extended TS, lint zero warnings, build 33/33. |
+| 15.09 PostgreSQL/search | 44 tables, 123 valid ready indexes, 149 functions, 122 policies at baseline; 10 plans reviewed, no proven index bottleneck; retain indexes. Bounded public search RPC and pagination integrated; exact totals, filters, ordering and public-only results. 140 migrations. |
+| 15.10 Next performance | Bounded Home, category counts and related recipe RPCs plus request-local category cache. 141 migrations. 21 sequential observations: 105 to 75 TEST requests (-28.57%); home 398.9 to 166.3 ms median, category list 346.3 to 152.3, detail 398.7 to 206.4, recipe detail 758.1 to 694.4. Recipe list and autocomplete did not improve in measured latency. Reader credentials restored after migration; no password reset. |
+| 15.11 Images | Three WebP assets, original PNG retained; lazy loading selected cards; shared client preparation for recipe and comment uploads before reservation. Static HTTP Mexican artwork 3037123 to 380382 bytes; optimized mark 1646 to 1182, outline 4592 to 3182. Firefox prototype 39/39; visual 8/8 and functional 13/13 operator-reported. Storage read-only checks PASS, coverage INCOMPLETE (exit 2): one finalized recipe reservation, two consumed comment edit reservations, both baseline public hashes retained, additional third public image. Consolidated with limitations. |
+
+Remaining 15.12 accessibility/responsive; 15.13 visual inventory; 15.14 restricted graphical production asset review; 15.15 regression; 15.16 documentation/handoff. No production access until explicitly authorized within the restricted scope. No concurrent load or large real catalogue acceptance; authenticated/private image delivery, independent user/admin upload attribution, browser waterfall and other browser compatibility remain 15.15 follow-ups. Historical defect register remains incomplete. Earlier release gates retained, including generic dynamic log sites, environment assertions, pg-delta collation warning and Docker catalog-cache warning.
+
+<!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->

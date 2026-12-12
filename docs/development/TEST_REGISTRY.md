@@ -1376,3 +1376,14 @@ Visual inventory and classification both exit 0; no new accredited tests. Invent
 Evidence: `/tmp/cocihub-phase15-visual-v7JOKK/report.txt`; `/tmp/cocihub-phase15-visual-classification-5my9l0/report.txt`. Inventory SHA-256 `061ef1f44c78951d4deff2dba084bff38b94757374323af74d2a6a5f6f819ed9`; dossier SHA-256 `1bf88fd8129ffd74b97d71a02ef46fbd914d31d7aa9b10b9ad694b317258857c`. Favicon SHA-256 `2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932`. Temporary reports may not persist.
 
 <!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.14 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Baseline: `dcc75c80b819295a54e8558e0a88d69b203b6f89`. 14/16 tasks (87.5%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+15.14 evidence (no new accredited credits): operator SQL inventory of published recipe images; download report 2026-12-12 10:18:36Z verified ten original bytes and JPEG decodes but exit 1 during local directory promotion; not counted as a clean run. Resume 10:22:10Z exit 0 verified pre-existing target and two staging copies; zero network requests. Offline review 10:26:13Z exit 0 verified original hashes before/after, dimensions and orientation, no detected EXIF/IPTC/XMP on ten originals and ten previews, four layouts per image. Ten Firefox gallery screenshots reviewed in conversation; no full-resolution quality or exhaustive privacy certification.
+
+Evidence paths: `/tmp/cocihub-phase15-production-photos-C6IPHw/report.txt`; `/tmp/cocihub-phase15-photo-resume-T17R4B/report.txt`; `/tmp/cocihub-phase15-photo-review-9c9jtm/report.txt`. Library `~/CociHub-Design/production-reference` (private, outside Git). Inventory SHA-256 `dfda3a689f564e13800df75765d58f8d6fbab1bfacd7c905d46a5877fc664c40`; manifest SHA-256 `739a88b0c3e05e1131b6b1bb0223639b6ee7cb040ffae11abdea48e5598ab825`; visual-review JSON SHA-256 `85609e9b748265978e297420115a63c7df8040725266c5c050707ca7a00ba1ca`; HTML SHA-256 `4fbda05069d7511a33ab52a5f526dbbf7abf56aa30b3dd4a0b7974cd3493c805`. Temporary reports may not persist.
+
+<!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->

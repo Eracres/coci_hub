@@ -1008,3 +1008,12 @@ This section supersedes earlier current-status and next-action statements. Inven
 Static visual inventory: 109 TSX, 27 page files, one CSS, nine public assets, 4209 static and 137 unexpanded dynamic class groups. Classification PASS: favicon at src/app/favicon.ico; both masks and three optimized WebP references identified. Nine UI primitives: eight with no detected direct TSX importer; FormError imported by FormField. Not proof of dead code. Preserve original graphics and optimized delivery, review contrast and component reuse in design; no redesign or source changes. See VISUAL_INVENTORY.md.
 
 <!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.14 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Baseline: `dcc75c80b819295a54e8558e0a88d69b203b6f89`. 14/16 tasks (87.5%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+15.14 restricted graphical review: operator explicitly authorized read-only production recipe photo review. Dashboard showed four buckets; only recipe-images was in scope. Operator read-only SQL joined published recipes to existing objects: ten JPEGs, 1,570,293 bytes, legacy main.jpg/main.jpeg paths. All ten downloaded through exact public GET paths and independently hashed/decoded. Local target already valid after a non-overwriting move stopped; two verified staging copies retained. Offline gallery: ten WebP previews, four presentations each; ten screenshots reviewed in conversation. All originals suitable as private design references at preview scale, not a full-resolution quality certification. No TEST import or redistribution; rights unresolved. See CONTINUITY and TEST_REGISTRY for limits and evidence.
+
+<!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->

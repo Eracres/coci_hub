@@ -1117,3 +1117,12 @@ This section supersedes earlier current-status and next-action statements. Inven
 15.13 accepted as static inventory/classification only. 347/347 JS evidence carried forward from 15.12, not rerun. 842 accredited retained; 141 migrations unchanged. Dossier versioned alongside living documents. Remaining: 15.14 restricted graphical production asset review with explicit authorization; 15.15 regression; 15.16 consolidation and design handoff.
 
 <!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.14 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Baseline: `dcc75c80b819295a54e8558e0a88d69b203b6f89`. 14/16 tasks (87.5%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+15.14 accepted within read-only/local reference scope; 10/10 originals, 10/10 previews, 40 layouts, ten screenshots reviewed. No source changes; prior 347/347 JS evidence retained (not rerun); 842 accredited retained; 141 migrations unchanged. Local library outside Git. No production writes or TEST uploads. Next 15.15 regression and targeted checks, then 15.16 consolidation and design handoff.
+
+<!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->

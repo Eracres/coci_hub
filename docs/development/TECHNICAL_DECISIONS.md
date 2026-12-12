@@ -1122,3 +1122,12 @@ This section supersedes earlier current-status and next-action statements. Inven
 Visual handoff decision: preserve original PNG masters, optimized WebP delivery, SVG masks, favicon, accessibility and security contracts. Review literal colors, palette contrast, UI primitive adoption and icon conventions during design; no extraction or deletion based solely on static class repetition or absent direct imports. Static inventory is not runtime appearance or full accessibility certification. TD-053 local-only modifications remains binding.
 
 <!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.14 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Baseline: `dcc75c80b819295a54e8558e0a88d69b203b6f89`. 14/16 tasks (87.5%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+Restricted asset review decision: production recipe-images remains public in observed dashboard; TEST delivery is private/versioned. This difference is a future deployment gate, not permission to change production now. Exclude comments, avatars, personal hero images and nonpublished recipes. Keep ten original JPEGs in private local library, no Git image assets, no direct app connection to production, no automatic TEST duplication or redistribution. Verify reuse rights and authorize any later selective TEST import separately; absence of detected EXIF/IPTC/XMP is not proof of no private metadata. Preserve originals and evaluate non-destructive crops/focal points during design: 16:9 generally retains composition, 4:3 useful for soup and larger cards, 1:1 for detail/compact thumbnails. Suggestions, not final design. TD-053 local-only modifications remains binding.
+
+<!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->

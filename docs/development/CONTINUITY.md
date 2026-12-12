@@ -2389,3 +2389,16 @@ Next: **15.12 accessibility and responsive foundations**. Inventory actual seman
 At every task closure: technical checkpoint, update all five living docs with evidence and limitations, documentary checkpoint, verify remote and local sync. Do not repeat already validated tests without technical reason. Long scripts as downloadable files; report even on failure. Stop after this documentary synchronization for the day.
 
 <!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->
+
+
+## Phase 15.12 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Technical checkpoint: `52052dbf19762c4c86785870b646eac6310c552e`; parent `d325385418bc8c4cb4adf0211ff9913e5292535d`. Scope remains 16 main tasks; 12 consolidated (75%) subject to successful documentary commit and remote verification. TEST only; production not authorized.
+
+Resume with 15.13 visual inventory after local technical and documentary checkpoints are verified and pushed. Latest JS 347/347; initial browser 6/6 and final 12/12 operator-reported. Official credits 842/842, new candidates pending reconciliation. 15.12 qualified acceptance is not WCAG certification. Keep earlier 15.11 acceptance limitations and release gates.
+
+Linux Mint `$HOME/Escritorio/coci_hub`, branch `feat/recipe-interactions`, TEST vvceibaxtpljppibrwyk; Terminal 1 local Next when needed, Terminal 2 maintenance, Terminal 3 stopped pending worker credential verification. Nine empty Git objects and five truncated documents recovered; cause unknown. Check Git integrity if recurrence, preserve local changes.
+
+All future modifications including the five living docs, commits and pushes must be performed locally by the operator; GitHub connector read-only. Keep technical and documentary SHAs distinct; verify remote after local push. Do not embed the documentary commit's own unknown hash. Next: 15.13 inventory only, 15.14 restricted graphical access with explicit approval, 15.15 regression including contrast/assistive technology and previous image acceptance limits, 15.16 final handoff. No new main tasks.
+
+<!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->

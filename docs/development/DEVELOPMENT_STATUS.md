@@ -1097,3 +1097,14 @@ Latest technical checkpoints (verified Git history):
 Next task 15.12 (accessibility and responsive foundations), then 15.13 visual inventory, 15.14 restricted asset review, 15.15 regression, 15.16 final documentation/handoff. No aesthetic redesign until technical handoff. Terminal 3 HTTP cleanup scheduler remains stopped pending TEST worker credential verification after migration; do not infer current runtime status from Audit 14 records.
 
 <!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->
+
+
+## Phase 15.12 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Technical checkpoint: `52052dbf19762c4c86785870b646eac6310c552e`; parent `d325385418bc8c4cb4adf0211ff9913e5292535d`. Scope remains 16 main tasks; 12 consolidated (75%) subject to successful documentary commit and remote verification. TEST only; production not authorized.
+
+Current phase 15.12 accepted: five source files plus one new test file, 347/347 JS, extended TypeScript PASS, ESLint PASS, build PASS, operator browser baseline 6/6 and final acceptance 12/12. No dependency or migration change; 141 migrations retained. Official accredited total 842/842 retained pending distinct-case reconciliation. Previous image Storage coverage remains incomplete as recorded. Git recovery completed before inventory; cause of empty objects and truncated documents unresolved.
+
+Remaining main tasks: 15.13 visual inventory; 15.14 restricted graphical production asset review only after explicit authorization; 15.15 regression; 15.16 documentation and design handoff. No aesthetic redesign yet. Worker credentials still require verification; Terminal 3 remains stopped.
+
+<!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->

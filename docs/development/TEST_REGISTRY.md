@@ -1336,3 +1336,32 @@ Evidence paths (operator-supplied; temporary files not guaranteed durable):
 Latest evidence SHA-256: user integration manifest 06676be7a6b8c18d91d5c8f8f76f9e52d8fcd696730ccedb0d385d9a2e94e080; JS ad2ae376bdfff38b76d529b70e94182dcc53eb54e8789cedb175d55620010efb; storage snapshot 103cf417d541b840df485a03b231ecb4cad2c86b14026ba2c3b72879e1147024; binary evidence 297aa902e07c4b1dc483458c65d141eacf25f2ed41343e572fec2a0ba339b6be; coverage 2a71ad819c39626ac79268baa7fbe217ddf217f9cafbf2124ae67542533ae244. Hashes transcribed from operator reports, not recomputed in this documentary update.
 
 <!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->
+
+
+## Phase 15.12 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Technical checkpoint: `52052dbf19762c4c86785870b646eac6310c552e`; parent `d325385418bc8c4cb4adf0211ff9913e5292535d`. Scope remains 16 main tasks; 12 consolidated (75%) subject to successful documentary commit and remote verification. TEST only; production not authorized.
+
+Official accredited total remains **842/842**; no new credit automatically awarded. New A11Y-A01..05 are candidate distinct source-contract checks, pending registry reconciliation. 347/347 JS includes previous 342; do not credit regression replay.
+
+| Evidence | Outcome | Scope |
+|---|---|---|
+| Static inventory | 109 TSX, 668 observations | candidates, not tests or defects |
+| Initial Firefox diagnosis | 6/6 operator-reported | public/form focus, mobile menu/list 320 px, editor 390 px, admin 768 px |
+| A11Y-A01 | PASS | global opaque offset focus outline |
+| A11Y-A02 | PASS | 11 contextual AI field names |
+| A11Y-A03 | PASS | 9 label associations, instance IDs |
+| A11Y-A04 | PASS | comment edit name and file input tab stops |
+| A11Y-A05 | PASS | import file and tag search names |
+| Full JS regression | 347/347 | no duplicate credits |
+| Extended TS / ESLint / build | PASS | operator report |
+| Final Firefox acceptance | 12/12 operator-reported | Tab/Shift+Tab, AI labels/accessible names, selectors, comment edit, tag search and responsive baseline |
+
+Evidence paths (operator-supplied; temporary availability not guaranteed):
+- /tmp/cocihub-phase15-accessibility-2Ue14P/report.txt (inventory PASS only)
+- /tmp/cocihub-phase15-accessibility-corrections-QRAoWo/report.txt (exit 0)
+- /tmp/cocihub-git-all-XQkdqF/report.txt (exit 2, local changes preserved; subsequent restoration/inventory successful)
+
+SHA-256 verified at checkpoint: inventory 63e0c2364a3fae327dce140c94f33ee93e7859c1fc07225fa54dfcd0ccd25288; corrections manifest e89dea44784ddf42280893b817a4413bd4f3dae8fe945b36d8bc749206d1cbbc; JS 36454d04c082f63ab93260275c0105f742ce6ca86fde41d8cae55f54980920ea; TS e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; ESLint 25328ab20aa05f0e40f4b9ce306779619e51670cd66f3f7c0c890f54dd55bfe7; build 8df768784e32a0758820c6302ea4ec174542ffbbe50342e24a51d1f6ea55ec7d. Final browser results reported by operator, not automated end-to-end or assistive technology tests. Contrast and device coverage not certified.
+
+<!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->

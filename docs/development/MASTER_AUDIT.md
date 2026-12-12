@@ -988,3 +988,14 @@ This dated section supersedes earlier current-status and next-action statements,
 Remaining 15.12 accessibility/responsive; 15.13 visual inventory; 15.14 restricted graphical production asset review; 15.15 regression; 15.16 documentation/handoff. No production access until explicitly authorized within the restricted scope. No concurrent load or large real catalogue acceptance; authenticated/private image delivery, independent user/admin upload attribution, browser waterfall and other browser compatibility remain 15.15 follow-ups. Historical defect register remains incomplete. Earlier release gates retained, including generic dynamic log sites, environment assertions, pg-delta collation warning and Docker catalog-cache warning.
 
 <!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->
+
+
+## Phase 15.12 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Technical checkpoint: `52052dbf19762c4c86785870b646eac6310c552e`; parent `d325385418bc8c4cb4adf0211ff9913e5292535d`. Scope remains 16 main tasks; 12 consolidated (75%) subject to successful documentary commit and remote verification. TEST only; production not authorized.
+
+15.12 accessibility/responsive foundations: static inventory of 109 TSX files, 668 observations (366 structural, 302 review candidates: 138 reflow, 118 focus, 38 labels, 6 ARIA, 1 pointer/keyboard, 1 autofocus). Observations are not defect counts. Source review distinguished existing dynamic labels/native details behavior from missing accessible names. Operator baseline 6/6 in Firefox, including 320/390/768 px representative views. Five source files corrected: stronger opaque global focus outline, 11 contextual AI field names, 9 label/control associations with useId, comment editor name, three redundant file-input tab stops removed with explicit names, tag search name. No broad responsive redesign. Five source-contract checks added; JS 347/347, extended TS, lint and build PASS. Operator final 12/12. No full WCAG certification: palette contrast (including normal white text on brand orange), screen-reader operation, exhaustive device/browser coverage and effective focus across every route remain limitations for 15.15/design handoff.
+
+Operational incident: nine empty loose Git objects (commit, three trees, five blobs) and five truncated local documents recovered from verified donor/HEAD. Inventory subsequently passed clean-tree and remote baseline guards. Root cause unknown; monitor filesystem/VM if recurrence. No application defect established by this incident.
+
+<!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->

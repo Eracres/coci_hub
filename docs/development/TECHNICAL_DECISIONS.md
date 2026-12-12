@@ -1100,3 +1100,16 @@ Linux Mint replaces Codespaces for current work; restore existing TEST reader cr
 Accepted consolidation of 18 files with manual 13/13 and automated 342/342; Storage read-only checks pass but coverage incomplete (exit 2). Defer independent user/admin upload attribution, authenticated/private delivery, browser waterfall and compatibility to 15.15. No production access or worker activation. No new main task.
 
 <!-- PHASE-15-INTERIM-CONSOLIDATION: 2026-12-11 -->
+
+
+## Phase 15.12 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Technical checkpoint: `52052dbf19762c4c86785870b646eac6310c552e`; parent `d325385418bc8c4cb4adf0211ff9913e5292535d`. Scope remains 16 main tasks; 12 consolidated (75%) subject to successful documentary commit and remote verification. TEST only; production not authorized.
+
+### TD-053 — Local-only repository modifications
+Operator decision 2026-12-12: all code and living document modifications, commits and pushes are performed by the operator in local Linux Mint. GitHub connector read-only; no direct remote writes or commits. At each task closure prepare technical and documentary checkpoints locally, verify exact accepted files, then push without force and confirm remote equality. Preserve historical sections and explicit limitations. Git corruption incident recovered; if recurrence, inspect filesystem/VM before additional development. Never discard unknown local changes.
+
+### TD-054 — Bounded accessibility foundations
+WCAG 2.2 AA is a reference, not a certification. Review candidates before modifying; use shared focus indicator, native semantics, programmatic label associations and contextual names. Preserve existing layout when representative responsive checks pass. Avoid redundant tab stops on button-triggered file selectors. Full palette contrast, assistive technology and broader device/browser acceptance remain open. No aesthetic redesign in 15.12.
+
+<!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->

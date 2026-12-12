@@ -1107,6 +1107,8 @@ export function RecipeCommentsPanel({
               }
               onChange={handleSelectImages}
               className="sr-only"
+              tabIndex={-1}
+              aria-label="Adjuntar fotografías al comentario"
             />
 
             <button
@@ -1310,6 +1312,7 @@ export function RecipeCommentsPanel({
 
                         <textarea
                           ref={editingTextareaRef}
+                          aria-label="Editar comentario"
                           value={editingBody}
                           maxLength={2000}
                           disabled={isPending}
@@ -1525,6 +1528,8 @@ export function RecipeCommentsPanel({
                             }
                             onChange={handleSelectEditingImages}
                             className="sr-only"
+                            tabIndex={-1}
+                            aria-label="Adjuntar fotografías al comentario editado"
                           />
 
                           <button

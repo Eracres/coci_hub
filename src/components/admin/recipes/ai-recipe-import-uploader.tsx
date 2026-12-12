@@ -597,6 +597,8 @@ export function AiRecipeImportUploader() {
                 handleInputChange
               }
               className="sr-only"
+              tabIndex={-1}
+              aria-label="Seleccionar imagen para importar receta"
             />
           </div>
 

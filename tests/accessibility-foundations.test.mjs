@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+const read=p=>readFileSync(p,'utf8');
+const ai=()=>read('src/components/admin/recipes/ai-recipe-import-review.tsx');
+const comments=()=>read('src/components/recipes/recipe-comments-panel.tsx');
+test('A11Y-A01 global keyboard focus is opaque and offset',()=>{assert.match(read('src/app/globals.css'),/:focus-visible\s*\{\s*outline: 3px solid var\(--color-text-primary\);\s*outline-offset: 3px;/)});
+test('A11Y-A02 dynamic AI controls have contextual names',()=>{const s=ai();for(const n of ['Nombre del grupo','Cantidad del ingrediente','Unidad del ingrediente','Ingrediente','Notas: al gusto, picado','Título del paso','Minutos del paso','Instrucciones del paso','Consejo del paso','Alérgeno','Presencia del alérgeno'])assert.ok(s.includes('aria-label={`'+n),n)});
+test('A11Y-A03 visible AI labels are associated with unique instance ids',()=>{const s=ai();assert.match(s,/const fieldId = useId\(\)/);for(const n of ['recipe-type','categories','tags','source-type','source-title','source-author','source-page','source-url','source-notes']){assert.ok(s.includes('htmlFor={`${fieldId}-'+n+'`}'));assert.ok(s.includes('id={`${fieldId}-'+n+'`}'))}});
+test('A11Y-A04 comment edit and file controls are named without duplicate tab stops',()=>{const s=comments();assert.match(s,/ref=\{editingTextareaRef\}\s+aria-label="Editar comentario"/);for(const n of ['handleSelectImages','handleSelectEditingImages'])assert.match(s,new RegExp('onChange=\\{'+n+'\\}\\s+className="sr-only"\\s+tabIndex=\\{-1\\}\\s+aria-label="[^"]+"'))});
+test('A11Y-A05 import file and tag search have explicit names',()=>{assert.match(read('src/components/admin/recipes/ai-recipe-import-uploader.tsx'),/className="sr-only"\s+tabIndex=\{-1\}\s+aria-label="Seleccionar imagen para importar receta"/);assert.match(read('src/app/mi-cocihub/recetas/[id]/editar/classification-form.tsx'),/type="search"\s+aria-label="Buscar una etiqueta"\s+value=\{\s+tagSearch/)});

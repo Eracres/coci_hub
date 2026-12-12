@@ -126,7 +126,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(217 93 57 / 35%);
+  outline: 3px solid var(--color-text-primary);
   outline-offset: 3px;
 }
 

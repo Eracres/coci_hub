@@ -1806,6 +1806,7 @@ export function ClassificationForm({
 
                   <input
                     type="search"
+                    aria-label="Buscar una etiqueta"
                     value={
                       tagSearch
                     }

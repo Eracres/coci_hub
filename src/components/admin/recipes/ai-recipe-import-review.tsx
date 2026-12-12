@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import {
   Bot,
   CircleAlert,
@@ -149,6 +151,7 @@ export function AiRecipeImportReview({
   recipe,
   onChange,
 }: AiRecipeImportReviewProps) {
+  const fieldId = useId();
   function updateRecipe(
     changes:
       Partial<AiRecipeImport>,
@@ -1033,6 +1036,7 @@ export function AiRecipeImportReview({
                 >
                   <div className="flex gap-3">
                     <input
+                      aria-label={`Nombre del grupo ${groupIndex + 1} (opcional)`}
                       type="text"
                       value={
                         group.name ??
@@ -1092,6 +1096,7 @@ export function AiRecipeImportReview({
                         >
                           <div className="grid gap-3 sm:grid-cols-[110px_110px_minmax(0,1fr)_44px]">
                             <input
+                              aria-label={`Cantidad del ingrediente ${ingredientIndex + 1}, grupo ${groupIndex + 1}`}
                               type="number"
                               step="any"
                               value={
@@ -1121,6 +1126,7 @@ export function AiRecipeImportReview({
 
 
                             <input
+                              aria-label={`Unidad del ingrediente ${ingredientIndex + 1}, grupo ${groupIndex + 1}`}
                               type="text"
                               value={
                                 ingredient.unit ??
@@ -1149,6 +1155,7 @@ export function AiRecipeImportReview({
 
 
                             <input
+                              aria-label={`Ingrediente ${ingredientIndex + 1}, grupo ${groupIndex + 1}`}
                               type="text"
                               value={
                                 ingredient.name
@@ -1195,6 +1202,7 @@ export function AiRecipeImportReview({
 
                           <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_180px]">
                             <input
+                              aria-label={`Notas: al gusto, picado... (ingrediente ${ingredientIndex + 1}, grupo ${groupIndex + 1})`}
                               type="text"
                               value={
                                 ingredient.notes ??
@@ -1345,6 +1353,7 @@ export function AiRecipeImportReview({
 
                   <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1fr)_160px]">
                     <input
+                      aria-label={`Título del paso ${stepIndex + 1} (opcional)`}
                       type="text"
                       value={
                         step.title ??
@@ -1372,6 +1381,7 @@ export function AiRecipeImportReview({
 
 
                     <input
+                      aria-label={`Minutos del paso ${stepIndex + 1}`}
                       type="number"
                       min={
                         0
@@ -1406,6 +1416,7 @@ export function AiRecipeImportReview({
 
 
                   <textarea
+                    aria-label={`Instrucciones del paso ${stepIndex + 1}`}
                     rows={
                       4
                     }
@@ -1432,6 +1443,7 @@ export function AiRecipeImportReview({
 
 
                   <textarea
+                    aria-label={`Consejo del paso ${stepIndex + 1} (opcional)`}
                     rows={
                       2
                     }
@@ -1473,11 +1485,12 @@ export function AiRecipeImportReview({
 
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-recipe-type`} className="text-sm font-semibold text-foreground">
                 Tipo de receta
               </label>
 
               <input
+                id={`${fieldId}-recipe-type`}
                 type="text"
                 value={
                   recipe
@@ -1510,11 +1523,12 @@ export function AiRecipeImportReview({
 
 
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-categories`} className="text-sm font-semibold text-foreground">
                 Categorías
               </label>
 
               <input
+                id={`${fieldId}-categories`}
                 type="text"
                 value={
                   arrayToText(
@@ -1549,11 +1563,12 @@ export function AiRecipeImportReview({
 
 
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-tags`} className="text-sm font-semibold text-foreground">
                 Etiquetas
               </label>
 
               <input
+                id={`${fieldId}-tags`}
                 type="text"
                 value={
                   arrayToText(
@@ -1628,6 +1643,7 @@ export function AiRecipeImportReview({
                     className="grid gap-3 rounded-xl border border-border bg-secondary/20 p-4 sm:grid-cols-[minmax(0,1fr)_180px_44px]"
                   >
                     <input
+                      aria-label={`Alérgeno ${allergenIndex + 1}`}
                       type="text"
                       value={
                         allergen.name
@@ -1652,6 +1668,7 @@ export function AiRecipeImportReview({
 
 
                     <select
+                      aria-label={`Presencia del alérgeno ${allergenIndex + 1}`}
                       value={
                         allergen.presence
                       }
@@ -1719,11 +1736,12 @@ export function AiRecipeImportReview({
 
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-type`} className="text-sm font-semibold text-foreground">
                 Tipo
               </label>
 
               <select
+                id={`${fieldId}-source-type`}
                 value={
                   recipe.source
                     .type ??
@@ -1790,11 +1808,12 @@ export function AiRecipeImportReview({
 
 
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-title`} className="text-sm font-semibold text-foreground">
                 Título de la fuente
               </label>
 
               <input
+                id={`${fieldId}-source-title`}
                 type="text"
                 value={
                   recipe.source
@@ -1826,11 +1845,12 @@ export function AiRecipeImportReview({
 
 
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-author`} className="text-sm font-semibold text-foreground">
                 Autor
               </label>
 
               <input
+                id={`${fieldId}-source-author`}
                 type="text"
                 value={
                   recipe.source
@@ -1862,11 +1882,12 @@ export function AiRecipeImportReview({
 
 
             <div>
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-page`} className="text-sm font-semibold text-foreground">
                 Página
               </label>
 
               <input
+                id={`${fieldId}-source-page`}
                 type="text"
                 value={
                   recipe.source
@@ -1898,11 +1919,12 @@ export function AiRecipeImportReview({
 
 
             <div className="md:col-span-2">
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-url`} className="text-sm font-semibold text-foreground">
                 URL
               </label>
 
               <input
+                id={`${fieldId}-source-url`}
                 type="url"
                 value={
                   recipe.source
@@ -1934,11 +1956,12 @@ export function AiRecipeImportReview({
 
 
             <div className="md:col-span-2">
-              <label className="text-sm font-semibold text-foreground">
+              <label htmlFor={`${fieldId}-source-notes`} className="text-sm font-semibold text-foreground">
                 Notas sobre la fuente
               </label>
 
               <textarea
+                id={`${fieldId}-source-notes`}
                 rows={
                   3
                 }

@@ -1365,3 +1365,14 @@ Evidence paths (operator-supplied; temporary availability not guaranteed):
 SHA-256 verified at checkpoint: inventory 63e0c2364a3fae327dce140c94f33ee93e7859c1fc07225fa54dfcd0ccd25288; corrections manifest e89dea44784ddf42280893b817a4413bd4f3dae8fe945b36d8bc749206d1cbbc; JS 36454d04c082f63ab93260275c0105f742ce6ca86fde41d8cae55f54980920ea; TS e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; ESLint 25328ab20aa05f0e40f4b9ce306779619e51670cd66f3f7c0c890f54dd55bfe7; build 8df768784e32a0758820c6302ea4ec174542ffbbe50342e24a51d1f6ea55ec7d. Final browser results reported by operator, not automated end-to-end or assistive technology tests. Contrast and device coverage not certified.
 
 <!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.13 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Inventory baseline: `85743d4c359f437ef3de945e75eddee3da5f070c`. 13/16 tasks (81.25%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+Visual inventory and classification both exit 0; no new accredited tests. Inventory and nine asset hashes verified, favicon hash verified, eight theoretical contrast pairs calculated (four meet 4.5:1 for normal text); not runtime certification. Prior 347/347 JS and 6/6 + 12/12 operator browser evidence retained without duplicate credits.
+
+Evidence: `/tmp/cocihub-phase15-visual-v7JOKK/report.txt`; `/tmp/cocihub-phase15-visual-classification-5my9l0/report.txt`. Inventory SHA-256 `061ef1f44c78951d4deff2dba084bff38b94757374323af74d2a6a5f6f819ed9`; dossier SHA-256 `1bf88fd8129ffd74b97d71a02ef46fbd914d31d7aa9b10b9ad694b317258857c`. Favicon SHA-256 `2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932`. Temporary reports may not persist.
+
+<!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->

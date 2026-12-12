@@ -999,3 +999,12 @@ This section supersedes earlier current-status and next-action statements. Techn
 Operational incident: nine empty loose Git objects (commit, three trees, five blobs) and five truncated local documents recovered from verified donor/HEAD. Inventory subsequently passed clean-tree and remote baseline guards. Root cause unknown; monitor filesystem/VM if recurrence. No application defect established by this incident.
 
 <!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.13 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Inventory baseline: `85743d4c359f437ef3de945e75eddee3da5f070c`. 13/16 tasks (81.25%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+Static visual inventory: 109 TSX, 27 page files, one CSS, nine public assets, 4209 static and 137 unexpanded dynamic class groups. Classification PASS: favicon at src/app/favicon.ico; both masks and three optimized WebP references identified. Nine UI primitives: eight with no detected direct TSX importer; FormError imported by FormField. Not proof of dead code. Preserve original graphics and optimized delivery, review contrast and component reuse in design; no redesign or source changes. See VISUAL_INVENTORY.md.
+
+<!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->

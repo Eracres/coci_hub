@@ -1113,3 +1113,12 @@ Operator decision 2026-12-12: all code and living document modifications, commit
 WCAG 2.2 AA is a reference, not a certification. Review candidates before modifying; use shared focus indicator, native semantics, programmatic label associations and contextual names. Preserve existing layout when representative responsive checks pass. Avoid redundant tab stops on button-triggered file selectors. Full palette contrast, assistive technology and broader device/browser acceptance remain open. No aesthetic redesign in 15.12.
 
 <!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.13 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Inventory baseline: `85743d4c359f437ef3de945e75eddee3da5f070c`. 13/16 tasks (81.25%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+Visual handoff decision: preserve original PNG masters, optimized WebP delivery, SVG masks, favicon, accessibility and security contracts. Review literal colors, palette contrast, UI primitive adoption and icon conventions during design; no extraction or deletion based solely on static class repetition or absent direct imports. Static inventory is not runtime appearance or full accessibility certification. TD-053 local-only modifications remains binding.
+
+<!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->

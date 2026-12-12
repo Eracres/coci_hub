@@ -1108,3 +1108,12 @@ Current phase 15.12 accepted: five source files plus one new test file, 347/347 
 Remaining main tasks: 15.13 visual inventory; 15.14 restricted graphical production asset review only after explicit authorization; 15.15 regression; 15.16 documentation and design handoff. No aesthetic redesign yet. Worker credentials still require verification; Terminal 3 remains stopped.
 
 <!-- PHASE-15-12-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.13 consolidation — 2026-12-12
+
+This section supersedes earlier current-status and next-action statements. Inventory baseline: `85743d4c359f437ef3de945e75eddee3da5f070c`. 13/16 tasks (81.25%) upon successful local documentary checkpoint and remote verification. Scope unchanged.
+
+15.13 accepted as static inventory/classification only. 347/347 JS evidence carried forward from 15.12, not rerun. 842 accredited retained; 141 migrations unchanged. Dossier versioned alongside living documents. Remaining: 15.14 restricted graphical production asset review with explicit authorization; 15.15 regression; 15.16 consolidation and design handoff.
+
+<!-- PHASE-15-13-CONSOLIDATION: 2026-12-12 -->

@@ -548,21 +548,11 @@ export default async function HomePage() {
       {hasRecipes ? (
         <section className="py-16 md:py-20">
           <Container>
-            <div className="relative overflow-hidden rounded-3xl bg-secondary-hover px-6 py-12 text-center text-inverse shadow-lg md:px-12 md:py-14">
-
-              <div
-                className="absolute -right-16 -top-20 size-64 rounded-full bg-white/10 blur-3xl"
-                aria-hidden="true"
-              />
-
-              <div
-                className="absolute -bottom-20 -left-16 size-64 rounded-full bg-accent/20 blur-3xl"
-                aria-hidden="true"
-              />
+            <div className="cocihub-community-cta rounded-3xl px-6 py-12 text-center shadow-lg md:px-12 md:py-14">
 
 
-              <div className="relative">
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+              <div>
+                <p className="cocihub-cta-tag text-sm font-semibold uppercase tracking-[0.16em]">
                   De cocina en cocina
                 </p>
 
@@ -572,7 +562,7 @@ export default async function HomePage() {
                 </h2>
 
 
-                <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/80">
+                <p className="cocihub-cta-description mx-auto mt-4 max-w-2xl leading-7">
                   Comparte tus recetas, descubre las de otras personas y ayuda a que las buenas ideas sigan creciendo dentro de CociHub.
                 </p>
 
@@ -580,7 +570,7 @@ export default async function HomePage() {
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <Link
                     href="/mi-cocihub/recetas/nueva"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-inverse shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-md"
+                    className="cocihub-cta-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold shadow-sm transition duration-200 hover:shadow-md"
                   >
                     Compartir una receta
 
@@ -593,7 +583,7 @@ export default async function HomePage() {
 
                   <Link
                     href="/recipes"
-                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 font-semibold text-white transition hover:bg-white/15"
+                    className="cocihub-cta-secondary inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 font-semibold transition"
                   >
                     Explorar la comunidad
                   </Link>

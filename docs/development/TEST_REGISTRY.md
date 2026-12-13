@@ -1497,3 +1497,26 @@ This section supersedes earlier current-status and next-action statements; histo
 No new credits or application tests in 15.16. Final cumulative register 911/911, historical traceability gaps retained. Eight current persistent artifacts and design library manifest verified, ten originals rehashed locally (inventory check, not acceptance credit). EVIDENCE_INDEX lists exact digests and historical availability; no original evidence fabricated. Prior 15.15.C exit 2 and six review limitations remain. Manual uploads not independently attributed in Storage; browser screenshots filtered; no full waterfall, WCAG, AT/device, load or concurrency certification.
 
 <!-- PHASE-15-16-CONSOLIDATION: 2026-12-13 -->
+
+## Phase 16 — Fuselage incremental checkpoint (2026-12-13)
+
+Entry checkpoint: `9edfebc1ec969fce0d28470cd5fba74f5c53a46c` (15.16). This is an incremental Phase 16 fuselage checkpoint, not a phase closure, release approval or deployment. Local TEST only. Historical limitations and release gates remain. New checkpoint becomes consolidated only after local commit and remote SHA match; do not infer its own SHA. Official accrued criteria remain **911/911** (842 historical + 69 distinct); zero new credits at this checkpoint, pending explicit deduplication and accreditation. 47 satisfactory operator observations across 48 entries (one V1.2 color observation resolved via CTA); not 47 distinct new tests.
+
+Eight final source paths verified from original Git blobs and the approved generators. Latest V1.4 ESLint/TypeScript PASS; combined optimized build exit 0, 33/33 generated, compilation 3.2 s, TypeScript 28.4 s, TEST public URL verified. Build emitted three `PUBLIC CATEGORY SUMMARIES RPC ERROR` and one `PUBLIC HOME SELECTION RPC ERROR`. Operator reported 5/5 runtime checks (Home real data, categories, catalogue, sitemap dynamic routes, no new RPC messages during those checks). Cause unknown; possible prerender/request context interaction is a hypothesis only. Track as `P16-RPC-01`, non-blocking for this graphical checkpoint, review before release. No change to RPC services or permissions. No new SQL, migration, worker activation, dependency change or production access; previous 347 JS and 141 migrations are historical evidence, not rerun in this checkpoint. Not a new comprehensive accessibility, security or performance certification.
+
+Operator-reported manual acceptance, grouped (not independent automated tests):
+
+| Group | Satisfactory | Total | Disposition |
+|---|---:|---:|---|
+| THEME-M01..08 | 8 | 8 | Light/dark/system, reload, routes, tabs, mobile, hydration |
+| HEADER-M01..12 | 12 | 12 | Themes, icons, selected state, active route, logo, desktop/mobile, account/admin, keyboard |
+| THEME-ANIM-M01..08 | 7 | 8 | Both directions, rapid switching, mobile, focus, persistence; color concern resolved via CTA |
+| CTA V1.3 | 5 | 5 | Both palettes, text/buttons, links, mobile |
+| FOOTER-M01..06 | 6 | 6 | Both palettes, original logo/slogan, spacing, links, mobile |
+| Compact V1.4 | 4 | 4 | Toggle, system, reload/tabs, mobile/keyboard |
+| Optimized build runtime | 5 | 5 | Home/counters, categories, catalogue, sitemap, no new RPC errors |
+| Total | 47 | 48 | One superseded observation; 0 new credits |
+
+Footer static contrast minimum 4.64:1 light and 5.55:1 dark for specified text pairs; not full WCAG assessment. Runtime results are operator statements, not independent browser recordings or curl HTTP evidence. Previous V1.2 selector replaced by V1.4; do not credit both for same behavior. CTA original local report found and hashed; later footer and V1.4 byte verification also retained.
+
+<!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->

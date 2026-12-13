@@ -42,3 +42,24 @@ A/B y rendimiento sin originales temporales; transcripciones conservadas. Compar
 4. Lanzamiento autorizado. App móvil es evolución posterior, no parte de esta fase.
 
 Referencias: cinco documentos vivos, `VISUAL_INVENTORY.md`, `PROMPT_MAESTRO_CONTINUIDAD.md`. Evidencias privadas bajo `~/.local/state/cocihub/evidence/`, fuera de Git; no exportar credenciales, imágenes ni sesiones. Mantener Terminal 3 detenido hasta verificar worker. La aceptación de esta entrega es documental, no una nueva prueba de la aplicación.
+
+## Phase 16 — Fuselage incremental checkpoint (2026-12-13)
+
+- **CH-ART-001:** approved Mexican guacamole oil painting is master reference. Thick impasto, visible brushwork, rich saturated colors, warm light and depth; consistent artist-like style, culturally appropriate food. Preserve originals; optimized WebP for approved public design assets, not protected user recipe photos. No ornamental UI clutter. Rights and asset authorization required; private production reference library stays outside Git and TEST.
+- **CH-UI-001:** light, dark and system appearance; warm semantic tokens, Inter/Lora, original multicolor chef hat `public/brand/cocihub-mark.webp`, local preference and cross-tab synchronization. Preserve focus, keyboard, reduced motion; no image-wide theme filters. Final contrast and flash/CSP verification remain release/implementation gates.
+- **CH-UI-002:** demonstrate each specific graphic proposal before code, both themes where applicable; interactive demo when behavior matters. Demo is not acceptance of real application or production authorization.
+- **CH-MET-001:** 1 proposal, 2 visual demo, 3 Sergio's personal proposals and demo revisions, 4 explicit approval then local execution, 5 visual check in localhost/TEST, 6 corrections if needed and acceptance; then relevant technical/documentary consolidation. Jarvis design, Chewie engineering, Han/Sergio final approval. No code change before approval; connector read-only. Avoid repeated tests without a reason, count each distinct criterion once.
+
+Implemented and accepted in local TEST: theme foundation with early bootstrap, localStorage and system media preference, cross-tab sync; navigation active underline and responsive header, original logo and role actions retained; V1.2 400 ms sliding indicator superseded by compact V1.4 sol/luna toggle plus independent monitor, 44 px hit targets, reduced motion; community CTA V1.3 separate light/dark palette and original links; footer V1.1 approved #F4E9DC/#342D28 bases, original image and eight links including brand, dynamic year, original slogan. CSS scoped for CTA/footer/selector. No backend changes. Files:
+- `src/app/(public)/page.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `src/components/layout/public-footer.tsx`
+- `src/components/layout/public-header.tsx`
+- `src/components/layout/public-navigation-link.tsx`
+- `src/components/layout/theme-selector.tsx`
+- `src/lib/theme/theme-bootstrap.ts`
+
+Approved main Phase 16 scope: 16.01 design system/identity; 16.02 header/navigation/footer; 16.03 Home; 16.04 categories; 16.05 search/catalogue; 16.06 recipe detail; 16.07 Mi CociHub; 16.08 auth; 16.09 admin; 16.10 informational/legal; 16.11 responsive/accessibility; 16.12 regression/consolidation. Fuselage is a partial checkpoint of 16.01 and 16.02; no main action counted as closed here (0/12 retained until scope closure is explicitly reconciled). Shared primitives/components are next; then Home and pictorial carousel. Existing logo, warm colors, dark theme and CTA preserved. Home Fuselage V1.1 is approved visual reference, not implemented except CTA. Carousel: same art both themes, left/bottom CSS fade, responsive, ~8 s rotation, pause/arrow/dot controls, keyboard/swipe, reduced motion, stable dimensions, deferred noninitial images, no periodic DB requests. Mexico guacamole existing; Spain paella provisional in demo; Japan ramen, Italy pasta, France croissant, India curry/naan pending artwork. No new art or imports in checkpoint. Preserve existing search, data, auth, RLS and protected images contracts. Terminal 1 stop for maintenance, 2 local changes, 3 stopped. Resume with shared component proposal and demo only after checkpoint verification.
+
+<!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->

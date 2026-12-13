@@ -37,3 +37,25 @@
 | `/tmp/cocihub-phase15-photo-review-9c9jtm/review.html` | `4fbda05069d7511a33ab52a5f526dbbf7abf56aa30b3dd4a0b7974cd3493c805` | Unavailable; historical report only |
 
 Original 15.15.C exit 2 and six review items remain unchanged. Current V3 observations and final ledger verified; older A/B/performance reports are operator-reported, not reconstructed originals. Additional historical evidence references remain in TEST_REGISTRY.md. New scripts must use a private persistent run directory and retain reports, not rely on /tmp. The checkpoint report and any recovered-historical copies are stored in the new private run directory identified by the operator report.
+
+## Phase 16 — Fuselage incremental checkpoint (2026-12-13)
+
+Entry checkpoint: `9edfebc1ec969fce0d28470cd5fba74f5c53a46c` (15.16). This is an incremental Phase 16 fuselage checkpoint, not a phase closure, release approval or deployment. Local TEST only. Historical limitations and release gates remain. New checkpoint becomes consolidated only after local commit and remote SHA match; do not infer its own SHA. Official accrued criteria remain **911/911** (842 historical + 69 distinct); zero new credits at this checkpoint, pending explicit deduplication and accreditation. 47 satisfactory operator observations across 48 entries (one V1.2 color observation resolved via CTA); not 47 distinct new tests.
+
+Eight final source paths verified from original Git blobs and the approved generators. Latest V1.4 ESLint/TypeScript PASS; combined optimized build exit 0, 33/33 generated, compilation 3.2 s, TypeScript 28.4 s, TEST public URL verified. Build emitted three `PUBLIC CATEGORY SUMMARIES RPC ERROR` and one `PUBLIC HOME SELECTION RPC ERROR`. Operator reported 5/5 runtime checks (Home real data, categories, catalogue, sitemap dynamic routes, no new RPC messages during those checks). Cause unknown; possible prerender/request context interaction is a hypothesis only. Track as `P16-RPC-01`, non-blocking for this graphical checkpoint, review before release. No change to RPC services or permissions. No new SQL, migration, worker activation, dependency change or production access; previous 347 JS and 141 migrations are historical evidence, not rerun in this checkpoint. Not a new comprehensive accessibility, security or performance certification.
+
+Private evidence root: `~/.local/state/cocihub/evidence/`. The following original local reports were checked for expected successful status and SHA-256 calculated at this checkpoint (not preexisting trusted digests). No private log content is committed. Manual observations retained as operator reports, no fabricated originals.
+
+| Run | Relative report | SHA-256 |
+|---|---|---|
+| foundation | `phase16-theme-foundation-eEu0BU/report.txt` | `618414f8dd827d13f1866c0070f26810ad4086a7e3a026e25f09747cb8377f07` |
+| header | `phase16-header-icons-X23pOA/report.txt` | `bc94125cf3df29ade25cfbcb2b1cae82098545ec3e22d16d85518ef33122a096` |
+| animation | `phase16-theme-animation-fceo5b/report.txt` | `7ed8a20df5887dfeed0d94c2d5ba7c290d4ea457fc01575ab3eff3c73d92daec` |
+| footer | `phase16-footer-v11-FygOoa/report.txt` | `b9dec427fa19c48df1d65b895d2bfa525b75dfb9b517aba1f232464445a6072d` |
+| compact | `phase16-theme-compact-v14-EZy1xZ/report.txt` | `3ba5fc7e7e978a3a7a012f4cc7dd5b58fbaa61e9d96f9bea294c0d161388494f` |
+| build | `phase16-fuselage-build-hCZTt2/report.txt` | `57461c6e19e903c68dd2bd445e7a512fc7ee659b8b0bd240cdea8f01b8513d7b` |
+| CTA | `phase16-community-cta-tNKBeI/report.txt` | `a1382a63176b92de5b6ae888b6d67fe01e4162fc23ed2b289749dc6252a9dcbe` |
+
+CTA original local report found and hashed; later footer and V1.4 byte verification also retained.
+
+<!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->

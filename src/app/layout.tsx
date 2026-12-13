@@ -11,6 +11,8 @@ import {
   siteConfig,
 } from "@/config/site";
 
+import { themeBootstrap } from "@/lib/theme/theme-bootstrap";
+
 import "./globals.css";
 
 
@@ -131,7 +133,10 @@ export default function RootLayout({
   children,
 }: RootLayoutProps) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body
         className={`${inter.variable} ${lora.variable}`}
       >

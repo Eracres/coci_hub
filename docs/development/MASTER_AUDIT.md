@@ -1035,3 +1035,21 @@ This section supersedes earlier current-status and next-action statements; histo
 Phase 15 closed within its fixed scope after verified checkpoint. All 16 tasks accounted for; 15.11, 15.12 and 15.15 qualified limitations retained. Next design proposal/approval and incremental TEST integration, then release gates and explicit launch authorization. See DESIGN_HANDOFF and CONTINUITY. No new main task or release certification.
 
 <!-- PHASE-15-16-CONSOLIDATION: 2026-12-13 -->
+
+## Phase 16 — Fuselage incremental checkpoint (2026-12-13)
+
+Entry checkpoint: `9edfebc1ec969fce0d28470cd5fba74f5c53a46c` (15.16). This is an incremental Phase 16 fuselage checkpoint, not a phase closure, release approval or deployment. Local TEST only. Historical limitations and release gates remain. New checkpoint becomes consolidated only after local commit and remote SHA match; do not infer its own SHA. Official accrued criteria remain **911/911** (842 historical + 69 distinct); zero new credits at this checkpoint, pending explicit deduplication and accreditation. 47 satisfactory operator observations across 48 entries (one V1.2 color observation resolved via CTA); not 47 distinct new tests.
+
+Eight final source paths verified from original Git blobs and the approved generators. Latest V1.4 ESLint/TypeScript PASS; combined optimized build exit 0, 33/33 generated, compilation 3.2 s, TypeScript 28.4 s, TEST public URL verified. Build emitted three `PUBLIC CATEGORY SUMMARIES RPC ERROR` and one `PUBLIC HOME SELECTION RPC ERROR`. Operator reported 5/5 runtime checks (Home real data, categories, catalogue, sitemap dynamic routes, no new RPC messages during those checks). Cause unknown; possible prerender/request context interaction is a hypothesis only. Track as `P16-RPC-01`, non-blocking for this graphical checkpoint, review before release. No change to RPC services or permissions. No new SQL, migration, worker activation, dependency change or production access; previous 347 JS and 141 migrations are historical evidence, not rerun in this checkpoint. Not a new comprehensive accessibility, security or performance certification.
+
+Implemented and accepted in local TEST: theme foundation with early bootstrap, localStorage and system media preference, cross-tab sync; navigation active underline and responsive header, original logo and role actions retained; V1.2 400 ms sliding indicator superseded by compact V1.4 sol/luna toggle plus independent monitor, 44 px hit targets, reduced motion; community CTA V1.3 separate light/dark palette and original links; footer V1.1 approved #F4E9DC/#342D28 bases, original image and eight links including brand, dynamic year, original slogan. CSS scoped for CTA/footer/selector. No backend changes. Files:
+- `src/app/(public)/page.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `src/components/layout/public-footer.tsx`
+- `src/components/layout/public-header.tsx`
+- `src/components/layout/public-navigation-link.tsx`
+- `src/components/layout/theme-selector.tsx`
+- `src/lib/theme/theme-bootstrap.ts`
+
+<!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->

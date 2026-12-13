@@ -1387,3 +1387,104 @@ This section supersedes earlier current-status and next-action statements. Basel
 Evidence paths: `/tmp/cocihub-phase15-production-photos-C6IPHw/report.txt`; `/tmp/cocihub-phase15-photo-resume-T17R4B/report.txt`; `/tmp/cocihub-phase15-photo-review-9c9jtm/report.txt`. Library `~/CociHub-Design/production-reference` (private, outside Git). Inventory SHA-256 `dfda3a689f564e13800df75765d58f8d6fbab1bfacd7c905d46a5877fc664c40`; manifest SHA-256 `739a88b0c3e05e1131b6b1bb0223639b6ee7cb040ffae11abdea48e5598ab825`; visual-review JSON SHA-256 `85609e9b748265978e297420115a63c7df8040725266c5c050707ca7a00ba1ca`; HTML SHA-256 `4fbda05069d7511a33ab52a5f526dbbf7abf56aa30b3dd4a0b7974cd3493c805`. Temporary reports may not persist.
 
 <!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.15 consolidation — 2026-12-13
+
+This section supersedes earlier current-status and next-action statements, preserving historical records. Baseline: `9d819a22d28bcead7ab78a6b113391b5355bc068`. 15/16 tasks (93.75%) upon successful local documentary checkpoint and remote verification. Scope remains fixed at 16; TEST only; no production launch authorization. Official accredited register: **911/911 (842 historical + 69 new identified criteria, counted once by test layer)**, with incomplete individual traceability of part of the historical subtotal explicitly retained. This is a cumulative register, not a single 911-test run.
+
+### Credit reconciliation — new distinct criteria only
+
+| Group | Added credit | Accumulated |
+|---|---:|---:|
+| Historical Audit 14 | 0 | 842 |
+| AI-LOG-01..08 | 8 | 850 |
+| SEARCH-A01..12 | 12 | 862 |
+| NEXT-S01..18 | 18 | 880 |
+| NEXT-A01..12 | 12 | 892 |
+| IMG-A01..14 | 14 | 906 |
+| A11Y-A01..05 | 5 | 911 |
+
+The four versioned JS files were absent at Audit 14 and contain 43 identified tests (304 -> 347). AI-LOG is a separate eight-case mocked diagnostic battery from 15.08.D (operator transcript recovered in conversation, exit 0; no original local artifact required). NEXT-S checks actual PostgreSQL selection, ACL and role semantics; NEXT-A validates application integration/response contracts with mocks. Count each criterion once at its own layer. Do not separately credit replayed SQL/HTTP/browser variants, nested assertions, the 59 logical search / 39 SQL / 38 HTTP checks, the 9 REG-B groups, conversion experiments, inventories, or manual REG-D cases. The new list is grounded in versioned tests and operator reports, not an independently replayed full 911-case suite.
+
+| Regression | Recorded result | New credit |
+|---|---|---:|
+| 15.15.A | 347/347 JS; 30 files; TS/lint/build PASS | 0 |
+| 15.15.B | 27/27 groups; exact 141 migrations; rollback | 0 |
+| 15.15.C performance | 21/21; 7/7 budgets; 75 requests | 0 |
+| 15.15.C images V3 | 21/21 current observations; exit 2 for 6 evidence limitations | 0 |
+| 15.15.D | 8/8 operator-reported | 0 |
+
+A/B/performance original /tmp artifacts unavailable at V3: preserve the operator reports, not a claim of reverified original bytes. Prior A JS SHA-256 `704caa5bbcf5e1bf17412fa631dceb945a60e79b9b78dab0921165bbd9154aa5`; build `55b037be0778c52521d3d06884f54bff6d8eaf7953c665ea455c55a5563ff46a`; B acceptance `061aed6d71591864965c9c9fc2683b1642e3d28b889bdf75ae970556436c8ecd`; prior C report digest recorded later `997111950881446d80d773ea4cad1368fbc1500cd5e3b4f620e92916dc4202f8`; retained C JSON digest recorded later `6833dc06259e78d7043e617940605d77dd53a81eb395ea2437abde550b660773`. No reconstruction of missing originals. Current persistent path `~/.local/state/cocihub/evidence/phase15.15c-images-v3-sT28LX/`; verified image-results `c02a4a22c96eeac4c862ced3861732810c154de63df49997e584dbede10cdea2`, coverage `0a041717d941d36f761b720e8cb830a7743f5ff5e1f2b53ae7086de06ac5e45c`, diagnostics `7f38b59eb7298dc9149324c9580fdd33240c14d7ca743ad5896c2079c0f14967`. 12 auxiliary HTTP framing tests are script validation, not app credits. Current manual acceptance: REG-D01 Home/navigation, D02 search, D03 detail, D04 account/private recipes, D05 user upload, D06 admin upload, D07 basic responsive/focus, D08 browser network inspection, all PASS per operator. D08 supplementary Firefox captures on 2026-12-13: Disable Cache enabled; Home JPEG 200, 80.42 kB, 506 ms, lazy-img; recipe detail JPEG 200, 80.42 kB, 422 ms, img. Both retain recipe-images filter, so other-resource errors/full waterfall were not evaluated from these captures. No independent post-upload SQL attribution, quantitative browser waterfall, full AT/device or load/concurrency certification.
+
+- SEARCH-A01: Exact RPC contract and protected card mapping — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A02: Bounded suggestions preserve the full total — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A03: Offset beyond 1000 and out-of-range pages — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A04: Invalid inputs never reach the database — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A05: Invalid response shapes and duplicate rows are rejected — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A06: Database failures are handled without exposing provider data — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A07: Complete category compatibility beyond 1000 recipes — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A08: Category pagination rejects detected catalogue changes — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A09: Short and oversized suggestion queries — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A10: Suggestions request exactly five rows — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A11: Suggestion endpoint failure preserves safe response — PASS (operator-reported; versioned JS mock/policy/source contract).
+- SEARCH-A12: Listing pagination preserves filters and limits rating requests — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A01: Home one RPC, exact total and shared public mapping — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A02: Home empty and large catalogue bounded cards — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A03: Home rejects duplicate, incomplete, unfeatured and private-field payloads — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A04: Home RPC failure is sanitized — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A05: Categories one RPC preserves order and zero counts — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A06: Categories rejects duplicate, negative and unexpected fields — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A07: Related one RPC preserves ranking and maps cards — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A08: Related custom limit and empty fallback — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A09: Related rejects invalid limit before RPC — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A10: Related rejects current recipe, duplicates and over-limit results — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A11: Category detail preserves search contract and uses injected cache wrapper — PASS (operator-reported; versioned JS mock/policy/source contract).
+- NEXT-A12: Home source consumes bounded selection and exact total — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A01: recipe dimensions — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A02: comment dimensions — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A03: no enlargement — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A04: invalid or excessive dimensions — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A05: animation marker detection — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A06: malformed signatures rejected — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A07: converted file MIME name bytes — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A08: comment quality — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A09: original retained when larger or encoder unavailable — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A10: animated original retained — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A11: decoding failure and URL cleanup — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A12: empty, unsupported and oversized files rejected — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A13: recipe preview uses prepared file in both editors — PASS (operator-reported; versioned JS mock/policy/source contract).
+- IMG-A14: comment preparation precedes reservations and upload — PASS (operator-reported; versioned JS mock/policy/source contract).
+- A11Y-A01: global keyboard focus is opaque and offset — PASS (operator-reported; versioned JS mock/policy/source contract).
+- A11Y-A02: dynamic AI controls have contextual names — PASS (operator-reported; versioned JS mock/policy/source contract).
+- A11Y-A03: visible AI labels are associated with unique instance ids — PASS (operator-reported; versioned JS mock/policy/source contract).
+- A11Y-A04: comment edit and file controls are named without duplicate tab stops — PASS (operator-reported; versioned JS mock/policy/source contract).
+- A11Y-A05: import file and tag search have explicit names — PASS (operator-reported; versioned JS mock/policy/source contract).
+- AI-LOG-01: Provider rate limit — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-02: Provider unavailable — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-03: Generic provider error — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-04: Textual quota error — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-05: Empty response — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-06: Malformed JSON — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-07: Invalid schema — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- AI-LOG-08: Successful recipe import — PASS (operator-reported; mocked provider / sanitized diagnostics).
+- NEXT-S01: Three secure function contracts — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S02: Exact published recipe total — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S03: Bounded Home selections — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S04: Featured recipe selection — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S05: Latest recipe selection — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S06: Disjoint Home selections — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S07: Exact public Home card contract — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S08: Complete category inventory — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S09: Exact category counts, zero counts and ordering — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S10: Related recipe scoring, card contract and limits 1/3/24 — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S11: Private seed excluded for anon — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S12: Missing seed returns empty array — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S13: Five invalid limits rejected with 22023 — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S14: Null seed rejected with 22023 — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S15: Simulated authenticated owner sees private fixture — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S16: Owner Home equals anonymous public selection — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S17: Owner category counts exclude private data — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+- NEXT-S18: Owner related results equal anon; private seed excluded — PASS (operator-reported; installed PostgreSQL semantics / ACL / role isolation).
+
+<!-- PHASE-15-15-CONSOLIDATION: 2026-12-13 -->

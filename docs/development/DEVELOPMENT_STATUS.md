@@ -1126,3 +1126,12 @@ This section supersedes earlier current-status and next-action statements. Basel
 15.14 accepted within read-only/local reference scope; 10/10 originals, 10/10 previews, 40 layouts, ten screenshots reviewed. No source changes; prior 347/347 JS evidence retained (not rerun); 842 accredited retained; 141 migrations unchanged. Local library outside Git. No production writes or TEST uploads. Next 15.15 regression and targeted checks, then 15.16 consolidation and design handoff.
 
 <!-- PHASE-15-14-CONSOLIDATION: 2026-12-12 -->
+
+
+## Phase 15.15 consolidation — 2026-12-13
+
+This section supersedes earlier current-status and next-action statements, preserving historical records. Baseline: `9d819a22d28bcead7ab78a6b113391b5355bc068`. 15/16 tasks (93.75%) upon successful local documentary checkpoint and remote verification. Scope remains fixed at 16; TEST only; no production launch authorization. Official accredited register: **911/911 (842 historical + 69 new identified criteria, counted once by test layer)**, with incomplete individual traceability of part of the historical subtotal explicitly retained. This is a cumulative register, not a single 911-test run.
+
+15.15 complete with qualified evidence. Toolchain retained Node 24.21.0/npm 11.19.0, Next 16.5.1, React 19.2.4, TypeScript 5.9.3, Tailwind 4.3.3, Supabase JS 2.112.2, Zod 4.6.6, ESLint 9.39.5, RHF 7.87.0, Sharp 0.35.6, CLI 2.113.0. No dependency changes, 141 migrations. A/B/current performance are operator-reported results; raw historical files missing as noted. Current C image records verified from persistent private directory. Manual D 8/8. Next 15.16: final documentation, README/current-state reconciliation, durable evidence inventory, update Prompt Maestro de Continuidad and design handoff. No new task or production deployment.
+
+<!-- PHASE-15-15-CONSOLIDATION: 2026-12-13 -->

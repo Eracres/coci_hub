@@ -1140,3 +1140,12 @@ This section supersedes earlier current-status and next-action statements, prese
 Regression evidence handling: required current evidence must match known hashes; missing historical originals are recorded as limitations, not recreated. Existing /tmp report references are historical, not durable. Store new bounded reports, manifests and non-secret diagnostic evidence privately under `~/.local/state/cocihub/evidence/`, outside Git. Keep raw credentials/session tokens out of reports and commits. V1 historical JSON dependency, V2 strict Content-Length assumption and V2 missing A/B artifacts are diagnostic-script issues. V3 accepts valid complete chunked HTTP/1.1 framing, validates sizes/signatures/decoding and security headers, retains exit 2 and its misleading ERR trap message; no application change. No further V4 required solely for historical absence. The 69 credit allocation is a documented layer-specific decision; no replay/overlap credit. Local-only repository modification rule remains binding.
 
 <!-- PHASE-15-15-CONSOLIDATION: 2026-12-13 -->
+
+
+## Phase 15.16 final handoff — 2026-12-13
+
+This section supersedes earlier current-status and next-action statements; historical records remain intact. Entry checkpoint: `0750a0ec62a0b172dfd955481cc9ab97a247034c`. Scope: 16/16 (100%) only upon successful local documentary commit and remote verification. No application changes, new tests, migrations, worker activation or production deployment in this documentary task. 911 accumulated criteria (842 historical + 69 distinct), not a single 911-test run.
+
+Final handoff preserves technical contracts; design suggestions require operator approval. No public image access workaround, shared identity cache, destructive asset crop, automatic primitive deletion or production import. All local-only modifications and persistent private evidence rules remain. README distinguishes current TEST from production. Prompt is continuity guide; living docs prevail. Release gates remain, including pg-delta ICU warning, remaining log/env review, worker credentials, bucket discrepancy and rights.
+
+<!-- PHASE-15-16-CONSOLIDATION: 2026-12-13 -->

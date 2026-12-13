@@ -15,7 +15,7 @@ Plataforma web gastronómica para descubrir, organizar, adaptar, crear y compart
 
 **Producción:** https://cocihub.com
 
-**Proyecto en desarrollo activo y fase de estabilización.**
+**Base técnica de TEST consolidada; entrega a diseño gráfico tras el checkpoint 15.16. Release estable pendiente.**
 
 </div>
 
@@ -76,45 +76,24 @@ CociHub se desarrolla como una aplicación real y como proyecto de portfolio pro
 
 ## Estado del proyecto
 
-CociHub dispone de un despliegue de producción y continúa evolucionando mediante ramas de desarrollo.
+CociHub dispone de un despliegue existente en producción (`main`, https://cocihub.com) y una rama de desarrollo `feat/recipe-interactions`. El trabajo reciente se valida exclusivamente en CociHub-TEST, no en producción. Vercel aloja la aplicación; Supabase proporciona PostgreSQL, Auth y Storage.
 
-| Entorno | Referencia |
+La auditoría y estabilización de fase 15 completan su alcance de 16 actuaciones tras la verificación del checkpoint documental 15.16. Baseline de entrada: `0750a0ec62a0b172dfd955481cc9ab97a247034c` (15/16). No equivale al lanzamiento estable.
+
+| Módulo | Estado en TEST |
 |---|---|
-| Producción | https://cocihub.com |
-| Rama de producción | `main` |
-| Rama de desarrollo actual | `feat/recipe-interactions` |
-| Hosting | Vercel |
-| Base de datos | Supabase PostgreSQL |
-| Autenticación | Supabase Auth |
-| Almacenamiento | Supabase Storage |
-| Runtime recomendado | Node.js 24 |
+| Área pública, búsqueda y categorías | Implementado; RPC acotadas y paginación verificadas |
+| Autenticación, perfil y Mi CociHub | Implementado; aceptación representativa |
+| Editor comunitario y administración | Implementado; flujos y edición de imágenes validados dentro del alcance |
+| Valoraciones, comentarios y moderación | Implementado; auditoría 14 y regresión dirigida |
+| Catálogo y alérgenos | Implementado; integridad dirigida; incertidumbre alimentaria preservada |
+| Sugerencias alimentarias | Infraestructura e integración existentes; revisar cobertura en release |
+| Importación IA y notificaciones | Implementado; diagnóstico y pruebas controladas; proveedores reales pendientes de validación final |
+| Seguridad, rendimiento y accesibilidad | Base auditada y optimizada; límites documentados |
+| Diseño definitivo e integración | Siguiente etapa, previa aprobación |
+| Release estable | Pendiente de validación y autorización |
 
-### Estado funcional del desarrollo
-
-| Módulo | Estado |
-|---|---|
-| Área pública | Implementado |
-| Búsqueda y clasificación | Implementado |
-| Autenticación | Implementado |
-| Mi CociHub | Implementado |
-| Personalización del perfil | Implementado |
-| Editor comunitario | Implementado; validación integral pendiente |
-| Valoraciones | Implementado; pruebas pendientes |
-| Comentarios y fotografías | Implementado; pruebas pendientes |
-| Administración de recetas | Implementado; revisión pendiente |
-| Moderación de recetas | Implementado |
-| Moderación de comentarios | Implementado |
-| Gestión de categorías | Gestión básica implementada |
-| Catálogo alimentario | Implementado; consolidación pendiente |
-| Sugerencias alimentarias | Infraestructura SQL implementada; integración pendiente de verificar |
-| Motor de alérgenos | Implementado; revisión de integridad pendiente |
-| Importación mediante IA | Implementado; evolución planificada |
-| SEO técnico | Base implementada |
-| Auditoría estática administrativa | Realizada dentro del alcance definido |
-| Auditoría funcional y de seguridad | Pendiente de completar |
-| Release estable | Pendiente |
-
-> Esta tabla describe el estado conocido de la rama de desarrollo. No implica que todas las funcionalidades estén desplegadas en producción ni que hayan superado las pruebas finales.
+Registro acumulado: 911 criterios (842 históricos + 69 nuevos, no una sola ejecución). Última regresión JS 347/347 en 30 archivos; TypeScript extendido, ESLint sin avisos y build PASS; 141 migraciones exactas en TEST; 27/27 grupos SQL; 21/21 observaciones HTTP de rendimiento y 21/21 de imágenes, 8/8 manuales comunicadas. La entrega de imágenes conserva exit 2 por seis limitaciones históricas; no existe certificación exhaustiva. Consulte [documentación viva](docs/development/CONTINUITY.md) y [registro de pruebas](docs/development/TEST_REGISTRY.md).
 
 ---
 
@@ -214,7 +193,7 @@ Las agrupaciones compartidas se encuentran actualmente definidas mediante config
 - Visualización de comentarios de la comunidad.
 - Moderación administrativa.
 
-Las fotografías de comentarios utilizan almacenamiento privado y URL firmadas.
+Las fotografías de comentarios utilizan almacenamiento privado y entrega autorizada mediante `/api/comment-images`, sin caché compartida.
 
 ---
 
@@ -271,7 +250,7 @@ El editor comunitario organiza la creación y edición de recetas en nueve etapa
 
 El editor incorpora, según la etapa, validaciones, indicadores de progreso, gestión de cambios pendientes, confirmaciones y estados de guardado.
 
-El recorrido integral de creación, revisión, devolución y publicación forma parte de las pruebas de estabilización pendientes.
+El recorrido dispone de evidencia histórica y regresión representativa en TEST; la aceptación de release deberá revalidar los flujos afectados por el diseño.
 
 #### Ciclo de vida comunitario
 
@@ -353,7 +332,7 @@ La ampliación del ciclo de vida de categorías y la gestión dinámica de agrup
 
 La infraestructura SQL de sugerencias permite su envío y moderación mediante creación de alimentos, asociación con alimentos existentes o rechazo.
 
-Su integración funcional completa permanece pendiente de verificar.
+La rama de desarrollo incorpora integración de sugerencias y moderación; consultar el registro de pruebas para distinguir implementación de cobertura acreditada.
 
 #### Moderación de comentarios
 
@@ -532,11 +511,11 @@ RPC, RLS y restricciones de integridad
 | Iconos | Lucide React |
 | Versionado | Git |
 | Repositorio | GitHub |
-| Desarrollo remoto | GitHub Codespaces |
+| Desarrollo habitual | Linux Mint (VM), VS Code y Git local; Codespaces opcional |
 | Despliegue | Vercel |
 | Runtime recomendado | Node.js 24 |
 
-Las versiones exactas de las dependencias se mantienen en `package.json` y `package-lock.json`.
+Las versiones exactas se mantienen en `package.json` y `package-lock.json`. Último entorno verificado: Node 24.21.0, npm 11.19.0, Next 16.5.1, React 19.2.4, TypeScript 5.9.3, Tailwind 4.3.3, Supabase JS 2.112.2 y CLI 2.113.0, Zod 4.6.6, ESLint 9.39.5, React Hook Form 7.87.0 y Sharp 0.35.6.
 
 ---
 
@@ -805,28 +784,24 @@ La integración de correo se ejecuta en servidor.
 
 El funcionamiento efectivo de los envíos depende de la configuración del proveedor, la verificación del dominio y las variables de entorno.
 
-La fiabilidad integral de las notificaciones permanece incluida en las pruebas pendientes.
+Existen pruebas de contratos y transporte simulado; la fiabilidad de proveedores y configuración real de release debe revalidarse.
 
 ---
 
 ## Almacenamiento
 
-CociHub utiliza Supabase Storage.
+CociHub utiliza Supabase Storage. Los permisos no son idénticos entre TEST y el despliegue de producción existente.
 
-| Bucket | Acceso configurado | Tamaño máximo por archivo |
+| Bucket | TEST / rama actual | Límite |
 |---|---|---|
-| `recipe-images` | Público | 5 MiB |
-| `profile-avatars` | Público | 5 MiB |
-| `recipe-comment-images` | Privado | 5 MiB |
-| `profile-hero-images` | Privado | 1 MiB |
+| `recipe-images` | Privado; entrega protegida por `/api/recipe-images` | 5 MiB |
+| `recipe-comment-images` | Privado; entrega protegida por `/api/comment-images` | 5 MiB |
+| `profile-avatars` | Recursos públicos según políticas | 5 MiB |
+| `profile-hero-images` | Privado según políticas | 1 MiB |
 
-Los tres primeros admiten JPEG, PNG y WebP.
+Los tres primeros admiten JPEG, PNG y WebP; cabeceras personalizadas WebP. Las rutas de imágenes principales nuevas son versionadas, con reserva, finalización atómica, revisión, ALT y limpieza diferida. La entrega de recetas y comentarios verifica autorización del solicitante antes y después de descargar con lector restringido; no utiliza caché compartida ni URL pública directa.
 
-Las imágenes personalizadas de cabecera utilizan WebP.
-
-Los recursos privados se gestionan mediante políticas de acceso y URL firmadas cuando corresponde.
-
-La integridad entre PostgreSQL y Storage, los permisos efectivos y los procedimientos de limpieza forman parte de la estabilización técnica.
+En producción, la revisión gráfica acotada observó `recipe-images` público, a diferencia de TEST. La migración de permisos y rutas, compatibilidad legacy y rollback forman parte de la preparación de release, no están autorizados ahora. Las diez fotos revisadas se mantienen en biblioteca privada local, fuera de Git; no importarlas a TEST ni distribuirlas sin derechos y autorización. No activar workers automáticamente; verificar credenciales y destino.
 
 ---
 
@@ -856,7 +831,7 @@ La base SEO incluye:
 - Carga diferida.
 - Priorización de imágenes principales cuando procede.
 
-La paginación, las estrategias de caché, las consultas de catálogo y el rendimiento con volúmenes elevados de datos serán revisados durante la estabilización.
+La búsqueda paginada y las selecciones acotadas de Home, categorías y relacionadas están integradas. La regresión secuencial conservó 75 solicitudes a TEST frente a 105 antes de optimizar (−28,57 %); no es un benchmark de concurrencia ni del navegador completo. Las fotografías nuevas se preparan localmente antes de reservar/subir (WebP cuando reduce tamaño); originales existentes no se recomprimen.
 
 ---
 
@@ -982,7 +957,7 @@ npm ci
 
 ### Configurar entorno
 
-Crear `.env.local` con las variables correspondientes al entorno de desarrollo.
+El entorno habitual es Linux Mint, repositorio `$HOME/Escritorio/coci_hub` y rama `feat/recipe-interactions`. Crear `.env.local` privado e ignorado por Git con valores de TEST; verificar URL efectiva antes de arrancar o migrar. No copiar credenciales de producción.
 
 El proyecto Supabase utilizado debe disponer de un esquema compatible con las migraciones requeridas por la rama.
 
@@ -1002,7 +977,7 @@ http://localhost:3000
 
 ## GitHub Codespaces
 
-CociHub puede desarrollarse mediante GitHub Codespaces.
+GitHub Codespaces es una alternativa histórica/opcional; la operación actual se realiza localmente en Linux Mint.
 
 Este entorno permite trabajar desde diferentes equipos utilizando:
 
@@ -1043,10 +1018,14 @@ git diff --check
 ### Validación técnica
 
 ```bash
-npx tsc --noEmit
-npm run lint
+node --test --test-reporter=tap tests/*.test.mjs
+./node_modules/.bin/next typegen
+./node_modules/.bin/tsc --noEmit --noUnusedLocals --noUnusedParameters
+npm run lint -- --max-warnings=0
 npm run build
 ```
+
+Verificar TEST antes de compilar; build puede realizar consultas existentes. No repetir pruebas sin razón técnica. Evidencias privadas persistentes en `~/.local/state/cocihub/evidence/`.
 
 ### Ejecución de producción local
 
@@ -1171,7 +1150,7 @@ CociHub ha realizado una auditoría estática del alcance administrativo y de lo
 - Storage.
 - Integridad de datos.
 
-Los resultados se utilizarán para establecer una hoja de ruta de estabilización.
+Los resultados sustentan las auditorías y la fase 15 de estabilización; el registro detallado permanece en docs/development/.
 
 ### Líneas de actuación
 
@@ -1184,7 +1163,7 @@ Los resultados se utilizarán para establecer una hoja de ruta de estabilizació
 7. Validación y tratamiento de errores.
 8. Consistencia visual y experiencia de usuario.
 
-La revisión de permisos efectivos, las pruebas de diagnóstico y la validación integral permanecen pendientes.
+La revisión de permisos efectivos y pruebas dirigidas se realizó en TEST dentro del alcance acordado. La validación integral de release sigue pendiente; consultar los documentos vivos para límites, incidencias y criterios de aceptación.
 
 Los detalles sensibles de seguridad se gestionarán mediante documentación interna.
 
@@ -1262,22 +1241,22 @@ Los detalles sensibles de seguridad se gestionarán mediante documentación inte
 - [x] Resolver determinista.
 - [x] Evidencias automáticas y manuales.
 - [x] Infraestructura SQL de sugerencias.
-- [ ] Integración funcional de sugerencias.
+- [x] Integración de sugerencias (implementada; cobertura de release pendiente).
 - [ ] Revisión de incertidumbre alimentaria.
 - [ ] Pruebas del motor de alérgenos.
 
 ### Fase 8 — Auditoría y estabilización
 
 - [x] Auditoría estática del alcance administrativo.
-- [ ] Verificación de permisos efectivos.
-- [ ] Preparación del entorno de pruebas.
-- [ ] Pruebas de diagnóstico.
-- [ ] Consolidación de actuaciones correctivas.
-- [ ] Correcciones de seguridad e integridad.
-- [ ] Revisión de Storage.
-- [ ] Revisión de rendimiento.
-- [ ] Pruebas de integración y regresión.
-- [ ] Revisión de dependencias.
+- [x] Verificación de permisos efectivos (alcance auditado en TEST).
+- [x] Preparación del entorno de pruebas (alcance auditado en TEST).
+- [x] Pruebas de diagnóstico (alcance auditado en TEST).
+- [x] Consolidación de actuaciones correctivas (alcance auditado en TEST).
+- [x] Correcciones de seguridad e integridad (alcance auditado en TEST).
+- [x] Revisión de Storage (alcance auditado en TEST).
+- [x] Revisión de rendimiento (alcance auditado en TEST).
+- [x] Pruebas de integración y regresión (alcance auditado en TEST).
+- [x] Revisión de dependencias (alcance auditado en TEST).
 
 ### Fase 9 — Evolución de inteligencia artificial
 
@@ -1325,6 +1304,8 @@ Los detalles sensibles de seguridad se gestionarán mediante documentación inte
 
 Las funcionalidades futuras no deben bloquear la estabilización del núcleo actual.
 
+El roadmap de esta sección conserva la agrupación histórica de producto, distinta de las 16 actuaciones de la fase técnica 15. Para estado vigente prevalece `docs/development/MASTER_AUDIT.md`. Tras el checkpoint 15.16: diseño aprobado → integración en TEST → validación de release y plan de despliegue → lanzamiento autorizado. App móvil después de la web. No tratar los checkboxes históricos como un nuevo inventario de tareas pendientes.
+
 ---
 
 ## Documentación
@@ -1342,6 +1323,8 @@ La documentación de CociHub se organizará en los siguientes entregables.
 | Manual de despliegue | Entornos, migraciones y mantenimiento |
 
 La documentación debe evolucionar junto con el código.
+
+Referencias vigentes: [MASTER_AUDIT](docs/development/MASTER_AUDIT.md), [DEVELOPMENT_STATUS](docs/development/DEVELOPMENT_STATUS.md), [TEST_REGISTRY](docs/development/TEST_REGISTRY.md), [TECHNICAL_DECISIONS](docs/development/TECHNICAL_DECISIONS.md), [CONTINUITY](docs/development/CONTINUITY.md), [inventario visual](docs/development/VISUAL_INVENTORY.md), [entrega a diseño](docs/development/DESIGN_HANDOFF.md), [Prompt Maestro](docs/development/PROMPT_MAESTRO_CONTINUIDAD.md) e [índice de evidencias](docs/development/EVIDENCE_INDEX.md).
 
 ---
 
@@ -1385,6 +1368,8 @@ Integración autorizada
 8. No se incorporan secretos al repositorio.
 9. Los ficheros temporales de auditoría no deben incluirse accidentalmente en los commits.
 10. La documentación debe mantenerse actualizada.
+11. Todas las modificaciones, commits y pushes se realizan localmente por el operador. El conector GitHub es solo de lectura. Sin force push; verificar HEAD remoto y local.
+12. Mantener originales privados y evidencias fuera de Git; scripts largos como archivos completos descargables.
 
 ### Convención de commits
 

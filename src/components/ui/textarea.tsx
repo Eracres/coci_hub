@@ -12,21 +12,7 @@ export function Textarea({
 }: TextareaProps) {
   return (
     <textarea
-      className={`
-        min-h-32 w-full resize-y rounded-md border bg-surface
-        px-4 py-3 text-base leading-relaxed text-foreground
-        shadow-[var(--shadow-xs)]
-        transition-colors duration-150
-        placeholder:text-disabled
-        hover:border-border-strong
-        focus:border-brand focus:outline-none
-        focus:ring-3 focus:ring-brand/20
-        disabled:cursor-not-allowed
-        disabled:bg-page-muted
-        disabled:text-disabled
-        ${hasError ? "border-error focus:border-error focus:ring-error/20" : "border-border"}
-        ${className}
-      `}
+      className={`cocihub-field cocihub-field--textarea ${hasError ? "cocihub-field--error" : ""} ${className}`}
       aria-invalid={hasError || undefined}
       {...props}
     />

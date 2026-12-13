@@ -153,6 +153,8 @@ export function RecipeSearchAutocomplete() {
     );
 
 
+  const [searchError, setSearchError] = useState<"invalid" | "unavailable" | null>(null);
+
   const [
     selectedIndex,
     setSelectedIndex,
@@ -216,6 +218,13 @@ export function RecipeSearchAutocomplete() {
                 );
 
 
+              if (response.status === 400) {
+                if (!controller.signal.aborted) {
+                  setSearchError("invalid");
+                }
+                return;
+              }
+
               if (
                 !response.ok
               ) {
@@ -234,6 +243,7 @@ export function RecipeSearchAutocomplete() {
                 return;
               }
 
+              setSearchError(null);
               setResults(
                 data.results ??
                   [],
@@ -269,6 +279,7 @@ export function RecipeSearchAutocomplete() {
               );
 
 
+              setSearchError("unavailable");
               setResults(
                 [],
               );
@@ -475,8 +486,8 @@ export function RecipeSearchAutocomplete() {
         method="get"
         role="search"
       >
-        <div className="flex items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-md transition focus-within:border-brand/40 focus-within:ring-4 focus-within:ring-brand/10">
-          <div className="flex min-w-0 flex-1 items-center gap-3 px-3 sm:px-4">
+        <div className="cocihub-search-bar">
+          <div className="cocihub-search-inner">
             <Search
               className="size-5 shrink-0 text-muted-foreground"
               aria-hidden="true"
@@ -517,6 +528,7 @@ export function RecipeSearchAutocomplete() {
                   if (
                     nextTrimmedQuery !== trimmedQuery
                   ) {
+                    setSearchError(null);
                     setResults([]);
                     setTotal(0);
                     setSelectedIndex(-1);
@@ -541,14 +553,14 @@ export function RecipeSearchAutocomplete() {
               onKeyDown={
                 handleKeyDown
               }
-              className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground sm:text-base"
+              className="cocihub-search-input"
             />
           </div>
 
 
           <button
             type="submit"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand px-5 text-sm font-semibold text-inverse transition hover:bg-brand-hover sm:px-7"
+            className="cocihub-button cocihub-button--primary cocihub-button--lg cocihub-search-submit"
           >
             Buscar
           </button>
@@ -558,7 +570,7 @@ export function RecipeSearchAutocomplete() {
 
       {open ? (
         <div
-          className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-xl"
+          className="absolute left-0 right-0 top-full z-40 cocihub-search-panel"
         >
           {loading ? (
             <div
@@ -566,11 +578,24 @@ export function RecipeSearchAutocomplete() {
               className="flex items-center justify-center gap-2 px-5 py-6 text-sm text-muted-foreground"
             >
               <LoaderCircle
-                className="size-4 animate-spin"
+                className="size-4 animate-spin cocihub-search-spinner"
                 aria-hidden="true"
               />
 
               Buscando recetas...
+            </div>
+          ) : searchError ? (
+            <div role="status" className="px-5 py-6 text-center">
+              <p className="text-sm font-semibold cocihub-search-error">
+                {searchError === "invalid"
+                  ? "El texto de búsqueda no es válido"
+                  : "No hemos podido cargar las sugerencias"}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {searchError === "invalid"
+                  ? "Prueba con un texto de búsqueda diferente."
+                  : "Inténtalo de nuevo o utiliza Buscar."}
+              </p>
             </div>
           ) : results.length >
             0 ? (
@@ -617,14 +642,9 @@ export function RecipeSearchAutocomplete() {
                               false,
                             )
                         }
-                        className={
-                          selectedIndex ===
-                          index
-                            ? "flex items-center gap-4 rounded-xl bg-page-muted p-3 transition"
-                            : "flex items-center gap-4 rounded-xl p-3 transition hover:bg-page-muted"
-                        }
+                        className="cocihub-search-option"
                       >
-                        <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-page-muted">
+                        <div className="cocihub-search-thumb">
                           {recipe.imageUrl ? (
                             <img
                               src={
@@ -634,7 +654,7 @@ export function RecipeSearchAutocomplete() {
                               className="h-full w-full object-cover"
                             />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-brand">
+                            <div className="flex h-full w-full items-center justify-center cocihub-search-accent">
                               <ChefHat
                                 className="size-6"
                                 aria-hidden="true"
@@ -661,12 +681,12 @@ export function RecipeSearchAutocomplete() {
                           ) : null}
 
 
-                          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs cocihub-search-meta">
                             {recipe.totalMinutes >
                             0 ? (
                               <span className="inline-flex items-center gap-1">
                                 <Clock3
-                                  className="size-3.5 text-brand"
+                                  className="size-3.5 cocihub-search-accent"
                                   aria-hidden="true"
                                 />
 
@@ -709,7 +729,7 @@ export function RecipeSearchAutocomplete() {
                       false,
                     )
                 }
-                className="flex items-center justify-between gap-4 border-t border-border bg-page-muted/40 px-5 py-3.5 text-sm font-semibold text-brand transition hover:bg-page-muted hover:text-brand-hover"
+                className="cocihub-search-all"
               >
                 <span>
                   Ver todos los resultados para “

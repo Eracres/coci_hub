@@ -2455,3 +2455,16 @@ Approved main Phase 16 scope: 16.01 design system/identity; 16.02 header/navigat
 CTA original local report found and hashed; later footer and V1.4 byte verification also retained.
 
 <!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16 — Shared systems incremental checkpoint (2026-12-13)
+
+Entry: `0be2c427b42b1fec284861be556475b2ad4522d2` (Fuselage). This section supersedes earlier next-step instructions for shared systems; historical evidence is retained. Five shared component families integrated and initially accepted in local TEST, not full Phase 16 closure or release certification. Main actions formally closed remain 0/12 pending explicit scope reconciliation; official accumulated criteria **911/911** (842 historical + 69 distinct), zero new credits. Operator-reported observations: Fuselage 47 satisfactory of 48, Systems 36/36, compiled regression 8/8; accumulated 91 satisfactory of 92 observations, not distinct new criteria. No production authorization, deployment, migrations, new dependencies or worker activation. New checkpoint is consolidated only after local commit and remote SHA equality; do not infer its own SHA.
+
+CP-01: 13/13 source hashes before/after build; Next.js 16.5.1, optimized build exit 0, 33/33 generated, compile 9.3 s, TypeScript 13.8 s. ESLint and TypeScript previously PASS in final Feedback recovery. CP-02: operator-reported 8/8 compiled runtime checks; eight GET routes HTTP 200, status only. CP-03: 9/9 original reports indexed, failure and successful HTTP reports separately retained. `P16-RPC-01` remains open: three category summaries and one Home selection RPC messages during build (same pattern as Fuselage); no new RPC errors observed during operator runtime checks. Cause not verified. Non-blocking for this graphical checkpoint, review before release. No claim of full security, performance, accessibility or release certification. Historical release gates and evidence limitations remain.
+
+### Continuity — next work after verified remote checkpoint
+
+Stop Terminal 1 for maintenance, use Terminal 2 for local work, Terminal 3 remains stopped. Verify local and remote SHA, clean working tree and the checkpoint report. Then resume Home Fuselage V1.1 design under CH-MET-001: approved editorial search-first design, remove UI ornaments, preserve original logo/CTA/header/footer, actual data and links. Review any incremental design proposal before integration; no new work until checkpoint verified. Cultural carousel CH-ART-001: Mexican guacamole existing; Spanish paella provisional demo only, Japan ramen, Italy pasta, France croissant, India curry/naan pending artwork. Six cultures planned; 8 s dwell, ~800 ms fade, left/bottom progressive mask, same artwork both themes, arrows/dots/pause, manual interaction pauses, keyboard/swipe, reduced motion no autoplay, stable dimensions, deferred noninitial images, synchronized cultural card. No new DB polling or public bypass of protected recipe photos. Private production-reference assets stay outside Git and TEST; rights/approval required. Maintain separate action scope and future validation of unused primitives and states; no release authorization.
+
+<!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->

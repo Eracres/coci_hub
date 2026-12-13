@@ -88,13 +88,13 @@ export function RecipeCard({
     <article className="group h-full">
       <Link
         href={`/recipes/${recipe.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg"
+        className="cocihub-card cocihub-recipe-card"
       >
         {/* =================================================
             IMAGE
         ================================================= */}
 
-        <div className="relative aspect-[16/10] overflow-hidden bg-page-muted">
+        <div className="cocihub-card-media">
           {recipe.imageUrl ? (
             <img
               loading="lazy"
@@ -105,7 +105,7 @@ export function RecipeCard({
               alt={
                 recipe.title
               }
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.045]"
+              className="cocihub-card-photo"
             />
           ) : (
             <div className="flex h-full items-center justify-center px-6 text-center">
@@ -116,13 +116,13 @@ export function RecipeCard({
           )}
 
 
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
+
 
 
           {recipe.featured ? (
-            <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand shadow-sm backdrop-blur-sm">
+            <div className="cocihub-card-featured">
               <Star
-                className="size-3.5 fill-accent text-accent"
+                className="size-3.5 fill-current text-current"
                 aria-hidden="true"
               />
 
@@ -131,13 +131,7 @@ export function RecipeCard({
           ) : null}
 
 
-          {difficultyLabel ? (
-            <span className="absolute bottom-3 right-3 rounded-full border border-white/30 bg-black/45 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-              {
-                difficultyLabel
-              }
-            </span>
-          ) : null}
+
         </div>
 
 
@@ -151,7 +145,7 @@ export function RecipeCard({
               TITLE
           ================================================= */}
 
-          <h2 className="font-serif text-[1.35rem] font-bold leading-tight text-foreground transition-colors duration-200 group-hover:text-brand">
+          <h2 className="font-serif text-[1.35rem] font-bold leading-tight text-foreground transition-colors duration-200 group-hover:text-[var(--ch-card-brand)]">
             {
               recipe.title
             }
@@ -177,9 +171,9 @@ export function RecipeCard({
 
           {hasRatings ? (
             <div className="mt-4 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full cocihub-card-rating px-2.5 py-1 text-xs font-semibold">
                 <Star
-                  className="size-3.5 fill-accent text-accent"
+                  className="size-3.5 fill-current text-current"
                   aria-hidden="true"
                 />
 
@@ -211,12 +205,12 @@ export function RecipeCard({
               META
           ================================================= */}
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
             {recipe.totalMinutes >
             0 ? (
               <span className="inline-flex items-center gap-1.5">
                 <Clock3
-                  className="size-4 text-brand"
+                  className="size-4 cocihub-meta-icon"
                   aria-hidden="true"
                 />
 
@@ -230,7 +224,7 @@ export function RecipeCard({
             {recipe.baseServings ? (
               <span className="inline-flex items-center gap-1.5">
                 <Users
-                  className="size-4 text-secondary-hover"
+                  className="size-4 cocihub-meta-icon"
                   aria-hidden="true"
                 />
 
@@ -243,6 +237,9 @@ export function RecipeCard({
                   : "raciones"}
               </span>
             ) : null}
+            {difficultyLabel ? (
+              <span className="cocihub-card-difficulty" data-difficulty={recipe.difficulty}>{difficultyLabel}</span>
+            ) : null}
           </div>
 
 
@@ -252,7 +249,7 @@ export function RecipeCard({
 
           <div className="mt-auto pt-5">
             <div className="border-t border-border pt-4">
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors group-hover:text-brand-hover">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold cocihub-card-action">
                 Ver receta
 
                 <ArrowRight

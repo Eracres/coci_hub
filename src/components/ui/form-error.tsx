@@ -17,7 +17,7 @@ export function FormError({
     <p
       id={id}
       role="alert"
-      className="flex items-start gap-2 text-sm font-medium text-error"
+      className="cocihub-feedback cocihub-feedback--error flex items-start gap-2 text-sm font-medium"
     >
       <CircleAlert
         aria-hidden="true"

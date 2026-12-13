@@ -59,3 +59,48 @@ Private evidence root: `~/.local/state/cocihub/evidence/`. The following origina
 CTA original local report found and hashed; later footer and V1.4 byte verification also retained.
 
 <!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16 — Shared systems incremental checkpoint (2026-12-13)
+
+Entry: `0be2c427b42b1fec284861be556475b2ad4522d2` (Fuselage). This section supersedes earlier next-step instructions for shared systems; historical evidence is retained. Five shared component families integrated and initially accepted in local TEST, not full Phase 16 closure or release certification. Main actions formally closed remain 0/12 pending explicit scope reconciliation; official accumulated criteria **911/911** (842 historical + 69 distinct), zero new credits. Operator-reported observations: Fuselage 47 satisfactory of 48, Systems 36/36, compiled regression 8/8; accumulated 91 satisfactory of 92 observations, not distinct new criteria. No production authorization, deployment, migrations, new dependencies or worker activation. New checkpoint is consolidated only after local commit and remote SHA equality; do not infer its own SHA.
+
+CP-01: 13/13 source hashes before/after build; Next.js 16.5.1, optimized build exit 0, 33/33 generated, compile 9.3 s, TypeScript 13.8 s. ESLint and TypeScript previously PASS in final Feedback recovery. CP-02: operator-reported 8/8 compiled runtime checks; eight GET routes HTTP 200, status only. CP-03: 9/9 original reports indexed, failure and successful HTTP reports separately retained. `P16-RPC-01` remains open: three category summaries and one Home selection RPC messages during build (same pattern as Fuselage); no new RPC errors observed during operator runtime checks. Cause not verified. Non-blocking for this graphical checkpoint, review before release. No claim of full security, performance, accessibility or release certification. Historical release gates and evidence limitations remain.
+
+### Systems evidence index
+
+Private root `~/.local/state/cocihub/evidence/`. Nine digests verified against CP-03 reported manifest; two HTTP run digests calculated now. Original report bytes not committed. Failed reports retained. Manual acceptance file is a user-reported summary, not an original browser recording.
+
+| Relative report | Exit | SHA-256 |
+|---|---:|---|
+| `phase16-buttons-v10-1XMyi3/report.txt` | 0 | `e2404d89caeffd803c1250cc7ce2982eaa1ec920d01e47d7af0c6c7857e11ef4` |
+| `phase16-search-forms-v10-c0JiuR/report.txt` | 0 | `fdd846caa86e6cd1bc73f00aaaa626c53ccf1026ea0776a8c8ba439db349e172` |
+| `phase16-cards-v10-MX9w8E/report.txt` | 1 | `b318bbe245c667d29d04f1a987f1eb0409b559f71afd904435860686010cb097` |
+| `phase16-cards-v10-r1-KrwJtP/report.txt` | 1 | `22f448da2635ed1eea018d92cd9d9ad7d5d7d85af6baa998c4d98d84cbd593af` |
+| `phase16-cards-v10-r2-LbGIgx/report.txt` | 0 | `9014abd980b7a2dd09ca8ecc8a2cd21217f443f1af314ef347d7893ad199f978` |
+| `phase16-tags-v10-DNoHWm/report.txt` | 0 | `1dc242da84f1574287ee015c3a28af47eaab32938d201c779236439e638bba43` |
+| `phase16-feedback-v10-VLgAl5/report.txt` | 1 | `bcafa35627ec840110851773afb5719a87bb27f62a1658ab2842a2cdc54a8b03` |
+| `phase16-feedback-recovery-zMa1er/report.txt` | 0 | `b9c7ef962be3654257959dc2d2edfe57c0eba25880ff38050d9bbe47485b2ade` |
+| `phase16-systems-build-m7QURy/report.txt` | 0 | `e61e27ee6754080dc6ad6bf05a136ee05a61ae9e56c0ec74ea26dc0e9a48dc9d` |
+| `phase16-systems-evidence-MRewjs/report.txt` | 1 | `bb2a9d2d913f0b9ef40f41427980a6974ff122ae66c3c28563d64a2bc15dacf5` |
+| `phase16-systems-evidence-KdnPBq/report.txt` | 0 | `df484ace01eade1eb2442edb38d37da8aadd35d3bd79040cdeb0615eeaa40d3a` |
+
+Manual summary: `phase16-systems-evidence-KdnPBq/manual-acceptance.txt`, SHA-256 `2d952a79b1befc243f6ec8cf707c948e9dc6bd125474b96d8a523061a3bf05b0`. Documentation run and subsequent commit/remote verification report remain separate evidence.
+
+### Final accepted source paths and SHA-256
+
+- `src/app/(public)/categories/page.tsx` — `b768898cac8abdb36bb6ec607b8c318e249f02a9278d5485a4426a2cc94eb400`
+- `src/app/(public)/page.tsx` — `8eb8a6eca0b43a4fee14f8413870cbf7d2fabbe96479e00ae3443189e54dcf75`
+- `src/app/(public)/recipes/page.tsx` — `1985771c1c4133805871eaa5a9156c1904ffe9d150a8dc2021f744e482fc22b9`
+- `src/app/globals.css` — `2f930d939da6687082ee14d306075db38beda98fa6d580bed404b64168501a70`
+- `src/components/categories/category-card.tsx` — `acc6068ee1e07ddbdbef48534a902496d90808220a56142fc27d93c8c061d33c`
+- `src/components/errors/error-state.tsx` — `2c135b6291a01ae7df513cc9ea1912050d3f21aa2edfd119505ef983ad291f83`
+- `src/components/recipes/recipe-card.tsx` — `3c57e1847ed117dd51dcd6e20c0e772cf4aa5e20962ea85e2cdb60aac84206f2`
+- `src/components/recipes/recipe-search-autocomplete.tsx` — `3d2dea982b8f889c4a1f16994a3352ee799d987c5170dc5547bfcedf6c079882`
+- `src/components/ui/button.tsx` — `725139fa706aabc81c78f3bbc7e472fe812f1e43557679d087d297059dd08f62`
+- `src/components/ui/form-error.tsx` — `12ffaa3152e0becb0d050867098580098569d07fa3da55830fadfebad7bec2f7`
+- `src/components/ui/input.tsx` — `b5332bba844db6c2f6e4a66dc46904a006ff05281c7ae4a547be95ad230015fe`
+- `src/components/ui/select.tsx` — `492bbdf607f6faa105c0119ddea196cd1a8fd435248a81ff70bffd3e9077897c`
+- `src/components/ui/textarea.tsx` — `4c07ef05c258241aaacefeb70233bbb2940e47ee53e3c2d9baa3815567e57fbd`
+
+<!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->

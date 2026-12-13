@@ -148,7 +148,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/recipes"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-inverse shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-md"
+                className="cocihub-button cocihub-button--primary cocihub-button--lg"
               >
                 Explorar recetas
 
@@ -161,10 +161,10 @@ export default async function HomePage() {
 
               <Link
                 href="/categories"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 font-semibold text-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-secondary hover:bg-page-muted"
+                className="cocihub-button cocihub-button--secondary cocihub-button--lg"
               >
                 <BookOpen
-                  className="size-4 text-secondary-hover"
+                  className="size-4"
                   aria-hidden="true"
                 />
 

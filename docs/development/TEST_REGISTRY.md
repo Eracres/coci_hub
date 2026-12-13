@@ -1520,3 +1520,40 @@ Operator-reported manual acceptance, grouped (not independent automated tests):
 Footer static contrast minimum 4.64:1 light and 5.55:1 dark for specified text pairs; not full WCAG assessment. Runtime results are operator statements, not independent browser recordings or curl HTTP evidence. Previous V1.2 selector replaced by V1.4; do not credit both for same behavior. CTA original local report found and hashed; later footer and V1.4 byte verification also retained.
 
 <!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16 — Shared systems incremental checkpoint (2026-12-13)
+
+Entry: `0be2c427b42b1fec284861be556475b2ad4522d2` (Fuselage). This section supersedes earlier next-step instructions for shared systems; historical evidence is retained. Five shared component families integrated and initially accepted in local TEST, not full Phase 16 closure or release certification. Main actions formally closed remain 0/12 pending explicit scope reconciliation; official accumulated criteria **911/911** (842 historical + 69 distinct), zero new credits. Operator-reported observations: Fuselage 47 satisfactory of 48, Systems 36/36, compiled regression 8/8; accumulated 91 satisfactory of 92 observations, not distinct new criteria. No production authorization, deployment, migrations, new dependencies or worker activation. New checkpoint is consolidated only after local commit and remote SHA equality; do not infer its own SHA.
+
+CP-01: 13/13 source hashes before/after build; Next.js 16.5.1, optimized build exit 0, 33/33 generated, compile 9.3 s, TypeScript 13.8 s. ESLint and TypeScript previously PASS in final Feedback recovery. CP-02: operator-reported 8/8 compiled runtime checks; eight GET routes HTTP 200, status only. CP-03: 9/9 original reports indexed, failure and successful HTTP reports separately retained. `P16-RPC-01` remains open: three category summaries and one Home selection RPC messages during build (same pattern as Fuselage); no new RPC errors observed during operator runtime checks. Cause not verified. Non-blocking for this graphical checkpoint, review before release. No claim of full security, performance, accessibility or release certification. Historical release gates and evidence limitations remain.
+
+### Validation register (operator-reported manual checks)
+
+| Group | PASS | Total | Coverage |
+|---|---:|---:|---|
+| Buttons | 5 | 5 | Themes, hover/focus, two Home links, mobile |
+| Search | 8 | 8 | Themes, real suggestions/images, keyboard, navigation, empty/rapid input, connection error/recovery, mobile |
+| Cards | 8 | 8 | Themes, photos/metadata, iconography, art/fallback, links/data, motion/focus, mobile |
+| Tags | 8 | 8 | Themes, difficulty, gold distinctions, metadata, data absence, card coherence, mobile |
+| Feedback | 7 | 7 | Themes, empty search, invalid search, out-of-range recovery, regression, mobile |
+| Compiled runtime | 8 | 8 | Home, catalogue, categories, autocomplete, states, themes, sitemap, no new RPC messages observed |
+
+HTTP status observations from CP-03 successful run (seconds, single local request each):
+
+| Route | Status | Seconds |
+|---|---:|---:|
+| / | 200 | 0.272723 |
+| /recipes | 200 | 0.699568 |
+| /categories | 200 | 0.449452 |
+| /categories/cocina-mexicana | 200 | 0.341276 |
+| /recipes?search=zzztie999 | 200 | 0.281767 |
+| /api/recipes/search-suggestions?q=pollo | 200 | 0.214920 |
+| /sitemap.xml | 200 | 0.151743 |
+| /robots.txt | 200 | 0.074599 |
+
+Status only, not body validation, load test or production performance. Prior phase 15 automated/SQL evidence not rerun or recredited here.
+
+Incidents retained: Cards V1.0 duplicated star anchor (preflight stop), R1 static-components lint failure (R2 static JSX fixed), Feedback second/failed preflight against already-installed tree (recovery exact bytes and static PASS; first successful original not established), CP-03 initial connection refused (all eight GET requests blocked, no route regression proven; restart and subsequent HTTP 8/8 PASS). No reset or fabricated original reports.
+
+<!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->

@@ -1172,3 +1172,22 @@ Implemented and accepted in local TEST: theme foundation with early bootstrap, l
 - `src/lib/theme/theme-bootstrap.ts`
 
 <!-- PHASE-16-FUSELAGE-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16 — Shared systems incremental checkpoint (2026-12-13)
+
+Entry: `0be2c427b42b1fec284861be556475b2ad4522d2` (Fuselage). This section supersedes earlier next-step instructions for shared systems; historical evidence is retained. Five shared component families integrated and initially accepted in local TEST, not full Phase 16 closure or release certification. Main actions formally closed remain 0/12 pending explicit scope reconciliation; official accumulated criteria **911/911** (842 historical + 69 distinct), zero new credits. Operator-reported observations: Fuselage 47 satisfactory of 48, Systems 36/36, compiled regression 8/8; accumulated 91 satisfactory of 92 observations, not distinct new criteria. No production authorization, deployment, migrations, new dependencies or worker activation. New checkpoint is consolidated only after local commit and remote SHA equality; do not infer its own SHA.
+
+CP-01: 13/13 source hashes before/after build; Next.js 16.5.1, optimized build exit 0, 33/33 generated, compile 9.3 s, TypeScript 13.8 s. ESLint and TypeScript previously PASS in final Feedback recovery. CP-02: operator-reported 8/8 compiled runtime checks; eight GET routes HTTP 200, status only. CP-03: 9/9 original reports indexed, failure and successful HTTP reports separately retained. `P16-RPC-01` remains open: three category summaries and one Home selection RPC messages during build (same pattern as Fuselage); no new RPC errors observed during operator runtime checks. Cause not verified. Non-blocking for this graphical checkpoint, review before release. No claim of full security, performance, accessibility or release certification. Historical release gates and evidence limitations remain.
+
+### Shared systems implemented
+
+- Buttons V1.0: semantic variants, 12 px radius, visible focus, reduced motion; two Home actions integrated. Other variants/loading/disabled not fully live validated because no direct consumers.
+- Search & Forms V1.0: 2-character threshold, 280 ms debounce, abort and no-store API preserved; distinguish invalid search/failed suggestion request from empty results. Input, Select, Textarea styled; no direct consumers found at integration, runtime acceptance pending. Preserve native selection and field contracts.
+- Cards V1.0 R2: recipe photo 16:10, 20 px radius, 3 px hover lift, 2.5% image scale, difficulty outside photo; original lazy loading, protected URL, conditions and links retained. General category icons with static JSX mapping and generic fallback, existing approved Mexican art only, cultural fallback where art unavailable.
+- Tags & Metadata V1.0: difficulty salvia/mostaza/terracota, neutral times/servings/counters, gold rating/featured. Missing data not invented. Dietary tags and allergen detail remain for recipe-detail action; preserve coverage and safety notices.
+- Feedback & States V1.0: semantic success/info/warning/error/empty/loading styles; existing public error and form error, catalogue invalid/out-of-range/empty states, empty category state restyled. Existing reset, links, messages, conditions and form alert role preserved. Success/loading without actual consumers, global error recovery and form validation not live exercised here; empty category branch not established by manual tests. Notification logic unchanged.
+
+Preserve original chef logo, header, compact V1.4 theme, CTA, footer, original protected images, API/RPC boundaries, RLS, auth, role checks and existing feature contracts. No new periodic DB queries or backend changes. CH-MET-001, CH-ART-001, CH-UI-001 and CH-UI-002 remain binding.
+
+<!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->

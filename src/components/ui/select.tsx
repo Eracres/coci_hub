@@ -15,24 +15,7 @@ export function Select({
     <div className="relative">
       <select
         aria-invalid={hasError || undefined}
-        className={`
-          min-h-11 w-full appearance-none rounded-md border bg-surface
-          px-4 pr-11 text-base text-foreground
-          shadow-[var(--shadow-xs)]
-          transition-colors duration-150
-          hover:border-border-strong
-          focus:border-brand focus:outline-none
-          focus:ring-[3px] focus:ring-brand/20
-          disabled:cursor-not-allowed
-          disabled:bg-page-muted
-          disabled:text-disabled
-          ${
-            hasError
-              ? "border-error focus:border-error focus:ring-error/20"
-              : "border-border"
-          }
-          ${className}
-        `}
+        className={`cocihub-field cocihub-field--select ${hasError ? "cocihub-field--error" : ""} ${className}`}
         {...props}
       >
         {children}

@@ -832,8 +832,8 @@ export default async function CategoriesPage() {
       0 ? (
         <section className="py-16">
           <Container>
-            <div className="rounded-3xl border border-dashed border-border-strong bg-surface px-6 py-16 text-center shadow-sm">
-              <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-secondary/20 text-secondary-hover">
+            <div className="cocihub-state-panel px-6 py-16 text-center">
+              <span className="cocihub-state-icon cocihub-feedback--empty mx-auto size-14">
                 <ChefHat
                   className="size-7"
                   aria-hidden="true"

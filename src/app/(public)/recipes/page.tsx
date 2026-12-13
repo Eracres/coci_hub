@@ -435,7 +435,8 @@ export default async function RecipesPage({
         )}
 
         {invalidSearch ? (
-          <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
+          <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--warning mx-auto mb-4 size-14 text-2xl font-semibold">!</span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               Búsqueda no válida
             </h2>
@@ -453,7 +454,8 @@ export default async function RecipesPage({
             </Link>
           </section>
         ) : pageOutOfRange ? (
-          <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
+          <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--info mx-auto mb-4 size-14 text-2xl font-semibold">i</span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               Esta página no está disponible
             </h2>
@@ -499,7 +501,8 @@ export default async function RecipesPage({
             />
           </>
         ) : (
-          <section className="mt-6 rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-16 text-center">
+          <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--empty mx-auto mb-4 size-14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-7"><path d="M6 13a5 5 0 0 1 1-9 5 5 0 0 1 10 0 5 5 0 0 1 1 9v7H6z"/><path d="M6 17h12"/></svg></span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               {hasActiveFilters
                 ? "No encontramos recetas"

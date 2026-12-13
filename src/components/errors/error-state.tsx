@@ -32,8 +32,8 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-3xl items-center justify-center px-4 py-16">
-      <div className="w-full rounded-3xl border border-error/25 bg-surface p-6 text-center shadow-md sm:p-10">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-error/10 text-error">
+      <div className="cocihub-state-panel w-full p-6 text-center sm:p-10">
+        <span className="cocihub-state-icon mx-auto size-16 cocihub-feedback--error">
           <AlertTriangle
             className="size-8"
             aria-hidden="true"
@@ -41,7 +41,7 @@ export function ErrorState({
         </span>
 
 
-        <p className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-error">
+        <p className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] cocihub-feedback-error-text">
           Algo no ha salido como
           esperábamos
         </p>
@@ -63,7 +63,7 @@ export function ErrorState({
             onClick={
               reset
             }
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-inverse shadow-sm transition hover:bg-brand-hover"
+            className="cocihub-button cocihub-button--primary cocihub-button--lg"
           >
             <RefreshCcw
               className="size-4"
@@ -77,7 +77,7 @@ export function ErrorState({
           {showHomeLink ? (
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 font-semibold text-foreground transition hover:bg-page-muted"
+              className="cocihub-button cocihub-button--outline cocihub-button--lg"
             >
               <Home
                 className="size-4"

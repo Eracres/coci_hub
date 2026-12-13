@@ -1,14 +1,6 @@
-import type {
-  ButtonHTMLAttributes,
-  ReactNode,
-} from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "danger";
-
+type ButtonVariant = "primary" | "secondary" | "outline" | "tertiary" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -16,26 +8,6 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
-};
-
-const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-brand text-inverse hover:bg-brand-hover border-transparent",
-
-  secondary:
-    "border-brand bg-surface text-brand hover:bg-surface-hover",
-
-  tertiary:
-    "border-transparent bg-transparent text-foreground hover:bg-page-muted",
-
-  danger:
-    "border-transparent bg-error text-inverse hover:opacity-90",
-};
-
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3 text-sm",
-  md: "min-h-11 px-4 text-base",
-  lg: "min-h-13 px-6 text-base",
 };
 
 export function Button({
@@ -48,33 +20,19 @@ export function Button({
   type = "button",
   ...props
 }: ButtonProps) {
-  const isDisabled = disabled || isLoading;
+  const isDisabled = Boolean(disabled || isLoading);
 
   return (
     <button
+      {...props}
       type={type}
       disabled={isDisabled}
-      aria-disabled={isDisabled}
-      className={`
-        inline-flex items-center justify-center gap-2
-        rounded-md border font-semibold
-        transition-colors duration-150
-        focus-visible:outline-none
-        disabled:cursor-not-allowed disabled:opacity-50
-        ${variantClasses[variant]}
-        ${sizeClasses[size]}
-        ${className}
-      `}
-      {...props}
+      aria-disabled={isDisabled || props["aria-disabled"]}
+      aria-busy={isLoading || props["aria-busy"]}
+      className={`cocihub-button cocihub-button--${variant} cocihub-button--${size} ${className}`}
     >
-      {isLoading && (
-        <span
-          aria-hidden="true"
-          className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"
-        />
-      )}
-
-      <span>{isLoading ? "Cargando..." : children}</span>
+      {isLoading && <span className="cocihub-button-spinner" aria-hidden="true" />}
+      <span className="cocihub-button-label">{isLoading ? "Cargando..." : children}</span>
     </button>
   );
 }

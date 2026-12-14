@@ -1088,3 +1088,51 @@ Preserve original chef logo, header, compact V1.4 theme, CTA, footer, original p
 - `src/components/ui/textarea.tsx` — `4c07ef05c258241aaacefeb70233bbb2940e47ee53e3c2d9baa3815567e57fbd`
 
 <!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16.03 — Home incremental checkpoint (2026-12-14)
+
+Entry checkpoint `a0f08198fefb7ecc31919f38c3da47be086dee5a`. Home blocks A–E accepted in local TEST; F CP-01–03 passed, CP-04 documentation here, CP-05 commit and remote verification pending. This supersedes older Home next-step instructions, preserving historical records. Home action 16.03 can be marked consolidated only after CP-05; do not infer its new SHA or close other main actions automatically. Main-action accounting still requires explicit reconciliation (prior formal baseline 0/12). 911/911 distinct accumulated criteria unchanged; 130 satisfactory manual observations (91 previous + 39 Home), not new criteria. No production authorization or release certification.
+
+CP-01: 24 exact paths/hashes before and after build, Next.js 16.5.1, exit 0, 33/33 static-generation tasks, compile 14.3 s, TypeScript 15.5 s. Public TEST URL and presence of publishable key verified, not all service credentials. CP-02: 7/7 operator-reported compiled runtime checks; 34/34 HTTP 200 with selected HTML/JSON/XML checks and 20/20 served WebP byte hashes. CP-03: nine original report hashes verified, tenth runtime report indexed now. No migrations, new dependencies, new periodic DB requests, production deployment or worker activation. ESLint/TypeScript passed during integration. Preserve protected recipe image/auth/RLS and RPC contracts; new public assets are only approved editorial art.
+
+P16-RPC-01 remains open: three category summaries and one Home selection RPC messages during build; no new RPC errors observed by operator during runtime. Root cause unverified; investigate before release. P16-HOME-ART-01: earlier aesthetic concern addressed by accepted enlarged chamfer, carousel and editorial sections; overall Home acceptance reported. Formal aesthetic closure to be confirmed in checkpoint review, not a functional blocker. No full release, accessibility, load or security regression claimed.
+
+### Home design and implementation
+
+- 16.03.A Hero V1.2: wider layout, prominent CociHub brand, shorter slogan/copy, full-width search and existing actions. Original Mexican guacamole retained in original location.
+- 16.03.B: ten countries, twenty PNG masters approved in conversation; twenty optimized WebP deployed locally (about 6.59 MiB combined, 800×600 labels and 1440 px wide panoramas; derived by selection/reframing where needed, no stretching). CH-ART-002: independent label 4:3 and panorama 16:9 or 16:10 per country, PNG masters retained separately, WebP for web, kebab-case `cocina-{slug}-etiqueta.webp` / `-panoramica.webp`. CH-ART-001 oil impasto direction remains binding. Do not assume third-party reference rights or import private production references.
+- 16.03.C Carousel V1.4: enlarged art, diagonal chamfer/soft fade, integrated synchronized culture card; 8 s dwell and 800 ms transition, arrows/dots/pause, manual interaction pauses, keyboard/swipe, reduced motion; compact pause/play icon visual 28 px, target 44 px. Existing category response determines eligible slides, no periodic DB requests. `src/config/cuisine-art.ts`, `src/components/layout/home-cuisine-carousel.tsx`, `public/cuisine-art/`.
+- 16.03.D Home cultural section: up to six real public categories with 4:3 art, real counters including zero; preserve general categories without duplicating highlighted cultures. Individual category pages not redesigned yet.
+- 16.03.E: lead featured recipe editorial composition; remaining featured/latest data and existing routes, missing-image/no-recipes states retained; no changes to selection RPC (max three featured and three latest, no duplicates), photo security, CTA/header/footer. Actual alternative data scenarios not individually established by overall visual acceptance.
+
+Six linked cultures and six carousel indicators observed: Mexico, Spain, Japan, Italy, France, India. Korea, Greece, Morocco, Turkey assets served correctly but slugs not linked in current category index; not proof of DB absence. Investigate actual catalogue/taxonomy in 16.04 without inserting categories artificially. Keep existing original guacamole artwork, shared UI and search unchanged. CH-MET-001, CH-UI-001/002 remain binding.
+
+### Accepted Home paths and SHA-256
+
+- `public/cuisine-art/cocina-coreana/cocina-coreana-etiqueta.webp` — `96d045c61f949bc442b5641eaf2aa2fbbc1a9050c1b4dbc9798f0fa832e23cb3`
+- `public/cuisine-art/cocina-coreana/cocina-coreana-panoramica.webp` — `0c65a5d47a53b05b87fd32cdc90522b534d330313fc825f9ad19224c12e87e6c`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-etiqueta.webp` — `749318d265ee0ea9930c3abb97bd01886855b0c72708bccb831076ba5efed265`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-panoramica.webp` — `623b657d0f6ddeba646d3ef2ccacb810e45a6dcbdb2af26fe207777a11a7146b`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-etiqueta.webp` — `dc8724be7def39e81c8752159d9e0e38492d7a8a2baa4f8b7a95e6eab9f313fe`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-panoramica.webp` — `4dbd56bd7070c02bed0137a462dddc489353dddd9913e87fd60eea07e4702dc9`
+- `public/cuisine-art/cocina-griega/cocina-griega-etiqueta.webp` — `d63bc1ef1f555da541af279d0440e4306a53679708c95da9879dd679e9dc4b82`
+- `public/cuisine-art/cocina-griega/cocina-griega-panoramica.webp` — `57e1fcb2d8ee7f0f723c1a8f42255f082f5832fd378d2b4562d04221fd74aaa3`
+- `public/cuisine-art/cocina-india/cocina-india-etiqueta.webp` — `d62b91a87c125bcfa0864b0f1b28c8b3b1bbbacc765315333516d6d0e5d2946d`
+- `public/cuisine-art/cocina-india/cocina-india-panoramica.webp` — `a9a20ccf693b5f02a2f92a23d085a08ebd60bcbc2e0e06095678345e6dc62c11`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-etiqueta.webp` — `9e1e781e94ecbe7cd5a5f551ce2b797e60b3a5cc414afb1e3f61a4e3a78d0ad1`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-panoramica.webp` — `1e3a7e7ab2a67bcc96fa65da3cb9bb4b36ed5b3925f5ad8123a283dcb9dc800a`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-etiqueta.webp` — `ea46a9cb44a786ee935c1191af1c064b0ff81f8f4910fd5be24de5608867d3f8`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-panoramica.webp` — `a51fe205678ca32f03dc67d1163929014c5ba57921b6df21d594e2679c8e13e8`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-etiqueta.webp` — `d5c34a65a3f8ef5b556548cc90e99f701240406ca94eec5ba91a7e276eb0d614`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-panoramica.webp` — `f83bf960ae6f64c58a21ec98f11c88ad5b6740578c488c58c4a0efbc59de0dc1`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-etiqueta.webp` — `98727e0c6e39c4b2eacb2446aac424c0e0c18d7f458329c9b40cbca4ed7a217c`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-panoramica.webp` — `d8a79021fcd2569bd7b621534fb81c3a4bd1fc241f9a1550af8e45df2d8e46f8`
+- `public/cuisine-art/cocina-turca/cocina-turca-etiqueta.webp` — `8816c8ce8e63d0ae68c1caa94a7de2efb1fb802d9c1e4386d1347e197f5726c3`
+- `public/cuisine-art/cocina-turca/cocina-turca-panoramica.webp` — `0779e077dcda5fdc0dd75f870a0c58ac5434e331d6736270c92608ff6cc7fb49`
+- `src/app/(public)/page.tsx` — `df8bff9cb747cb67b6e503982706ef0435baed6d68e26304812559c4544bee7d`
+- `src/app/globals.css` — `9028a58439a72607df212d1628a21be8548da5eda28a2e40ec5d416bb98fe3bc`
+- `src/components/layout/home-cuisine-carousel.tsx` — `aa01a1a2f3514a56110e86fa762250715cbe02b50704b70d68f1d960e20fc3f6`
+- `src/config/cuisine-art.ts` — `43a18af752a8aa7ca3a8f8682bdc7b2a3b3551740567b81bc1c442f1b0619b83`
+
+<!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->

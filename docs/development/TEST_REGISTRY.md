@@ -1557,3 +1557,29 @@ Status only, not body validation, load test or production performance. Prior pha
 Incidents retained: Cards V1.0 duplicated star anchor (preflight stop), R1 static-components lint failure (R2 static JSX fixed), Feedback second/failed preflight against already-installed tree (recovery exact bytes and static PASS; first successful original not established), CP-03 initial connection refused (all eight GET requests blocked, no route regression proven; restart and subsequent HTTP 8/8 PASS). No reset or fabricated original reports.
 
 <!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16.03 — Home incremental checkpoint (2026-12-14)
+
+Entry checkpoint `a0f08198fefb7ecc31919f38c3da47be086dee5a`. Home blocks A–E accepted in local TEST; F CP-01–03 passed, CP-04 documentation here, CP-05 commit and remote verification pending. This supersedes older Home next-step instructions, preserving historical records. Home action 16.03 can be marked consolidated only after CP-05; do not infer its new SHA or close other main actions automatically. Main-action accounting still requires explicit reconciliation (prior formal baseline 0/12). 911/911 distinct accumulated criteria unchanged; 130 satisfactory manual observations (91 previous + 39 Home), not new criteria. No production authorization or release certification.
+
+CP-01: 24 exact paths/hashes before and after build, Next.js 16.5.1, exit 0, 33/33 static-generation tasks, compile 14.3 s, TypeScript 15.5 s. Public TEST URL and presence of publishable key verified, not all service credentials. CP-02: 7/7 operator-reported compiled runtime checks; 34/34 HTTP 200 with selected HTML/JSON/XML checks and 20/20 served WebP byte hashes. CP-03: nine original report hashes verified, tenth runtime report indexed now. No migrations, new dependencies, new periodic DB requests, production deployment or worker activation. ESLint/TypeScript passed during integration. Preserve protected recipe image/auth/RLS and RPC contracts; new public assets are only approved editorial art.
+
+P16-RPC-01 remains open: three category summaries and one Home selection RPC messages during build; no new RPC errors observed by operator during runtime. Root cause unverified; investigate before release. P16-HOME-ART-01: earlier aesthetic concern addressed by accepted enlarged chamfer, carousel and editorial sections; overall Home acceptance reported. Formal aesthetic closure to be confirmed in checkpoint review, not a functional blocker. No full release, accessibility, load or security regression claimed.
+
+### Home validation register
+
+| Group | PASS | Total |
+|---|---:|---:|
+| Hero V1.0 | 8 | 8 |
+| Hero V1.2 | 7 | 7 |
+| Carousel V1.3 | 10 | 10 |
+| Home categories V1.0 | 7 | 7 |
+| Compiled manual regression | 7 | 7 |
+| Home individual observations | 39 | 39 |
+
+V1.4 and editorial overall visual acceptance recorded separately, no additional individual checks credited. HTTP: 14 non-art GET responses and 20 art GET responses, all 200. Home contains brand, carousel, cultural cards, featured/latest sections; six category headings and one recipe detail heading; JSON parsing and XML sitemap root checked. Single local request timings (seconds): Home .566; recipes .467; categories .176; cultural details .157–.254; empty-search .200; suggestions .072; sitemap .103; robots .012; recipe detail .636; assets .003–.005. No production performance inference. HTTP does not establish all content, client interactions or RPC absence. No artificial mutations to reproduce absent scenarios.
+
+Incidents retained: V1.3 missing ZIP preflight (exit 1, rerun PASS); initial build port 3100 occupied (exit 1, stop server then PASS). Historical P16-RPC-01 persists. Prior release gates retained.
+
+<!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->

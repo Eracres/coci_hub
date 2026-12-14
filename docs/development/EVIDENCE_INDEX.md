@@ -104,3 +104,60 @@ Manual summary: `phase16-systems-evidence-KdnPBq/manual-acceptance.txt`, SHA-256
 - `src/components/ui/textarea.tsx` — `4c07ef05c258241aaacefeb70233bbb2940e47ee53e3c2d9baa3815567e57fbd`
 
 <!-- PHASE-16-SYSTEMS-CHECKPOINT: 2026-12-13 -->
+
+
+## Phase 16.03 — Home incremental checkpoint (2026-12-14)
+
+Entry checkpoint `a0f08198fefb7ecc31919f38c3da47be086dee5a`. Home blocks A–E accepted in local TEST; F CP-01–03 passed, CP-04 documentation here, CP-05 commit and remote verification pending. This supersedes older Home next-step instructions, preserving historical records. Home action 16.03 can be marked consolidated only after CP-05; do not infer its new SHA or close other main actions automatically. Main-action accounting still requires explicit reconciliation (prior formal baseline 0/12). 911/911 distinct accumulated criteria unchanged; 130 satisfactory manual observations (91 previous + 39 Home), not new criteria. No production authorization or release certification.
+
+CP-01: 24 exact paths/hashes before and after build, Next.js 16.5.1, exit 0, 33/33 static-generation tasks, compile 14.3 s, TypeScript 15.5 s. Public TEST URL and presence of publishable key verified, not all service credentials. CP-02: 7/7 operator-reported compiled runtime checks; 34/34 HTTP 200 with selected HTML/JSON/XML checks and 20/20 served WebP byte hashes. CP-03: nine original report hashes verified, tenth runtime report indexed now. No migrations, new dependencies, new periodic DB requests, production deployment or worker activation. ESLint/TypeScript passed during integration. Preserve protected recipe image/auth/RLS and RPC contracts; new public assets are only approved editorial art.
+
+P16-RPC-01 remains open: three category summaries and one Home selection RPC messages during build; no new RPC errors observed by operator during runtime. Root cause unverified; investigate before release. P16-HOME-ART-01: earlier aesthetic concern addressed by accepted enlarged chamfer, carousel and editorial sections; overall Home acceptance reported. Formal aesthetic closure to be confirmed in checkpoint review, not a functional blocker. No full release, accessibility, load or security regression claimed.
+
+### Home evidence index
+
+Private root `~/.local/state/cocihub/evidence/`; original reports retained, not committed. Nine reported hashes independently recomputed locally, tenth digest recorded here.
+
+| Relative report | Exit | SHA-256 |
+|---|---:|---|
+| `phase16-home-hero-v10-pr7yk5/report.txt` | 0 | `548e7a989e94c23f3c87cf6e891f156bdd2190bc35c7608c0bc7a9072cc6bba8` |
+| `phase16-home-hero-v12-51R0Qw/report.txt` | 0 | `297b1405903257a990a2388924928e2d5b199ef8c477fa85c77a4d4b7815e2ae` |
+| `phase16-home-carousel-v13-XmiFJf/report.txt` | 1 | `3520d952e08753c179e0f3b6b5fd50c7c29a3a17ca666d6a6734e2fd6668b539` |
+| `phase16-home-carousel-v13-DVR445/report.txt` | 0 | `4e79621f31454e64778c543feeb9ae95980dce7052102b947849a6d821f1ff53` |
+| `phase16-home-carousel-v14-kSNh4w/report.txt` | 0 | `e5903e91b337c58ca22778d35fc699dfd3eb0e6dfbcf3e9c1b4309e38335f849` |
+| `phase16-home-categories-v10-GdlhOf/report.txt` | 0 | `77f38c7dc7f82901a018aff593652a5611b078bbe90c829472825581264314f2` |
+| `phase16-home-editorial-v10-HmlHQr/report.txt` | 0 | `46cfe7938b81e40dd51e0475019c758ccbe01d4373925e9a005af38b9ae9fd71` |
+| `phase16-home-build-9eWTLH/report.txt` | 1 | `82cb35fed3c3642d8fb44a0155a16fb86259a343722ddf3ef116c4c31cef33dc` |
+| `phase16-home-build-mL0a9l/report.txt` | 0 | `2810295aca2e0a6469f5511e2acb78fa447af46ed2e48b45af975d54d477758e` |
+| `phase16-home-runtime-aQ4GFu/report.txt` | 0 | `5c441d77ace58d8b7fb602d829a6efce6dc978eb9b541bafb9ecea9f0cb94767` |
+
+Operator acceptance transcription: `phase16-home-docs-i9eTs9/manual-acceptance.txt`, SHA-256 `e671551a3c5da66a27d1d654aae37fd61cf55c81b47b20888350f50fd8f75a79`. This is testimony, not a new original browser recording.
+
+### Accepted Home paths and SHA-256
+
+- `public/cuisine-art/cocina-coreana/cocina-coreana-etiqueta.webp` — `96d045c61f949bc442b5641eaf2aa2fbbc1a9050c1b4dbc9798f0fa832e23cb3`
+- `public/cuisine-art/cocina-coreana/cocina-coreana-panoramica.webp` — `0c65a5d47a53b05b87fd32cdc90522b534d330313fc825f9ad19224c12e87e6c`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-etiqueta.webp` — `749318d265ee0ea9930c3abb97bd01886855b0c72708bccb831076ba5efed265`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-panoramica.webp` — `623b657d0f6ddeba646d3ef2ccacb810e45a6dcbdb2af26fe207777a11a7146b`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-etiqueta.webp` — `dc8724be7def39e81c8752159d9e0e38492d7a8a2baa4f8b7a95e6eab9f313fe`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-panoramica.webp` — `4dbd56bd7070c02bed0137a462dddc489353dddd9913e87fd60eea07e4702dc9`
+- `public/cuisine-art/cocina-griega/cocina-griega-etiqueta.webp` — `d63bc1ef1f555da541af279d0440e4306a53679708c95da9879dd679e9dc4b82`
+- `public/cuisine-art/cocina-griega/cocina-griega-panoramica.webp` — `57e1fcb2d8ee7f0f723c1a8f42255f082f5832fd378d2b4562d04221fd74aaa3`
+- `public/cuisine-art/cocina-india/cocina-india-etiqueta.webp` — `d62b91a87c125bcfa0864b0f1b28c8b3b1bbbacc765315333516d6d0e5d2946d`
+- `public/cuisine-art/cocina-india/cocina-india-panoramica.webp` — `a9a20ccf693b5f02a2f92a23d085a08ebd60bcbc2e0e06095678345e6dc62c11`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-etiqueta.webp` — `9e1e781e94ecbe7cd5a5f551ce2b797e60b3a5cc414afb1e3f61a4e3a78d0ad1`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-panoramica.webp` — `1e3a7e7ab2a67bcc96fa65da3cb9bb4b36ed5b3925f5ad8123a283dcb9dc800a`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-etiqueta.webp` — `ea46a9cb44a786ee935c1191af1c064b0ff81f8f4910fd5be24de5608867d3f8`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-panoramica.webp` — `a51fe205678ca32f03dc67d1163929014c5ba57921b6df21d594e2679c8e13e8`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-etiqueta.webp` — `d5c34a65a3f8ef5b556548cc90e99f701240406ca94eec5ba91a7e276eb0d614`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-panoramica.webp` — `f83bf960ae6f64c58a21ec98f11c88ad5b6740578c488c58c4a0efbc59de0dc1`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-etiqueta.webp` — `98727e0c6e39c4b2eacb2446aac424c0e0c18d7f458329c9b40cbca4ed7a217c`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-panoramica.webp` — `d8a79021fcd2569bd7b621534fb81c3a4bd1fc241f9a1550af8e45df2d8e46f8`
+- `public/cuisine-art/cocina-turca/cocina-turca-etiqueta.webp` — `8816c8ce8e63d0ae68c1caa94a7de2efb1fb802d9c1e4386d1347e197f5726c3`
+- `public/cuisine-art/cocina-turca/cocina-turca-panoramica.webp` — `0779e077dcda5fdc0dd75f870a0c58ac5434e331d6736270c92608ff6cc7fb49`
+- `src/app/(public)/page.tsx` — `df8bff9cb747cb67b6e503982706ef0435baed6d68e26304812559c4544bee7d`
+- `src/app/globals.css` — `9028a58439a72607df212d1628a21be8548da5eda28a2e40ec5d416bb98fe3bc`
+- `src/components/layout/home-cuisine-carousel.tsx` — `aa01a1a2f3514a56110e86fa762250715cbe02b50704b70d68f1d960e20fc3f6`
+- `src/config/cuisine-art.ts` — `43a18af752a8aa7ca3a8f8682bdc7b2a3b3551740567b81bc1c442f1b0619b83`
+
+<!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->

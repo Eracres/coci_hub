@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import { HomeCuisineCarousel } from "@/components/layout/home-cuisine-carousel";
+import { getHomeCuisineSlides } from "@/config/cuisine-art";
 
 import {
   ArrowRight,
@@ -6,8 +9,9 @@ import {
   ChefHat,
   Clock3,
   Grid2X2,
-  Sparkles,
   UsersRound,
+  Star,
+  Users,
 } from "lucide-react";
 
 import {
@@ -48,6 +52,15 @@ export default async function HomePage() {
   } = selection;
 
 
+  const cuisineSlides = getHomeCuisineSlides(categories);
+
+  const categoryBySlug = new Map(categories.map(category => [category.slug, category]));
+  const featuredCuisines = cuisineSlides.flatMap(slide => {
+    const category = categoryBySlug.get(slide.slug);
+    return category ? [{ ...slide, recipeCount: category.recipeCount }] : [];
+  }).slice(0, 6);
+  const featuredCuisineSlugs = new Set(featuredCuisines.map(cuisine => cuisine.slug));
+
   const activeCategories =
     categories.filter(
       (
@@ -58,11 +71,9 @@ export default async function HomePage() {
     );
 
 
-  const visibleCategories =
-    activeCategories.slice(
-      0,
-      6,
-    );
+  const visibleCategories = activeCategories
+    .filter(category => !featuredCuisineSlugs.has(category.slug))
+    .slice(0, 6);
 
 
   const hasRecipes =
@@ -77,109 +88,35 @@ export default async function HomePage() {
           HERO
       =================================================== */}
 
-      <section className="relative border-b border-border bg-page">
-
-        {/* Future:
-            estos laterales podrán alojar imágenes temáticas
-            configurables desde Administración.
-        */}
-
-        <div
-          className="pointer-events-none absolute -left-40 top-16 size-80 rounded-full bg-secondary/15 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div
-          className="pointer-events-none absolute -right-40 top-10 size-96 rounded-full bg-brand/10 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <Container className="relative py-16 md:py-20 lg:py-24">
-
-          <div className="mx-auto max-w-5xl text-center">
-
-            {/* =================================================
-                BADGE
-            ================================================= */}
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-4 py-2 text-sm font-semibold text-brand">
-              <Sparkles
-                className="size-4"
-                aria-hidden="true"
-              />
-
-              Tu rincón para cocinar, aprender y compartir
+      <section className="cocihub-home-hero border-b border-border bg-page">
+        <Container className="cocihub-home-hero-container py-8 md:py-10 lg:py-12">
+          <div className="cocihub-home-hero-grid">
+            <div className="cocihub-home-hero-copy">
+              <h1 className="cocihub-home-hero-brand font-serif font-bold text-foreground">
+                Coci<span>Hub</span>
+              </h1>
+              <p className="cocihub-home-hero-title font-serif font-bold text-foreground">
+                El mundo se cocina <span>contigo.</span>
+              </p>
+              <p className="cocihub-home-hero-lead text-muted-foreground">
+                Descubre recetas caseras que inspiren tu cocina.
+              </p>
             </div>
-
-
-            {/* =================================================
-                BRAND
-            ================================================= */}
-
-            <h1 className="mt-7 font-serif text-6xl font-bold leading-none tracking-tight text-foreground sm:text-7xl lg:text-8xl">
-              Coci
-              <span className="text-brand">
-                Hub
-              </span>
-            </h1>
-
-
-            {/* =================================================
-                MAIN MESSAGE
-            ================================================= */}
-
-            <p className="mx-auto mt-6 max-w-4xl font-serif text-2xl leading-relaxed text-secondary-hover sm:text-3xl md:text-4xl">
-              Comer es un placer, cocinar un privilegio,
-              enseñar una responsabilidad.
-            </p>
-
-
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-              Descubre recetas caseras, adapta las cantidades
-              a tu mesa y conserva esas ideas que merecen
-              seguir pasando de cocina en cocina.
-            </p>
-
-
-            {/* =================================================
-                PRIMARY ACTIONS
-            ================================================= */}
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href="/recipes"
-                className="cocihub-button cocihub-button--primary cocihub-button--lg"
-              >
-                Explorar recetas
-
-                <ArrowRight
-                  className="size-4"
-                  aria-hidden="true"
-                />
-              </Link>
-
-
-              <Link
-                href="/categories"
-                className="cocihub-button cocihub-button--secondary cocihub-button--lg"
-              >
-                <BookOpen
-                  className="size-4"
-                  aria-hidden="true"
-                />
-
-                Ver categorías
-              </Link>
-            </div>
-
-
-            {/* =================================================
-                SEARCH
-            ================================================= */}
-
-            <RecipeSearchAutocomplete />
+            <HomeCuisineCarousel key={cuisineSlides.map(slide => slide.slug).join("|")} slides={cuisineSlides} />
           </div>
-
+          <div className="cocihub-home-hero-actions">
+              <div className="cocihub-home-hero-search">
+                <RecipeSearchAutocomplete />
+              </div>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <Link href="/recipes" className="cocihub-button cocihub-button--primary cocihub-button--lg">
+                  Explorar recetas <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link href="/categories" className="cocihub-button cocihub-button--secondary cocihub-button--lg">
+                  <BookOpen className="size-4" aria-hidden="true" /> Ver categorías
+                </Link>
+              </div>
+          </div>
 
           {/* =================================================
               FEATURE CARDS
@@ -334,15 +271,15 @@ export default async function HomePage() {
 
       {featuredRecipes.length >
       0 ? (
-        <section className="bg-surface py-16 md:py-20">
-          <Container>
+        <section className="cocihub-home-editorial bg-surface py-16 md:py-20" aria-labelledby="home-featured-heading">
+          <Container className="cocihub-home-editorial-container">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand">
                   Selección CociHub
                 </p>
 
-                <h2 className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
+                <h2 id="home-featured-heading" className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
                   Recetas destacadas
                 </h2>
 
@@ -354,7 +291,7 @@ export default async function HomePage() {
 
               <Link
                 href="/recipes"
-                className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-brand transition hover:bg-brand/10 hover:text-brand-hover"
+                className="cocihub-button cocihub-button--outline cocihub-button--md"
               >
                 Ver todas
 
@@ -366,21 +303,87 @@ export default async function HomePage() {
             </div>
 
 
-            <div className="mt-9 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {featuredRecipes.map(
-                (
-                  recipe,
-                ) => (
-                  <RecipeCard
-                    key={
-                      recipe.id
-                    }
-                    recipe={
-                      recipe
-                    }
-                  />
-                ),
-              )}
+            {featuredRecipes.slice(0, 1).map(recipe => (
+              <article key={recipe.id} className="mt-8 min-w-0">
+                <Link href={`/recipes/${recipe.slug}`} className="cocihub-home-spotlight group">
+                  <div className="cocihub-home-spotlight-media">
+                    {recipe.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- Preserve the existing protected recipe image URL contract.
+                      <img src={recipe.imageUrl} alt="" loading="lazy" decoding="async" className="cocihub-home-spotlight-photo" />
+                    ) : (
+                      <div className="cocihub-home-spotlight-empty">
+                        <ChefHat className="size-9" aria-hidden="true" />
+                        <span>Imagen no disponible</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="cocihub-home-spotlight-copy">
+                    {recipe.featured ? (
+                      <span className="cocihub-home-spotlight-distinction"><Star className="size-4 fill-current" aria-hidden="true" /> Destacada</span>
+                    ) : null}
+                    <h3 className="font-serif font-bold text-foreground">{recipe.title}</h3>
+                    {recipe.shortDescription ? <p className="leading-7 text-muted-foreground">{recipe.shortDescription}</p> : null}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                      {recipe.totalMinutes > 0 ? <span className="inline-flex items-center gap-1.5"><Clock3 className="size-4 cocihub-meta-icon" aria-hidden="true" />{recipe.totalMinutes} min</span> : null}
+                      {recipe.baseServings ? <span className="inline-flex items-center gap-1.5"><Users className="size-4 cocihub-meta-icon" aria-hidden="true" />{recipe.baseServings} {recipe.baseServings === 1 ? "ración" : "raciones"}</span> : null}
+                      {recipe.difficulty ? <span className="cocihub-card-difficulty" data-difficulty={recipe.difficulty}>{({ easy: "Fácil", medium: "Media", hard: "Difícil" })[recipe.difficulty]}</span> : null}
+                    </div>
+                    <div className="cocihub-home-spotlight-action"><span>Ver receta</span><ArrowRight className="size-4" aria-hidden="true" /></div>
+                  </div>
+                </Link>
+              </article>
+            ))}
+            {featuredRecipes.length > 1 ? (
+              <div className="cocihub-home-editorial-grid mt-6" data-count={featuredRecipes.length - 1}>
+                {featuredRecipes.slice(1).map(recipe => <RecipeCard key={recipe.id} recipe={recipe} />)}
+              </div>
+            ) : null}
+          </Container>
+        </section>
+      ) : null}
+
+
+      {/* ===================================================
+          WORLD CUISINES — CH-ART-001 / CH-ART-002
+      =================================================== */}
+      {featuredCuisines.length > 0 ? (
+        <section className="cocihub-home-cuisines border-y border-border bg-page py-16 md:py-20" aria-labelledby="home-cuisines-heading">
+          <Container className="cocihub-home-cuisines-container">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div className="max-w-3xl">
+                <p className="cocihub-home-cuisines-eyebrow text-sm font-semibold uppercase tracking-[0.12em]">
+                  Descubre el mundo a través de su gastronomía
+                </p>
+                <h2 id="home-cuisines-heading" className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
+                  Cocinas del mundo
+                </h2>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  Un viaje de sabores, culturas y tradiciones sin salir de tu cocina.
+                </p>
+              </div>
+              <Link href="/categories" className="cocihub-button cocihub-button--outline cocihub-button--md">
+                Ver todas las cocinas <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="cocihub-home-cuisines-grid mt-8">
+              {featuredCuisines.map(cuisine => (
+                <article key={cuisine.slug} className="h-full min-w-0">
+                  <Link href={cuisine.href} prefetch={false} className="cocihub-home-cuisine-card">
+                    <div className="cocihub-home-cuisine-media">
+                      <Image src={cuisine.thumbnail} alt="" width={800} height={600} unoptimized loading="lazy" decoding="async" className="cocihub-home-cuisine-image" />
+                    </div>
+                    <div className="cocihub-home-cuisine-body">
+                      <h3 className="font-serif text-2xl font-bold leading-tight text-foreground">{cuisine.title}</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {cuisine.recipeCount === 1 ? "1 receta publicada" : `${cuisine.recipeCount} recetas publicadas`}
+                      </p>
+                      <div className="cocihub-home-cuisine-action text-sm font-semibold">
+                        <span>Explorar categoría</span><ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              ))}
             </div>
           </Container>
         </section>
@@ -452,8 +455,8 @@ export default async function HomePage() {
 
       {latestRecipes.length >
       0 ? (
-        <section className="bg-page py-16 md:py-20">
-          <Container>
+        <section className="cocihub-home-editorial bg-page py-16 md:py-20" aria-labelledby="home-latest-heading">
+          <Container className="cocihub-home-editorial-container">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="max-w-2xl">
                 <div className="flex items-center gap-2 text-brand">
@@ -467,7 +470,7 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <h2 className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
+                <h2 id="home-latest-heading" className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
                   Últimas recetas
                 </h2>
 
@@ -479,7 +482,7 @@ export default async function HomePage() {
 
               <Link
                 href="/recipes?order=newest"
-                className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-brand transition hover:bg-brand/10 hover:text-brand-hover"
+                className="cocihub-button cocihub-button--outline cocihub-button--md"
               >
                 Ver más recientes
 
@@ -491,7 +494,7 @@ export default async function HomePage() {
             </div>
 
 
-            <div className="mt-9 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="cocihub-home-editorial-grid mt-8" data-count={latestRecipes.length}>
               {latestRecipes.map(
                 (
                   recipe,

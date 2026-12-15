@@ -27,8 +27,8 @@ function CategoryIndexCard({ category, cultural }: { category: PublicCategorySum
   return (
     <Link href={`/categories/${category.slug}`} prefetch={false} className="ch-index-card group" data-cultural={cultural}>
       {iconArtwork ? (
-        <span className="flex size-11 items-center justify-center" aria-hidden="true">
-          <Image src={iconArtwork.src} width={44} height={44} alt="" unoptimized className="size-11 object-contain" />
+        <span className="flex size-14 shrink-0 items-center justify-center" aria-hidden="true">
+          <Image src={iconArtwork.src} width={56} height={56} alt="" unoptimized className="size-14 object-contain" />
         </span>
       ) : (
         <span className={visual.kind === "flag" ? "ch-index-flag" : "ch-index-icon"} aria-hidden="true">

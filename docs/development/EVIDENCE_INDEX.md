@@ -161,3 +161,74 @@ Operator acceptance transcription: `phase16-home-docs-i9eTs9/manual-acceptance.t
 - `src/config/cuisine-art.ts` — `43a18af752a8aa7ca3a8f8682bdc7b2a3b3551740567b81bc1c442f1b0619b83`
 
 <!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->
+
+
+## Phase 16.04 — Categories incremental checkpoint (2026-12-15)
+
+Entry checkpoint `aa1ae091c6dace4428d2a964c57f19a9eade72ae`. Diagnosis and A/B/C/E accepted; D custom icons deferred, F CP-01–03 passed, CP-04 documentation here, CP-05 pending. **Partial scope consolidation only**: do not mark 16.04 fully closed while D remains pending. Do not infer the future checkpoint SHA. Prior Home checkpoint and all release gates remain. Main-action accounting still requires explicit reconciliation. 911/911 historical distinct criteria unchanged; 168 satisfactory manual observations (130 prior + 38 categories). TEST only; no production authorization.
+
+CP-01: Next.js 16.5.1, compile 12.6 s, TypeScript 12.9 s, 33/33 static generation tasks, exit 0; seven accepted source hashes preserved. CP-02 operator 8/8, including no new runtime RPC messages observed. CP-03: 45 GET requests, 43 HTTP 200 and two expected 307 redirects; 22/22 public asset bodies match approved SHA-256; XML sitemap 22 unique absolute URLs and sampled populated/empty category policy. Source/evidence manifests unchanged. Local TEST public URL and public-key format checked, running process environment not independently attested. No database mutations, migrations, production deployment, worker activation or full release certification.
+
+Open P16-RPC-01: three category summaries and one Home selection RPC messages during build; root cause unverified, review before release. P16-CAT-ART-01: 31 custom icons pending, preserve current alternatives. Live category with >24 published recipes remains unavailable for multipage integration validation; isolated simulations are not a live dataset. No artificial TEST data inserted.
+
+### Categories evidence index
+
+Private root `~/.local/state/cocihub/evidence/`; reports not committed. Six prior hashes pinned, build hash pinned from CP-03, runtime digest recorded now after content and manifest checks.
+
+| Relative report | Exit | SHA-256 |
+|---|---:|---|
+| `phase16-categories-diagnostic-vmTLyh/report.txt` | 0 | `76db7c285454e3868de73ae6f7e9dbb5edd905d45254602967b91a10731d76b4` |
+| `phase16-categories-index-v11-xQwGQV/report.txt` | 0 | `74bd03ec7b201c46dc656d3429a0166dbe7a0b7b03e6d67d92fe6aef796d5414` |
+| `phase16-categories-index-v11-c9RsKs/report.txt` | 1 | `d5ae186ad5f28b5c91e98ac76f2a4ed4b2cde2ee98532281b25c8bd16a4d5a00` |
+| `phase16-category-visual-foundation-hHnCst/report.txt` | 0 | `49266876eb67a92d6209c802f1d3038ceaae45b19273a6cf57c7fe5f0d7a5a84` |
+| `phase16-category-heroes-v11-ur1053/report.txt` | 0 | `eaf97c8b800149ef1a503d2de24b4f12e616aa49520bc86bfcb1a8388436187a` |
+| `phase16-category-pagination-v10-tAXZNM/report.txt` | 0 | `fb0fef4d6b22f84fb30cca8b3ec563c6a94a759b49ca35f609e4a31b2201c1ce` |
+| `phase16-categories-build-u8TgU4/report.txt` | 0 | `2028f3a3538b85633eb32c1fbb2f0144176f77de818d369610c83788b9d7f2e6` |
+| `phase16-categories-runtime-dBUu9k/report.txt` | 0 | `ae0e52878ad8090347a5241c3aa68a03b443c0d43ed9f37fc4d390c997d2e811` |
+
+Operator acceptance transcription: `phase16-categories-docs-eynPLR/manual-acceptance.txt`, SHA-256 `aa0ead2bf921c2fe34233cc06c255564af465ee75d7dec8e725192cf4bb16b26`.
+
+### Accepted source and protected files SHA-256
+
+- `public/category-heroes/cocina-mexicana.webp` — `35f6daeda8aa0f498c3fd6e030a99370e06f865192d73eedbe1231d273e543f5`
+- `public/cuisine-art/cocina-coreana/cocina-coreana-etiqueta.webp` — `96d045c61f949bc442b5641eaf2aa2fbbc1a9050c1b4dbc9798f0fa832e23cb3`
+- `public/cuisine-art/cocina-coreana/cocina-coreana-panoramica.webp` — `0c65a5d47a53b05b87fd32cdc90522b534d330313fc825f9ad19224c12e87e6c`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-etiqueta.webp` — `749318d265ee0ea9930c3abb97bd01886855b0c72708bccb831076ba5efed265`
+- `public/cuisine-art/cocina-espanola/cocina-espanola-panoramica.webp` — `623b657d0f6ddeba646d3ef2ccacb810e45a6dcbdb2af26fe207777a11a7146b`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-etiqueta.webp` — `dc8724be7def39e81c8752159d9e0e38492d7a8a2baa4f8b7a95e6eab9f313fe`
+- `public/cuisine-art/cocina-francesa/cocina-francesa-panoramica.webp` — `4dbd56bd7070c02bed0137a462dddc489353dddd9913e87fd60eea07e4702dc9`
+- `public/cuisine-art/cocina-griega/cocina-griega-etiqueta.webp` — `d63bc1ef1f555da541af279d0440e4306a53679708c95da9879dd679e9dc4b82`
+- `public/cuisine-art/cocina-griega/cocina-griega-panoramica.webp` — `57e1fcb2d8ee7f0f723c1a8f42255f082f5832fd378d2b4562d04221fd74aaa3`
+- `public/cuisine-art/cocina-india/cocina-india-etiqueta.webp` — `d62b91a87c125bcfa0864b0f1b28c8b3b1bbbacc765315333516d6d0e5d2946d`
+- `public/cuisine-art/cocina-india/cocina-india-panoramica.webp` — `a9a20ccf693b5f02a2f92a23d085a08ebd60bcbc2e0e06095678345e6dc62c11`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-etiqueta.webp` — `9e1e781e94ecbe7cd5a5f551ce2b797e60b3a5cc414afb1e3f61a4e3a78d0ad1`
+- `public/cuisine-art/cocina-italiana/cocina-italiana-panoramica.webp` — `1e3a7e7ab2a67bcc96fa65da3cb9bb4b36ed5b3925f5ad8123a283dcb9dc800a`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-etiqueta.webp` — `ea46a9cb44a786ee935c1191af1c064b0ff81f8f4910fd5be24de5608867d3f8`
+- `public/cuisine-art/cocina-japonesa/cocina-japonesa-panoramica.webp` — `a51fe205678ca32f03dc67d1163929014c5ba57921b6df21d594e2679c8e13e8`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-etiqueta.webp` — `d5c34a65a3f8ef5b556548cc90e99f701240406ca94eec5ba91a7e276eb0d614`
+- `public/cuisine-art/cocina-marroqui/cocina-marroqui-panoramica.webp` — `f83bf960ae6f64c58a21ec98f11c88ad5b6740578c488c58c4a0efbc59de0dc1`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-etiqueta.webp` — `98727e0c6e39c4b2eacb2446aac424c0e0c18d7f458329c9b40cbca4ed7a217c`
+- `public/cuisine-art/cocina-mexicana/cocina-mexicana-panoramica.webp` — `d8a79021fcd2569bd7b621534fb81c3a4bd1fc241f9a1550af8e45df2d8e46f8`
+- `public/cuisine-art/cocina-turca/cocina-turca-etiqueta.webp` — `8816c8ce8e63d0ae68c1caa94a7de2efb1fb802d9c1e4386d1347e197f5726c3`
+- `public/cuisine-art/cocina-turca/cocina-turca-panoramica.webp` — `0779e077dcda5fdc0dd75f870a0c58ac5434e331d6736270c92608ff6cc7fb49`
+- `public/masks/category-hero-curve.svg` — `51e198a71b86d2e9ffbf90d087bd2f13d1cec76d2510afeb5f4053555adbbff7`
+- `src/app/(public)/categories/[slug]/page.tsx` — `2c40acb7fcc79bcd0dc51ba1db2ea15cfb64ce10e9d7d4ec9fcbf36fa0e3dbe1`
+- `src/app/(public)/categories/page.tsx` — `e0d07bf5bee261fee59f84df582834932b7025261d6f5ca51e23cc949af58e66`
+- `src/app/(public)/page.tsx` — `df8bff9cb747cb67b6e503982706ef0435baed6d68e26304812559c4544bee7d`
+- `src/app/(public)/recipes/page.tsx` — `1985771c1c4133805871eaa5a9156c1904ffe9d150a8dc2021f744e482fc22b9`
+- `src/app/globals.css` — `743523c852fdd3e64efe2c86ad8fe4c5f37fcccb49c11d84197a13206b1152dd`
+- `src/components/categories/category-card.tsx` — `acc6068ee1e07ddbdbef48534a902496d90808220a56142fc27d93c8c061d33c`
+- `src/components/categories/category-index.tsx` — `12fe7da681b32bfb91daec12baf5ddeb2a771af79e4123f091f475c7312c0f68`
+- `src/components/layout/home-cuisine-carousel.tsx` — `aa01a1a2f3514a56110e86fa762250715cbe02b50704b70d68f1d960e20fc3f6`
+- `src/components/recipes/recipe-search-autocomplete.tsx` — `3d2dea982b8f889c4a1f16994a3352ee799d987c5170dc5547bfcedf6c079882`
+- `src/config/category-presentation.ts` — `35d52e25cb4dd94110b07fa63a97abefec3cfd95980b86ee9a3f46204287a653`
+- `src/config/cuisine-art.ts` — `43a18af752a8aa7ca3a8f8682bdc7b2a3b3551740567b81bc1c442f1b0619b83`
+- `src/config/recipe-category-hero-images.ts` — `cb237ccaea87f5c4dbed3e4738fbea8b0949cf8e37bf40cf7642ea9cf11e0790`
+- `src/config/recipe-category-icons.ts` — `96e8d759a44e187f5ab63ecf6e137b539f868d516e7bc3f2db7eb9f429c69008`
+- `src/config/recipe-category-sections.ts` — `1d8dc916b5043d5b5601fb3cbb1d75f2927e63b923b4bda87e8a53b40a660811`
+- `src/lib/recipes/category-pagination.ts` — `229c65df57bf331b0a3aeeae26089ab2e48820ee1c2056eb674a3fb9e7030d13`
+- `src/services/categories/public-category-service.ts` — `9f5aa02d2489fc518d162763b0c027bbef3c8a2933bec7470712d0d3c7b4c2eb`
+- `src/services/recipes/public-recipe-list-service.ts` — `060bd4be24d0556bf05ee0bed8a902655a31ab8d7f33cad3dbf3c0695a316a61`
+- `src/types/public-category.ts` — `cfc60cea9a081cf2265e3a6f01c42019d1e900d7b4817469ffa5fbe3b2cc51f7`
+
+<!-- PHASE-16-CATEGORIES-PARTIAL-CHECKPOINT: 2026-12-15 -->

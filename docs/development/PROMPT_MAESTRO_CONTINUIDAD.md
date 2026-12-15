@@ -1029,3 +1029,27 @@ After explicit local commit/push and independent remote SHA equality, verify cle
 Six linked cultures and six carousel indicators observed: Mexico, Spain, Japan, Italy, France, India. Korea, Greece, Morocco, Turkey assets served correctly but slugs not linked in current category index; not proof of DB absence. Investigate actual catalogue/taxonomy in 16.04 without inserting categories artificially. Keep existing original guacamole artwork, shared UI and search unchanged. CH-MET-001, CH-UI-001/002 remain binding.
 
 <!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->
+
+
+## Phase 16.04 — Categories incremental checkpoint (2026-12-15)
+
+Entry checkpoint `aa1ae091c6dace4428d2a964c57f19a9eade72ae`. Diagnosis and A/B/C/E accepted; D custom icons deferred, F CP-01–03 passed, CP-04 documentation here, CP-05 pending. **Partial scope consolidation only**: do not mark 16.04 fully closed while D remains pending. Do not infer the future checkpoint SHA. Prior Home checkpoint and all release gates remain. Main-action accounting still requires explicit reconciliation. 911/911 historical distinct criteria unchanged; 168 satisfactory manual observations (130 prior + 38 categories). TEST only; no production authorization.
+
+CP-01: Next.js 16.5.1, compile 12.6 s, TypeScript 12.9 s, 33/33 static generation tasks, exit 0; seven accepted source hashes preserved. CP-02 operator 8/8, including no new runtime RPC messages observed. CP-03: 45 GET requests, 43 HTTP 200 and two expected 307 redirects; 22/22 public asset bodies match approved SHA-256; XML sitemap 22 unique absolute URLs and sampled populated/empty category policy. Source/evidence manifests unchanged. Local TEST public URL and public-key format checked, running process environment not independently attested. No database mutations, migrations, production deployment, worker activation or full release certification.
+
+Open P16-RPC-01: three category summaries and one Home selection RPC messages during build; root cause unverified, review before release. P16-CAT-ART-01: 31 custom icons pending, preserve current alternatives. Live category with >24 published recipes remains unavailable for multipage integration validation; isolated simulations are not a live dataset. No artificial TEST data inserted.
+
+### Continuity
+
+Next CP-05: explicitly stage only seven accepted source and eight documented paths, verify exact hashes and local/remote SHA equality, then verify clean tree. No broad staging, reset or production action. After checkpoint, 16.04.D remains open; may advance to 16.05 search/catalogue proposals while art is pending, subject to operator direction and CH-MET-001 proposal/demo/approval workflow. Retain all other historical obligations, P16-RPC-01 and live multipage validation before release. Terminal 1 stop for maintenance, Terminal 2 local scripts, Terminal 3 stopped. Do not claim full phase or release closure.
+
+### Category implementation and decisions
+
+- 16.04.00 diagnosis: 42 public categories (15 ingredients, 15 preparations, 11 cultural, 1 style), 13 populated and 29 empty at diagnostic snapshot; 2 recipes total. Six public cultural slugs have art, five do not; four prepared art slugs not in public taxonomy (not proof of database absence). Direct anonymous RPC probes successful; do not infer build error cause.
+- 16.04.A index V1.1: flags for cultural categories, general icons, real counts, four group shortcuts and client filter; responsive and both themes. No new data calls. Preserve Home and accepted flag treatment.
+- 16.04.B central `category-presentation.ts` foundation; legacy visual fallback retained, custom artwork catalogue initially empty. Index/detail integration; no new art activated in B.
+- 16.04.C: existing Mexican guacamole and curve mask preserved; activate five panoramas (Spain, France, Italy, Japan, India), keep alternate resources for China, Colombia, Venezuela, Ecuador, Peru. Existing hero structure unchanged. Demo V1.1 approved after rejecting card-like hero V1.0; use original Mexican hero as reference.
+- 16.04.D: approved direction of 31 unique artisan icons (15+15+1), transparent PNG masters proposed at 512 square, optimized transparent WebP, same asset both themes; work on art separately, no icon assets installed. Do not replace flags. CH-ART-001/002 and CH-MET-001 remain binding.
+- 16.04.E: bounded existing `searchPublishedRecipePage`, max 24 per category page, first page only protagonist, remaining grid, URL pagination, invalid parameter recovery, out-of-range state separate from true empty. Metadata identity lookup separated from recipe retrieval. Existing RPC, auth, RLS, image security and ordering contracts preserved; no SQL changes. Category without configured panorama may use a recipe from current page as fallback. No new query loop for full category collection. Estimate 20 search RPCs before vs 1 on initial page for 2,000 recipes; not benchmark. Keep existing service compatibility and query bounds.
+
+<!-- PHASE-16-CATEGORIES-PARTIAL-CHECKPOINT: 2026-12-15 -->

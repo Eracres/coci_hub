@@ -2483,3 +2483,18 @@ P16-RPC-01 remains open: three category summaries and one Home selection RPC mes
 After explicit local commit/push and independent remote SHA equality, verify clean working tree and checkpoint report. Next action 16.04 categories: inspect actual taxonomy and category index before enabling four currently unlinked illustrated slugs; propose/demo and accept index and individual category presentation with label and panorama resources, preserve real counters, routing, filters, related categories, original art and security. No integration before design acceptance. Continue expanding collection independently using CH-ART-001/002. Terminal 1 stopped for maintenance/build, Terminal 2 local execution, Terminal 3 remains stopped. TEST only; production not authorized. Keep all earlier evidence gaps and review P16-RPC-01 before release.
 
 <!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->
+
+
+## Phase 16.04 — Categories incremental checkpoint (2026-12-15)
+
+Entry checkpoint `aa1ae091c6dace4428d2a964c57f19a9eade72ae`. Diagnosis and A/B/C/E accepted; D custom icons deferred, F CP-01–03 passed, CP-04 documentation here, CP-05 pending. **Partial scope consolidation only**: do not mark 16.04 fully closed while D remains pending. Do not infer the future checkpoint SHA. Prior Home checkpoint and all release gates remain. Main-action accounting still requires explicit reconciliation. 911/911 historical distinct criteria unchanged; 168 satisfactory manual observations (130 prior + 38 categories). TEST only; no production authorization.
+
+CP-01: Next.js 16.5.1, compile 12.6 s, TypeScript 12.9 s, 33/33 static generation tasks, exit 0; seven accepted source hashes preserved. CP-02 operator 8/8, including no new runtime RPC messages observed. CP-03: 45 GET requests, 43 HTTP 200 and two expected 307 redirects; 22/22 public asset bodies match approved SHA-256; XML sitemap 22 unique absolute URLs and sampled populated/empty category policy. Source/evidence manifests unchanged. Local TEST public URL and public-key format checked, running process environment not independently attested. No database mutations, migrations, production deployment, worker activation or full release certification.
+
+Open P16-RPC-01: three category summaries and one Home selection RPC messages during build; root cause unverified, review before release. P16-CAT-ART-01: 31 custom icons pending, preserve current alternatives. Live category with >24 published recipes remains unavailable for multipage integration validation; isolated simulations are not a live dataset. No artificial TEST data inserted.
+
+### Continuity
+
+Next CP-05: explicitly stage only seven accepted source and eight documented paths, verify exact hashes and local/remote SHA equality, then verify clean tree. No broad staging, reset or production action. After checkpoint, 16.04.D remains open; may advance to 16.05 search/catalogue proposals while art is pending, subject to operator direction and CH-MET-001 proposal/demo/approval workflow. Retain all other historical obligations, P16-RPC-01 and live multipage validation before release. Terminal 1 stop for maintenance, Terminal 2 local scripts, Terminal 3 stopped. Do not claim full phase or release closure.
+
+<!-- PHASE-16-CATEGORIES-PARTIAL-CHECKPOINT: 2026-12-15 -->

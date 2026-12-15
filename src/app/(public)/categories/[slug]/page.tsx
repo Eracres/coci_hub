@@ -8,6 +8,7 @@ import Link from "next/link";
 
 import {
   notFound,
+  redirect,
 } from "next/navigation";
 
 import {
@@ -28,13 +29,7 @@ import {
   RecipeCard,
 } from "@/components/recipes/recipe-card";
 
-import {
-  getRecipeCategoryHeroImage,
-} from "@/config/recipe-category-hero-images";
-
-import {
-  getRecipeCategoryVisual,
-} from "@/config/recipe-category-icons";
+import { getCategoryPresentation } from "@/config/category-presentation";
 
 import {
   normalizeRecipeCategoryName,
@@ -43,8 +38,11 @@ import {
 
 import {
   getPublicCategories,
-  getPublicCategoryBySlug,
+  getPublicCategoryIdentityBySlug,
+  getPublicCategoryPageBySlug,
 } from "@/services/categories/public-category-service";
+import { PUBLIC_RECIPE_PAGE_SIZE, PUBLIC_RECIPE_MAX_OFFSET } from "@/services/recipes/public-recipe-list-service";
+import { parseCategoryPage, categoryPageWindow, categoryPageBounds, splitCategoryRecipes } from "@/lib/recipes/category-pagination";
 
 import type {
   PublicCategorySummary,
@@ -61,6 +59,7 @@ type CategoryPageProps = {
       slug:
         string;
     }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 };
 
 
@@ -284,10 +283,7 @@ function RelatedCategoryCard({
   category:
     PublicCategorySummary;
 }) {
-  const visual =
-    getRecipeCategoryVisual(
-      category.name,
-    );
+  const { visual } = getCategoryPresentation(category);
 
 
   const VisualIcon =
@@ -387,7 +383,7 @@ export async function generateMetadata({
 
 
   const result =
-    await getPublicCategoryBySlug(
+    await getPublicCategoryIdentityBySlug(
       slug,
     );
 
@@ -404,17 +400,17 @@ export async function generateMetadata({
 
   const context =
     getCategoryContext(
-      result.category.name,
+      result.name,
     );
 
 
   return {
     title:
-      result.category.name,
+      result.name,
 
     description:
       getCategoryDescription(
-        result.category.name,
+        result.name,
         context?.sectionTitle,
       ),
   };
@@ -427,6 +423,7 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
+  searchParams,
 }: CategoryPageProps) {
   const {
     slug,
@@ -434,14 +431,18 @@ export default async function CategoryPage({
     await params;
 
 
+  const query = await searchParams;
+  const currentPage = parseCategoryPage(query.page, PUBLIC_RECIPE_PAGE_SIZE, PUBLIC_RECIPE_MAX_OFFSET);
+  const categoryHref = `/categories/${encodeURIComponent(slug)}`;
+  if (currentPage === null) redirect(categoryHref);
+  const offset = (currentPage - 1) * PUBLIC_RECIPE_PAGE_SIZE;
+
   const [
     result,
     publicCategories,
   ] =
     await Promise.all([
-      getPublicCategoryBySlug(
-        slug,
-      ),
+      getPublicCategoryPageBySlug(slug, offset),
 
       getPublicCategories(),
     ]);
@@ -473,10 +474,8 @@ export default async function CategoryPage({
     );
 
 
-  const categoryVisual =
-    getRecipeCategoryVisual(
-      result.category.name,
-    );
+  const { visual: categoryVisual, hero: configuredHeroImage } =
+    getCategoryPresentation(result.category, context?.sectionTitle);
 
 
   const CategoryIcon =
@@ -486,46 +485,22 @@ export default async function CategoryPage({
       : null;
 
 
-  const featuredRecipe =
-    result.recipes.find(
-      (
-        recipe,
-      ) =>
-        recipe.featured,
-    ) ??
-    result.recipes[0] ??
-    null;
-
-
-  const remainingRecipes =
-    featuredRecipe
-      ? result.recipes.filter(
-          (
-            recipe,
-          ) =>
-            recipe.id !==
-            featuredRecipe.id,
-        )
-      : [];
-
-
-  const configuredHeroImage =
-    getRecipeCategoryHeroImage(
-      result.category.slug,
-      context?.sectionTitle,
-    );
-
+  const { featuredRecipe, remainingRecipes } = splitCategoryRecipes(result.recipes, currentPage);
+  const pagination = categoryPageBounds(result.total, currentPage, result.recipes.length, PUBLIC_RECIPE_PAGE_SIZE, PUBLIC_RECIPE_MAX_OFFSET);
+  const pageHref = (number: number) => number === 1 ? categoryHref : `${categoryHref}?page=${number}`;
+  // Preserve first-page fallback; later pages use their own first recipe if no editorial art exists.
+  const fallbackRecipe = featuredRecipe ?? result.recipes[0] ?? null;
 
   const heroImage =
     configuredHeroImage ??
     (
-      featuredRecipe?.imageUrl
+      fallbackRecipe?.imageUrl
         ? {
             src:
-              featuredRecipe.imageUrl,
+              fallbackRecipe.imageUrl,
 
             alt:
-              featuredRecipe.title,
+              fallbackRecipe.title,
           }
         : null
     );
@@ -833,8 +808,22 @@ export default async function CategoryPage({
           FEATURED RECIPE
       =================================================== */}
 
+      {result.total > 0 && !pagination.outOfRange ? (
+        <section id="recetas-categoria" className="scroll-mt-24 pt-10" aria-label="Resultados de recetas">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-secondary-hover">Recetas de esta categoría</p>
+                <h2 className="mt-2 font-serif text-3xl font-bold text-foreground">Un mundo de sabores</h2>
+              </div>
+              <p className="text-sm text-muted-foreground">Mostrando {pagination.start}–{pagination.end} de {result.total} {result.total === 1 ? "receta" : "recetas"}</p>
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
       {featuredRecipe ? (
-        <section className="py-12 md:py-16">
+        <section className="py-8 md:py-10">
           <Container>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
@@ -1004,7 +993,7 @@ export default async function CategoryPage({
 
 
                 <h2 className="mt-2 font-serif text-3xl font-bold text-foreground md:text-4xl">
-                  Más recetas de{" "}
+                  {currentPage === 1 ? "Más recetas de " : "Recetas de "}
                   {
                     result.category
                       .name
@@ -1055,7 +1044,22 @@ export default async function CategoryPage({
           EMPTY CATEGORY
       =================================================== */}
 
-      {!featuredRecipe ? (
+      {pagination.outOfRange ? (
+        <section className="py-12 md:py-16">
+          <Container>
+            <div className="cocihub-state-panel px-6 py-12 text-center">
+              <h2 className="font-serif text-2xl font-bold text-foreground">Esta página no está disponible</h2>
+              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">El listado puede haber cambiado. Vuelve a la primera página o a la última disponible.</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Link prefetch={false} href={categoryHref} className="cocihub-button cocihub-button--primary cocihub-button--md">Primera página</Link>
+                {pagination.last > 1 ? <Link prefetch={false} href={pageHref(pagination.last)} className="cocihub-button cocihub-button--outline cocihub-button--md">Última página disponible</Link> : null}
+              </div>
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
+      {result.total === 0 && !pagination.outOfRange ? (
         <section className="py-12 md:py-16">
           <Container>
             <div className="rounded-[2rem] border border-dashed border-border-strong bg-surface px-6 py-14 text-center shadow-sm md:py-16">
@@ -1106,6 +1110,23 @@ export default async function CategoryPage({
         </section>
       ) : null}
 
+
+      {!pagination.outOfRange && result.total > 0 && pagination.last > 1 ? (
+        <Container className="pb-12">
+          <nav aria-label="Paginación de recetas de la categoría" className="flex flex-wrap items-center justify-center gap-2">
+            {currentPage > 1 ? <Link prefetch={false} href={`${pageHref(currentPage - 1)}#recetas-categoria`} className="cocihub-button cocihub-button--outline cocihub-button--md"><ArrowLeft className="size-4" aria-hidden="true" /> Anterior</Link> : null}
+            {categoryPageWindow(currentPage, pagination.last).map((number, index) => number === "gap" ? (
+              <span key={`gap-${index}`} className="px-1 text-muted-foreground" aria-hidden="true">…</span>
+            ) : number === currentPage ? (
+              <span key={number} aria-current="page" className="cocihub-button cocihub-button--primary cocihub-button--md">{number}</span>
+            ) : (
+              <Link key={number} prefetch={false} href={`${pageHref(number)}#recetas-categoria`} aria-label={`Página ${number}`} className="cocihub-button cocihub-button--outline cocihub-button--md">{number}</Link>
+            ))}
+            {currentPage < pagination.last ? <Link prefetch={false} href={`${pageHref(currentPage + 1)}#recetas-categoria`} className="cocihub-button cocihub-button--outline cocihub-button--md">Siguiente <ArrowRight className="size-4" aria-hidden="true" /></Link> : null}
+          </nav>
+          <p className="mt-3 text-center text-sm text-muted-foreground">Página {currentPage} de {pagination.last}{pagination.actualPages > pagination.last ? " disponibles mediante paginación" : ""}</p>
+        </Container>
+      ) : null}
 
       {/* ===================================================
           RELATED CATEGORIES

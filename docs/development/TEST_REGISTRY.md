@@ -1583,3 +1583,27 @@ V1.4 and editorial overall visual acceptance recorded separately, no additional 
 Incidents retained: V1.3 missing ZIP preflight (exit 1, rerun PASS); initial build port 3100 occupied (exit 1, stop server then PASS). Historical P16-RPC-01 persists. Prior release gates retained.
 
 <!-- PHASE-16-HOME-CHECKPOINT: 2026-12-14 -->
+
+
+## Phase 16.04 — Categories incremental checkpoint (2026-12-15)
+
+Entry checkpoint `aa1ae091c6dace4428d2a964c57f19a9eade72ae`. Diagnosis and A/B/C/E accepted; D custom icons deferred, F CP-01–03 passed, CP-04 documentation here, CP-05 pending. **Partial scope consolidation only**: do not mark 16.04 fully closed while D remains pending. Do not infer the future checkpoint SHA. Prior Home checkpoint and all release gates remain. Main-action accounting still requires explicit reconciliation. 911/911 historical distinct criteria unchanged; 168 satisfactory manual observations (130 prior + 38 categories). TEST only; no production authorization.
+
+CP-01: Next.js 16.5.1, compile 12.6 s, TypeScript 12.9 s, 33/33 static generation tasks, exit 0; seven accepted source hashes preserved. CP-02 operator 8/8, including no new runtime RPC messages observed. CP-03: 45 GET requests, 43 HTTP 200 and two expected 307 redirects; 22/22 public asset bodies match approved SHA-256; XML sitemap 22 unique absolute URLs and sampled populated/empty category policy. Source/evidence manifests unchanged. Local TEST public URL and public-key format checked, running process environment not independently attested. No database mutations, migrations, production deployment, worker activation or full release certification.
+
+Open P16-RPC-01: three category summaries and one Home selection RPC messages during build; root cause unverified, review before release. P16-CAT-ART-01: 31 custom icons pending, preserve current alternatives. Live category with >24 published recipes remains unavailable for multipage integration validation; isolated simulations are not a live dataset. No artificial TEST data inserted.
+
+### Validation register — categories
+
+| Group | PASS / reported total |
+|---|---:|
+| IDX-M01–10 | 10/10 |
+| VIS-M01–05 | 5/5 |
+| HERO-M01–08 | 8/8 |
+| PAG-M01–07 | 7/7 |
+| CAT-CP02-M01–08 | 8/8 |
+| Total manual observations | 38/38 |
+
+Pagination isolated: 13 parsing/offset cases; six simulated sizes 0, 1, 24, 25, 53, 2000, plus bounded controls, large total and featured selection. No live multipage assertion. HTTP: eleven cultural details, traditional, out-of-range, two invalid-parameter 307 to canonical category, Home, catalogue, empty search, JSON suggestions, sitemap, robots, one actual recipe detail and 22 graphic resources. Single local timings: Home 1.760 s, recipe detail .838, Mexico .516, index .413, catalogue .403, Japan .340, Spain .267, autocomplete .215, traditional .189, sitemap .128; assets .002–.026. Not load testing, browser JS coverage or independent RPC log assertion. Earlier index rerun preflight exit 1 retained; original successful report recovered. No duplicate criteria credits.
+
+<!-- PHASE-16-CATEGORIES-PARTIAL-CHECKPOINT: 2026-12-15 -->

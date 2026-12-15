@@ -2,7 +2,11 @@ import { cache } from "react";
 import { z } from "zod";
 
 import { createClient } from "@/lib/supabase/server";
-import { searchPublishedRecipes } from "@/services/recipes/public-recipe-list-service";
+import {
+  PUBLIC_RECIPE_PAGE_SIZE,
+  searchPublishedRecipePage,
+  searchPublishedRecipes,
+} from "@/services/recipes/public-recipe-list-service";
 import type { PublicCategoryDetail, PublicCategorySummary } from "@/types/public-category";
 
 type CategoryRow = { id: string; name: string; slug: string };
@@ -38,11 +42,9 @@ export async function getPublicCategories(): Promise<PublicCategorySummary[]> {
   }));
 }
 
-async function loadPublicCategoryBySlug(
+async function loadPublicCategoryIdentityBySlug(
   slug: string,
-): Promise<
-  PublicCategoryDetail | null
-> {
+): Promise<CategoryRow | null> {
   const supabase =
     await createClient();
 
@@ -87,9 +89,15 @@ async function loadPublicCategoryBySlug(
   }
 
 
-  const category =
-    data as CategoryRow;
+  return data as CategoryRow;
+}
 
+// Request-scoped identity lookup, shared by metadata and both detail consumers.
+export const getPublicCategoryIdentityBySlug = cache(loadPublicCategoryIdentityBySlug);
+
+async function loadPublicCategoryBySlug(slug: string): Promise<PublicCategoryDetail | null> {
+  const category = await getPublicCategoryIdentityBySlug(slug);
+  if (!category) return null;
 
   const result =
     await searchPublishedRecipes(
@@ -138,5 +146,27 @@ async function loadPublicCategoryBySlug(
   };
 }
 
-// React request-scoped memoization: shared by metadata and page rendering.
+// Complete-list compatibility for existing consumers; category UI uses the bounded loader below.
 export const getPublicCategoryBySlug = cache(loadPublicCategoryBySlug);
+
+
+// A single bounded search per category page. Reuses all existing search validation,
+// order, image delivery and database authorization contracts.
+async function loadPublicCategoryPageBySlug(
+  slug: string,
+  offset: number,
+): Promise<PublicCategoryDetail | null> {
+  const category = await getPublicCategoryIdentityBySlug(slug);
+  if (!category) return null;
+  const result = await searchPublishedRecipePage(
+    { search: "", category: category.slug, recipeType: "", difficulty: "", tag: "", order: "featured" },
+    { pageSize: PUBLIC_RECIPE_PAGE_SIZE, offset },
+  );
+  return {
+    category: { ...category, recipeCount: result.total },
+    recipes: result.recipes,
+    total: result.total,
+  };
+}
+
+export const getPublicCategoryPageBySlug = cache(loadPublicCategoryPageBySlug);

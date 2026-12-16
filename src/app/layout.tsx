@@ -12,6 +12,7 @@ import {
 } from "@/config/site";
 
 import { themeBootstrap } from "@/lib/theme/theme-bootstrap";
+import { ThemeBootstrap } from "@/components/layout/theme-bootstrap";
 
 import "./globals.css";
 
@@ -135,7 +136,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <ThemeBootstrap source={themeBootstrap} />
       </head>
       <body
         className={`${inter.variable} ${lora.variable}`}

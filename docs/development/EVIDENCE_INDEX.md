@@ -291,3 +291,47 @@ Operator acceptance transcription: `phase16-catalogue-docs-v10-etMpjm/manual-acc
 | `src/components/recipes/recipe-filters.tsx` | `6df81c279c7b30d1abbd444ab107366a8efb47a592a3c98e7d905a442693cecc` |
 | `src/components/recipes/recipe-search-autocomplete.tsx` | `6a63b454be9d9ae7c065c6231b72fc6b6d69aef4303a73c93463654349ad30da` |
 | `src/lib/recipes/catalogue-pagination.ts` | `f2202539a7e4a4b6e0639d94a0d9be009c3a873f20d68f472703b998ff43b13b` |
+
+## Phase 16.06.00.R — Theme bootstrap and dynamic 404 recovery checkpoint (2026-12-16)
+
+Entry checkpoint `0e6786b76f32370e724afe707a179a847f52dd8a` on `feat/recipe-interactions` (local CociHub-TEST). Both 16.06.00 diagnostic versions stopped on the recipe-specific raw HTTP HTML 404 contract, while two published recipe details rendered their core sections. Operator browser screenshots subsequently showed the custom recipe 404 and exposed the React inline-script warning and nonworking theme control. Preserve the two original failed reports; do not retrospectively mark the raw-HTML contract PASS.
+
+16.06.00.R1: only `src/app/layout.tsx`, `src/lib/theme/theme-bootstrap.ts` and new `src/components/layout/theme-bootstrap.tsx` were changed. ESLint, TypeScript, 20 isolated initial theme cases, remount/storage/system handling and SSR markup checks passed. The root supplies trusted, self-contained early script source to the React bridge; the server emits it for early initialization and a fresh client mount restores the theme through the layout effect without rendering a client-inserted script. The runtime refreshes the current root and avoids duplicate listener sets. No changes to theme selector UI, CSS, route notFound(), recipe data/permissions or artwork.
+
+16.06.00.R2: CP-01 ESLint and build PASS with Next.js 16.5.1 in production mode against TEST; four targeted public RPC/data diagnostic log lines during build, zero during controlled runtime. CP-02 completed ten GET requests (seven HTTP 200, three HTTP 404). Both real published recipe details checked core sections, guest gates, share labels, allergen warning/coverage and related bounds; allergen coverage remained incomplete for both, not a nutritional or safety certification. Six raw HTML responses emitted one early theme script and the emitted implementation passed ten isolated preference/system combinations (reused identical script evidence, not 60 distinct criteria). Home, category index, existing recipe mask and sitemap regression contracts passed.
+
+Sergio confirmed the seven DEV checks THM-R01–THM-R07 and all five final local production-mode TEST checks THM-CP02-M01–M05 (12 operator-reported PASS observations, not 12 new distinct audited criteria). The final five cover Home/selector, published detail/theme, dynamic recipe 404/theme/reload, global 404/recovery and console. These are operator-reported manual checks; GET and isolated JavaScript are not browser hydration, first-paint or independent browser certification.
+
+Two technical observations remain open: P16-RPC-01 (four build diagnostics, zero targeted runtime diagnostics; root cause unresolved); dynamic recipe 404 raw HTML discrepancy (both request profiles returned HTTP 404 with raw noindex and marker, without raw H1/recovery anchor/early script; global 404 returned complete custom markup and anchor). Dynamic recipe browser functionality is accepted by the operator, but the original raw-HTML contract is explicitly NOT certified. Keep the distinction in future SEO/SSR review. Existing live multipage, empty catalogue, food data, security/accessibility and other release gates remain open. No fixtures, DB mutation, migration, production deployment, worker activation or unrelated scope changes.
+
+Consolidation is conditional on CP-03 exact local/remote checkpoint verification; no invented future commit SHA. Next: 16.06.01 recipe-detail editorial design, following proposal/demo/feedback/approval before implementation.
+
+### Evidence — private root `~/.local/state/cocihub/evidence/`
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-recipe-detail-diagnostic-v10-KVTmWC/report.txt` | `fcda3514fc1abbc974d3daeaa783f6fc3b0fa8e21de10b3aaea64778bb192616` |
+| `phase16-recipe-detail-diagnostic-v11-OMI24c/report.txt` | `3159c48de72566df49f124eb788b062fe697142d2439a5918361c4962aae3b89` |
+| `phase16-theme-404-build-v10-maMCvC/build.log` | `87e0669cd9c336253d5c7957e63642da7c1842f47f46fde203fb430f61e75cb6` |
+| `phase16-theme-404-build-v10-maMCvC/early-theme-2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec.js` | `2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec` |
+| `phase16-theme-404-build-v10-maMCvC/expected-sha256.json` | `e5dae5597bb142e04ed347712e8f37659dbb627c4893a2205b8883f8080e2532` |
+| `phase16-theme-404-build-v10-maMCvC/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-theme-404-build-v10-maMCvC/not-found-observations.json` | `3df17ffce9e25cd28c316a4107f599235cf7c327cddc9c5a83f8f6ce197d3c15` |
+| `phase16-theme-404-build-v10-maMCvC/prior-evidence.json` | `d220f3854db99383d5d45704e106e2fbb94589e754ba3ef4a727ce4e33a6e59f` |
+| `phase16-theme-404-build-v10-maMCvC/reference-blobs.json` | `8de9e4ca3743d6af0b5f6d592a5961d92a12d85b65bb5e04893cf6293dd8a9ad` |
+| `phase16-theme-404-build-v10-maMCvC/report.txt` | `584192d8b29a6938c4b7a9205316acb18e8726c0b73723cb991e5a43879134ec` |
+| `phase16-theme-404-build-v10-maMCvC/server.log` | `bdc43704aee7ee076a5bfc96f6edfb7113b890be9dd85a1c43a08cb9d4d56066` |
+| `phase16-theme-404-recovery-v10-jM6Kgf/expected-sha256.json` | `e5dae5597bb142e04ed347712e8f37659dbb627c4893a2205b8883f8080e2532` |
+| `phase16-theme-404-recovery-v10-jM6Kgf/prior-evidence.sha256` | `a441ba445dfa1e9d52c1fa84d2087bee84819f997641656d688f5c8767eda084` |
+| `phase16-theme-404-recovery-v10-jM6Kgf/reference-blobs.json` | `7dab92445b2e76bce83c420239d111fa9136f970cd55bdbbbb53269f1b214149` |
+| `phase16-theme-404-recovery-v10-jM6Kgf/report.txt` | `a685a64df7cc7684f08a5ce214cea760ceb24d7ba1291d348e4478ba09b108c1` |
+
+Operator acceptance transcription: `phase16-theme-404-docs-v10-SlYulQ/manual-acceptance.txt`, SHA-256 `55c14b0d482b0e678fbc897467bd7361bbd08939397833008e79ba7c892f58ca`. CP-03 final report/commit SHA are verified after generation, never self-hashed.
+
+### Accepted implementation hashes
+
+| Path | SHA-256 |
+|---|---|
+| `src/app/layout.tsx` | `db4504baea59d72082c34d0656f87950fef4d86c1cfea193e34f4f3bdaaa83fc` |
+| `src/components/layout/theme-bootstrap.tsx` | `d598a91f78ebc3ffb4c500c9ed43b417cdf83315fd536dca72bf70006317b5c7` |
+| `src/lib/theme/theme-bootstrap.ts` | `597d1a1023d4c90f22f1d36fd85d2e145b1332337d63287f8566f007e5fbbf45` |

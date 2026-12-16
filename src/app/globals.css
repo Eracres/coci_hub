@@ -967,3 +967,175 @@ a {
 @media (max-width: 640px) {
   .cocihub-catalogue-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+
+/* Phase 16.06.01 — editorial recipe detail, scoped to the public detail. */
+.cocihub-recipe-detail .cocihub-detail-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+.cocihub-recipe-detail .cocihub-detail-hero { padding-block: 20px 0; }
+.cocihub-recipe-detail .cocihub-detail-hero-grid,
+.cocihub-recipe-detail .cocihub-detail-body-grid,
+.cocihub-recipe-detail .cocihub-detail-lower-grid {
+  display: grid;
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+.cocihub-recipe-detail .cocihub-detail-hero-grid { align-items: center; }
+.cocihub-recipe-detail .cocihub-detail-photo { aspect-ratio: 4 / 3; }
+.cocihub-recipe-detail .cocihub-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 1px;
+  background: var(--color-border-default);
+}
+.cocihub-recipe-detail .cocihub-detail-metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  background: var(--color-surface);
+  padding: 18px 16px;
+}
+.cocihub-recipe-detail .cocihub-detail-metric dt { font-size: .75rem; color: var(--color-text-secondary); }
+.cocihub-recipe-detail .cocihub-detail-metric dd { font-family: var(--font-lora), serif; font-weight: 700; font-size: 1.05rem; }
+.cocihub-recipe-detail .cocihub-detail-anchor {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.cocihub-recipe-detail .cocihub-detail-anchor:hover { background: var(--color-background-muted); color: var(--color-brand-primary-hover); }
+.cocihub-recipe-detail [id] { scroll-margin-top: 7rem; }
+.cocihub-recipe-detail .cocihub-detail-ingredients .cocihub-detail-servings > div:first-child { padding: 14px; }
+.cocihub-recipe-detail .cocihub-detail-ingredients .cocihub-detail-quantity { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.cocihub-recipe-detail .cocihub-detail-check { width: 19px; height: 19px; margin-top: 6px; flex: none; accent-color: var(--color-brand-secondary); cursor: pointer; }
+.cocihub-recipe-detail .cocihub-detail-ingredients li[data-checked="true"] { background: color-mix(in srgb, var(--color-brand-secondary) 10%, var(--color-surface)); }
+.cocihub-recipe-detail .cocihub-detail-ingredients li[data-checked="true"] > div:last-child > span { text-decoration: line-through; }
+.cocihub-recipe-detail .cocihub-detail-progress { display: block; width: 100%; height: 7px; accent-color: var(--color-brand-secondary); }
+.cocihub-recipe-detail .cocihub-detail-ingredients button { max-width: 100%; }
+.cocihub-recipe-detail .cocihub-detail-ingredients .cocihub-detail-servings-layout,
+.cocihub-recipe-detail .cocihub-detail-ingredients .cocihub-detail-servings-controls { flex-direction: column; align-items: flex-start; }
+.cocihub-recipe-detail .cocihub-detail-ingredients ul > li { overflow-wrap: anywhere; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+.cocihub-recipe-detail .cocihub-detail-quantity > span { min-width: 0; max-width: 100%; }
+@media (min-width: 1024px) {
+  .cocihub-recipe-detail .cocihub-detail-hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+  .cocihub-recipe-detail .cocihub-detail-body-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .cocihub-recipe-detail .cocihub-detail-lower-grid:has(> div + div) { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+}
+@media (max-width: 479px) {
+  .cocihub-recipe-detail .cocihub-detail-metric { padding: 12px; gap: 8px; }
+  .cocihub-recipe-detail .cocihub-detail-ingredients li { gap: 8px; padding-inline: 8px; }
+  .cocihub-recipe-detail .cocihub-detail-ingredients .cocihub-detail-quantity { flex-direction: column; }
+}
+@media print {
+  :root:has(.cocihub-recipe-detail) {
+    color-scheme: light;
+    --color-background: #fff;
+    --color-background-muted: #f5f5f5;
+    --color-surface: #fff;
+    --color-text-primary: #181818;
+    --color-text-secondary: #333;
+    --color-text-inverse: #fff;
+    --color-brand-primary: #963b23;
+    --color-brand-secondary: #4e6847;
+    --color-brand-secondary-hover: #4e6847;
+    --color-brand-accent: #8a570b;
+    --color-warning: #85520b;
+    --color-border-default: #bbb;
+  }
+  body:has(.cocihub-recipe-detail) .cocihub-public-header,
+  body:has(.cocihub-recipe-detail) footer,
+  .cocihub-recipe-detail .cocihub-detail-no-print,
+  .cocihub-recipe-detail button,
+  .cocihub-recipe-detail [role="button"] { display: none !important; }
+  .cocihub-recipe-detail .cocihub-detail-photo { max-height: 220px; width: 100%; max-width: 420px; }
+  .cocihub-recipe-detail .cocihub-detail-hero-grid,
+  .cocihub-recipe-detail .cocihub-detail-body-grid,
+  .cocihub-recipe-detail .cocihub-detail-lower-grid { display: block; }
+  .cocihub-recipe-detail .cocihub-detail-body-grid > div,
+  .cocihub-recipe-detail .cocihub-detail-lower-grid > div + div { margin-top: 18px; }
+  .cocihub-recipe-detail li, .cocihub-recipe-detail .cocihub-detail-metric { break-inside: avoid; }
+  .cocihub-recipe-detail .cocihub-detail-ingredients li[data-checked="true"] > div:last-child > span { text-decoration: none; }
+}
+
+/* Phase 16.06.01 V1.1 - wider editorial detail on desktop screens only. */
+@media screen and (min-width: 1280px) {
+  .cocihub-recipe-detail .cocihub-detail-container {
+    max-width: 1680px;
+  }
+  .cocihub-recipe-detail .cocihub-detail-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Phase 16.06.01 V1.2 - readable editorial typography, screen only. */
+@media screen {
+  .cocihub-recipe-detail {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Scale small utility sizes locally; leave site-wide typography untouched. */
+  .cocihub-recipe-detail [class~="text-[10px]"] { font-size: .75rem; line-height: 1.45; }
+  .cocihub-recipe-detail [class~="text-[11px]"] { font-size: .8125rem; line-height: 1.45; }
+  .cocihub-recipe-detail .text-xs { font-size: .875rem; line-height: 1.5; }
+  .cocihub-recipe-detail .text-sm { font-size: 1rem; line-height: 1.55; }
+  .cocihub-recipe-detail .text-base { font-size: 1.0625rem; line-height: 1.6; }
+  .cocihub-recipe-detail .text-lg { font-size: 1.25rem; line-height: 1.4; }
+  .cocihub-recipe-detail .text-xl { font-size: 1.375rem; line-height: 1.3; }
+  .cocihub-recipe-detail .text-2xl { font-size: 1.625rem; line-height: 1.3; }
+  .cocihub-recipe-detail .text-3xl { font-size: 2rem; line-height: 1.25; }
+
+  .cocihub-recipe-detail .cocihub-detail-anchor {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .cocihub-recipe-detail .cocihub-detail-metric > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cocihub-recipe-detail .cocihub-detail-metric dt {
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  .cocihub-recipe-detail .cocihub-detail-metric dd {
+    font-size: 1.1875rem;
+    line-height: 1.35;
+  }
+
+  /* Prioritize the text read while cooking and the allergen notice. */
+  .cocihub-recipe-detail #elaboracion p[class~="text-sm"] {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .cocihub-recipe-detail #informacion-util p[class~="text-xs"],
+  .cocihub-recipe-detail #alergenos p[class~="text-xs"] {
+    font-size: .9375rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .cocihub-recipe-detail .cocihub-detail-ingredients li > div:last-child > span {
+    font-size: 1.0625rem;
+  }
+}
+@media screen and (min-width: 640px) {
+  .cocihub-recipe-detail .cocihub-detail-hero p[class~="sm:text-lg"] {
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+}
+@media screen and (max-width: 479px) {
+  .cocihub-recipe-detail #compartir button {
+    min-width: 0;
+    padding-inline: .5rem;
+    overflow-wrap: anywhere;
+  }
+}

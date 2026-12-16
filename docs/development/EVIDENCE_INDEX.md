@@ -335,3 +335,55 @@ Operator acceptance transcription: `phase16-theme-404-docs-v10-SlYulQ/manual-acc
 | `src/app/layout.tsx` | `db4504baea59d72082c34d0656f87950fef4d86c1cfea193e34f4f3bdaaa83fc` |
 | `src/components/layout/theme-bootstrap.tsx` | `d598a91f78ebc3ffb4c500c9ed43b417cdf83315fd536dca72bf70006317b5c7` |
 | `src/lib/theme/theme-bootstrap.ts` | `597d1a1023d4c90f22f1d36fd85d2e145b1332337d63287f8566f007e5fbbf45` |
+
+## Phase 16.06.01 — Recipe detail editorial V1.2 checkpoint (2026-12-16)
+
+Entry checkpoint `00835b87909a7e4cd73de9b7c5a04368851a7127` on `feat/recipe-interactions` (local CociHub-TEST). V1.0 editorial recipe detail accepted by Sergio and Sandra after proposal/demo. Four exact implementation paths: public recipe slug page, global CSS (scoped detail rules), recipe ingredients component and new print button. Preserved original data fetching, metadata, 404, allergen warning/coverage, engagement and guest gating contracts; protected services, theme recovery, related cards and approved assets remain unchanged. Hero uses an unmasked recipe photo; original mask asset remains retained. Ingredient checklist is local view state, not persistent favorites; original scaling rules are unchanged. V1.1 widened the editorial desktop container and adjusted margins; V1.2 increased detail typography while preserving earlier CSS as an exact prefix. No Home/catalogue redesign, fabricated recipe data or new dependencies.
+
+Operator-reported DEV acceptance DET-M01–DET-M13: 13/13 on V1.0 (header/photo, times/servings, quantity scaling/reset, ingredient checklist/progress/reset, steps, section navigation, additional info/allergens, community/related cards, sharing/printing, both themes, responsive layout and regression). Subsequent V1.1/V1.2 refinements received aesthetic feedback and final V1.2 visual acceptance. No fresh 13/13 functional run on V1.2 or independent browser regression is asserted. Keep 911 historical distinct criteria unchanged; record these 13 operator observations once without reconciling historical aggregate action/observation counts here.
+
+CP-01: ESLint and Next.js 16.5.1 production-mode TEST build PASS, public URL and public-key format/role guard (not full environment attestation), exact accepted paths/hashes before and after the build. Four targeted public RPC/data diagnostic log lines during build, zero during controlled runtime; P16-RPC-01 remains open, root cause not established.
+
+CP-02: 12 completed targeted GET requests (nine expected HTTP 200 and three expected HTTP 404); two real published recipe detail samples, ingredient rows 5/4, steps 3/3, related cards 1/1, portions control present in both. Both passed raw HTML editorial structure, anchor/print labels, initial checklist/progress, guest gates, share labels and allergen warning/coverage contracts; coverage incomplete in both (not food safety certification). Two local compiled CSS deliveries and markers verified, not computed style. Six HTML responses emitted an early theme script passing ten isolated preference/system combinations; repeated cases are not distinct criteria. Home, category index, existing mask and sitemap checks passed. Controlled local server stopped.
+
+Dynamic unknown recipe returned HTTP 404 with raw noindex and marker, without raw H1/recovery anchor/early script in both request profiles; qualified observation only, original raw dynamic-404 HTML contract NOT certified. Global 404 returned HTTP 404 with custom raw H1/recovery and noindex. Browser-like headers are not browser JS/hydration, first paint or visual evidence. Preserve prior operator theme/404 acceptance and the original failures. Real multipage, empty catalogue, food data, accessibility/security, final cross-browser/production-mode interaction regression and other release gates remain open.
+
+Scope consolidation conditional on CP-03 exact local/remote checkpoint verification; no invented future commit SHA. Next approved main scope 16.07 Mi CociHub: diagnosis and proposal/demo/feedback/approval (CH-MET-001) before implementation. No fixtures, DB mutation, migration, production deployment, worker activation or full release authorization.
+
+### Evidence — private root `~/.local/state/cocihub/evidence/`
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-recipe-detail-build-v10-ctB8PT/build.log` | `4a04486b7eb2df5bdf983764902ab66ac039aa340cea73ebf7b873c03a425721` |
+| `phase16-recipe-detail-build-v10-ctB8PT/early-theme-2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec.js` | `2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec` |
+| `phase16-recipe-detail-build-v10-ctB8PT/expected-sha256.json` | `ec128b86bd599a5fcb8e3ccc76094dcff485cc04d782c04f74b2e4b123b4e744` |
+| `phase16-recipe-detail-build-v10-ctB8PT/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-recipe-detail-build-v10-ctB8PT/not-found-observations.json` | `3df17ffce9e25cd28c316a4107f599235cf7c327cddc9c5a83f8f6ce197d3c15` |
+| `phase16-recipe-detail-build-v10-ctB8PT/prior-evidence.json` | `83097b830b5957ee0f9fd76cc766fd3621516b957fbd115edb6a3fa1444e9199` |
+| `phase16-recipe-detail-build-v10-ctB8PT/reference-blobs.json` | `c8d2f2b04ced521897682c1595174d33351019b267fb6902f08ea754b2fe6898` |
+| `phase16-recipe-detail-build-v10-ctB8PT/report.txt` | `ce99049756724e3c840cac0a5ed1e5541c3282a76da9d6eb2a007f50d5ab1e02` |
+| `phase16-recipe-detail-build-v10-ctB8PT/server.log` | `80a38a43348c569df5c7500f12fe86ca59cc02ba9ab6a8e4625c0f6687d605d4` |
+| `phase16-recipe-detail-editorial-v10-tBVJJh/expected-sha256.json` | `e5ee904fff7aea881b5b3b1f6a38b5bbddff1a75bfa9c744c832296bcc693eaa` |
+| `phase16-recipe-detail-editorial-v10-tBVJJh/report.txt` | `daa3db385366886a3020e14135706a5add21cf26671ae490cc1ad513a0a40843` |
+| `phase16-recipe-detail-editorial-v11-ca4Wza/expected-sha256.json` | `6d9e76177eff351813b0da0df1916abfbee8f7dea00fdf47f75c0e5b97d79b1b` |
+| `phase16-recipe-detail-editorial-v11-ca4Wza/globals-v10.css` | `04c7c77ce2d81cefdeb7a1da942e23b90fb29613f3a21cbd9d2e2ffc5831f467` |
+| `phase16-recipe-detail-editorial-v11-ca4Wza/globals-v11.css` | `6160cf710b46db6516e6f719530b9d7b20ea1686d80690293e0e1e36503b6c5c` |
+| `phase16-recipe-detail-editorial-v11-ca4Wza/prior-evidence.sha256` | `23d4db37ec6e93f0083ad90985f1862df4b498abaa45b6b83eace067f762782b` |
+| `phase16-recipe-detail-editorial-v11-ca4Wza/report.txt` | `b28a8ea0e379df9d348d5c821d011f984a0a561a57af8cbb2eda2cb827f2a967` |
+| `phase16-recipe-detail-editorial-v12-Wjcr0l/expected-sha256.json` | `ec128b86bd599a5fcb8e3ccc76094dcff485cc04d782c04f74b2e4b123b4e744` |
+| `phase16-recipe-detail-editorial-v12-Wjcr0l/globals-v11.css` | `6160cf710b46db6516e6f719530b9d7b20ea1686d80690293e0e1e36503b6c5c` |
+| `phase16-recipe-detail-editorial-v12-Wjcr0l/globals-v12.css` | `cc65b5d840034933127ba2d8e1daac11436988d66fd238bc929ea6326bd0d784` |
+| `phase16-recipe-detail-editorial-v12-Wjcr0l/prior-evidence.json` | `892c293a3994970aadb9c7362a971b1fa1bc0c1ce8e3bfa08fc609a78e72213e` |
+| `phase16-recipe-detail-editorial-v12-Wjcr0l/report.txt` | `15f8a6607d1aab30d7bf3c254f7863a40cf22edf1864f77546c4b6335a6bf3ca` |
+| `phase16-theme-404-checkpoint-v10-34xD6u/report.txt` | `84cd1d0faee8b48f693df665e68cb1e74e8332c9cc466640e63c9b9ec6864777` |
+
+Operator acceptance transcription: `phase16-recipe-detail-docs-v10-eBLKef/manual-acceptance.txt`, SHA-256 `f1b057e7ef09149d53484d5fb080f7fc136d80e3f5ee9e445555d6e405ba7d76`. CP-03 report/commit SHA verified after generation, never self-hashed.
+
+### Accepted implementation hashes
+
+| Path | SHA-256 |
+|---|---|
+| `src/app/(public)/recipes/[slug]/page.tsx` | `7cd1572ffdabaa262398272c7917963b3bea4adba2392c8205fea058dad102de` |
+| `src/app/globals.css` | `cc65b5d840034933127ba2d8e1daac11436988d66fd238bc929ea6326bd0d784` |
+| `src/components/recipes/recipe-ingredients.tsx` | `eb98b122e4329bc23bdfb3d205907829c4a7a2a175e1b59fb6d93723de579bac` |
+| `src/components/recipes/recipe-print-button.tsx` | `554fb89b18b64cc338c8bee83a8d7f646ec81f4ce565486c9e0206d92a9448f7` |

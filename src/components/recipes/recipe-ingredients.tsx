@@ -17,6 +17,8 @@ import type {
 
 
 type RecipeIngredientsProps = {
+  checklist?: boolean;
+
   baseServings:
     number | null;
 
@@ -91,9 +93,18 @@ function formatQuantity(
 }
 
 
+function toggleCheckedIngredient(current: ReadonlySet<string>, key: string) {
+  const next = new Set(current);
+  if (next.has(key)) next.delete(key);
+  else next.add(key);
+  return next;
+}
+
+
 export function RecipeIngredients({
   baseServings,
   ingredientGroups,
+  checklist = false,
 }: RecipeIngredientsProps) {
   const validBaseServings =
     baseServings &&
@@ -119,6 +130,26 @@ export function RecipeIngredients({
       initialServings,
     );
 
+
+  const [checkedIngredients, setCheckedIngredients] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const ingredientCount = ingredientGroups.reduce(
+    (total, group) => total + group.ingredients.length,
+    0,
+  );
+
+  const checkedCount = ingredientGroups.reduce(
+    (total, group) =>
+      total + group.ingredients.filter((ingredient) =>
+        checkedIngredients.has(`${group.id}:${ingredient.id}`),
+      ).length,
+    0,
+  );
+
+  function toggleIngredient(key: string) {
+    setCheckedIngredients((current) => toggleCheckedIngredient(current, key));
+  }
 
   const factor =
     validBaseServings
@@ -190,11 +221,11 @@ export function RecipeIngredients({
 
 
   return (
-    <div className="mt-7">
+    <div className={checklist ? "cocihub-detail-ingredients" : "mt-7"}>
       {canScale ? (
-        <div className="mb-8 overflow-hidden rounded-2xl border border-secondary/25 bg-secondary/10">
+        <div className="cocihub-detail-servings mb-8 overflow-hidden rounded-2xl border border-secondary/25 bg-secondary/10">
           <div className="p-5 md:p-6">
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="cocihub-detail-servings-layout flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="max-w-md">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-xl bg-secondary/20 text-secondary-hover">
@@ -219,7 +250,7 @@ export function RecipeIngredients({
               </div>
 
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="cocihub-detail-servings-controls flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="inline-flex w-fit items-center overflow-hidden rounded-xl border border-border bg-surface shadow-xs">
                   <button
                     type="button"
@@ -319,6 +350,31 @@ export function RecipeIngredients({
       ) : null}
 
 
+      {checklist && ingredientCount > 0 ? (
+        <div className="cocihub-detail-no-print mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-muted-foreground" aria-live="polite">
+              {checkedCount} de {ingredientCount} ingredientes preparados
+            </p>
+            <button
+              type="button"
+              disabled={checkedCount === 0}
+              onClick={() => setCheckedIngredients(new Set())}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-brand hover:bg-page-muted disabled:opacity-50"
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              Limpiar marcas
+            </button>
+          </div>
+          <progress
+            className="cocihub-detail-progress"
+            aria-label="Progreso de ingredientes"
+            value={checkedCount}
+            max={ingredientCount}
+          />
+        </div>
+      ) : null}
+
       <div className="space-y-8">
         {ingredientGroups.map(
           (
@@ -351,14 +407,27 @@ export function RecipeIngredients({
                       );
 
 
+                    const itemKey = `${group.id}:${ingredient.id}`;
+                    const checked = checklist && checkedIngredients.has(itemKey);
+
                     return (
                       <li
                         key={
                           ingredient.id
                         }
                         className="grid grid-cols-[minmax(78px,auto)_minmax(0,1fr)] gap-4 border-b border-border px-4 py-4 last:border-b-0 sm:px-5"
+                        data-checked={checked ? "true" : undefined}
                       >
-                        <div>
+                        <div className={checklist ? "cocihub-detail-quantity" : undefined}>
+                          {checklist ? (
+                            <input
+                              type="checkbox"
+                              className="cocihub-detail-check cocihub-detail-no-print"
+                              aria-label={`Marcar ${ingredient.name} como preparado`}
+                              checked={checked}
+                              onChange={() => toggleIngredient(itemKey)}
+                            />
+                          ) : null}
                           {quantity ? (
                             <span className="inline-flex min-w-16 justify-center rounded-lg bg-brand/10 px-2.5 py-1.5 text-sm font-bold text-brand">
                               {

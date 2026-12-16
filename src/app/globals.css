@@ -934,3 +934,36 @@ a {
 @media (prefers-reduced-motion:reduce) { .ch-category-index .ch-index-card { transition:none; } .ch-category-index .ch-index-card:hover { transform:none; } }
 
 :root[data-theme="dark"] .ch-category-index .ch-index-count[data-active="true"] { color:var(--ch-index-sage); }
+
+/* Phase 16.05.B — catalogue search only; Home keeps its shared layout. */
+.cocihub-catalogue-search .cocihub-search-bar {
+  gap: 8px; padding: 8px; border-radius: 18px;
+}
+.cocihub-catalogue-search .cocihub-search-inner {
+  padding: 0 14px; gap: 12px; border-radius: 12px;
+  background: var(--color-background);
+}
+.cocihub-catalogue-search .cocihub-search-input { min-height: 54px; }
+.cocihub-catalogue-search .cocihub-search-panel { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .cocihub-catalogue-search .cocihub-search-bar {
+    flex-direction: column; align-items: stretch;
+  }
+  .cocihub-catalogue-search .cocihub-search-submit { width: 100%; }
+}
+
+/* Phase 16.05.D — catalogue grid; approved RecipeCard remains shared. */
+.cocihub-catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+.cocihub-catalogue-grid > article { min-width: 0; }
+.cocihub-catalogue-grid .cocihub-recipe-card h2 { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .cocihub-catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cocihub-catalogue-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

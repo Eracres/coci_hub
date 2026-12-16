@@ -440,6 +440,7 @@ export default async function HomePage() {
                     category={
                       category
                     }
+                    illustratedIcon
                   />
                 ),
               )}

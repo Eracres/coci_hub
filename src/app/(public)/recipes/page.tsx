@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 
 import Link from "next/link";
+import { AlertTriangle, ArrowLeft, ArrowRight, ChefHat, Info, SearchX } from "lucide-react";
+import {
+  categoryPageBounds,
+  categoryPageWindow,
+} from "@/lib/recipes/category-pagination";
+import {
+  buildCataloguePageHref,
+  parseCataloguePage,
+} from "@/lib/recipes/catalogue-pagination";
 
 import {
   Container,
@@ -13,6 +22,7 @@ import {
 import {
   RecipeFilters,
 } from "@/components/recipes/recipe-filters";
+import { RecipeCatalogueOrder } from "@/components/recipes/recipe-catalogue-order";
 
 import {
   getPublicRecipeFilterOptions,
@@ -120,166 +130,66 @@ function parseOrder(
 }
 
 
-function parsePage(
-  value: string,
-): number {
-  if (!/^[1-9]\d*$/.test(value)) {
-    return 1;
-  }
-
-  const page = Number(value);
-
-  if (
-    !Number.isSafeInteger(page)
-
-    || page < 1
-
-    || page >
-      Math.floor(
-        PUBLIC_RECIPE_MAX_OFFSET
-          / PUBLIC_RECIPE_PAGE_SIZE,
-      ) + 1
-  ) {
-    return 1;
-  }
-
-  return page;
-}
-
-
-/* =========================================================
-   FILTER-PRESERVING PAGINATION URL
-========================================================= */
-
-function buildPageHref(
-  filters: PublicRecipeFilters,
-
-  page: number,
-): string {
-  const params = new URLSearchParams();
-
-  if (filters.search) {
-    params.set("search", filters.search);
-  }
-
-  if (filters.category) {
-    params.set("category", filters.category);
-  }
-
-  if (filters.recipeType) {
-    params.set("type", filters.recipeType);
-  }
-
-  if (filters.difficulty) {
-    params.set("difficulty", filters.difficulty);
-  }
-
-  if (filters.tag) {
-    params.set("tag", filters.tag);
-  }
-
-  if (filters.order !== "featured") {
-    params.set("order", filters.order);
-  }
-
-  if (page > 1) {
-    params.set("page", String(page));
-  }
-
-  const query = params.toString();
-
-  return query
-    ? `/recipes?${query}`
-    : "/recipes";
-}
-
-
 /* =========================================================
    PAGINATION COMPONENT
 ========================================================= */
 
 function RecipePagination({
   filters,
-
   currentPage,
-
   totalPages,
+  capped,
 }: {
   filters: PublicRecipeFilters;
-
   currentPage: number;
-
   totalPages: number;
+  capped: boolean;
 }) {
-  if (
-    totalPages <= 1
+  if (totalPages <= 1 || currentPage > totalPages) return null;
 
-    || currentPage > totalPages
-  ) {
-    return null;
-  }
-
-  const linkClass =
-    "inline-flex min-h-11 items-center justify-center "
-    + "rounded-xl border border-border bg-surface px-4 "
-    + "text-sm font-semibold text-foreground "
-    + "transition hover:border-brand/40 hover:text-brand "
-    + "focus-visible:outline-2 focus-visible:outline-brand";
+  const href = (page: number) => `${buildCataloguePageHref(filters, page)}#resultados-recetas`;
+  const linkClass = "cocihub-button cocihub-button--outline";
+  const disabledClass = "inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-sm text-muted-foreground opacity-60";
 
   return (
-    <nav
-      aria-label="Paginación de recetas"
-      className="mt-10 flex flex-wrap items-center justify-center gap-3"
-    >
-      {currentPage > 1 ? (
-        <Link
-          href={buildPageHref(
-            filters,
-            currentPage - 1,
-          )}
-          prefetch={false}
-          rel="prev"
-          className={linkClass}
-        >
-          Anterior
-        </Link>
-      ) : (
-        <span
-          aria-disabled="true"
-          className="min-h-11 rounded-xl border border-border px-4 py-2.5 text-sm text-muted-foreground opacity-60"
-        >
-          Anterior
-        </span>
-      )}
+    <div className="mt-10">
+      <nav aria-label="Paginación de recetas" className="flex flex-wrap items-center justify-center gap-2">
+        {currentPage > 1 ? (
+          <Link href={href(currentPage - 1)} prefetch={false} rel="prev" className={linkClass}>
+            <ArrowLeft className="size-4" aria-hidden="true" /> Anterior
+          </Link>
+        ) : (
+          <span aria-disabled="true" className={disabledClass}>
+            <ArrowLeft className="size-4" aria-hidden="true" /> Anterior
+          </span>
+        )}
 
-      <span
-        aria-current="page"
-        className="px-3 text-sm font-medium text-muted-foreground"
-      >
-        Página {currentPage} de {totalPages}
-      </span>
+        {categoryPageWindow(currentPage, totalPages).map((number, index) => number === "gap" ? (
+          <span key={`gap-${index}`} className="px-1 text-muted-foreground" aria-hidden="true">…</span>
+        ) : number === currentPage ? (
+          <span key={number} aria-current="page" className="cocihub-button cocihub-button--primary min-w-11" style={{ cursor: "default" }}>
+            <span className="sr-only">Página </span>{number}<span className="sr-only">, actual</span>
+          </span>
+        ) : (
+          <Link key={number} href={href(number)} prefetch={false} aria-label={`Página ${number}`} className={linkClass}>
+            {number}
+          </Link>
+        ))}
 
-      {currentPage < totalPages ? (
-        <Link
-          href={buildPageHref(
-            filters,
-            currentPage + 1,
-          )}
-          prefetch={false}
-          rel="next"
-          className={linkClass}
-        >
-          Siguiente
-        </Link>
-      ) : (
-        <span
-          aria-disabled="true"
-          className="min-h-11 rounded-xl border border-border px-4 py-2.5 text-sm text-muted-foreground opacity-60"
-        >
-          Siguiente
-        </span>
-      )}
-    </nav>
+        {currentPage < totalPages ? (
+          <Link href={href(currentPage + 1)} prefetch={false} rel="next" className={linkClass}>
+            Siguiente <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        ) : (
+          <span aria-disabled="true" className={disabledClass}>
+            Siguiente <ArrowRight className="size-4" aria-hidden="true" />
+          </span>
+        )}
+      </nav>
+      <p className="mt-3 text-center text-sm text-muted-foreground">
+        Página {currentPage} de {totalPages}{capped ? " disponibles mediante paginación" : ""}
+      </p>
+    </div>
   );
 }
 
@@ -319,8 +229,10 @@ export default async function RecipesPage({
     ),
   };
 
-  const currentPage = parsePage(
+  const currentPage = parseCataloguePage(
     getFirstParam(params.page),
+    PUBLIC_RECIPE_PAGE_SIZE,
+    PUBLIC_RECIPE_MAX_OFFSET,
   );
 
   const offset =
@@ -358,28 +270,16 @@ export default async function RecipesPage({
       ),
     );
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(
-      result.total / PUBLIC_RECIPE_PAGE_SIZE,
-    ),
+  const pagination = categoryPageBounds(
+    result.total,
+    currentPage,
+    result.recipes.length,
+    PUBLIC_RECIPE_PAGE_SIZE,
+    PUBLIC_RECIPE_MAX_OFFSET,
   );
 
-  const pageOutOfRange =
-    currentPage > totalPages;
-
-  const hasActiveFilters = Boolean(
-    filters.search
-
-    || filters.category
-
-    || filters.recipeType
-
-    || filters.difficulty
-
-    || filters.tag
-
-    || filters.order !== "featured",
+  const hasSearchCriteria = Boolean(
+    filters.search || filters.category || filters.recipeType || filters.difficulty || filters.tag,
   );
 
   return (
@@ -387,11 +287,11 @@ export default async function RecipesPage({
       <Container>
         <header className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-            CociHub
+            Recetario CociHub
           </p>
 
           <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Recetas
+            ¿Qué cocinamos hoy?
           </h1>
 
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
@@ -404,39 +304,32 @@ export default async function RecipesPage({
         </header>
 
         <RecipeFilters
+          key={JSON.stringify(filters)}
           filters={filters}
           options={filterOptions}
         />
 
-        {!invalidSearch && (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm text-muted-foreground">
-              <p>
+        <div id="resultados-recetas" className="mt-8 flex scroll-mt-24 flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+          {!invalidSearch ? (
+            <div className="min-w-0">
+              <h2 className="font-serif text-2xl font-bold text-foreground">
                 {result.total === 1
                   ? "1 receta encontrada"
                   : `${result.total} recetas encontradas`}
-              </p>
-
+              </h2>
               {result.recipes.length > 0 && (
-                <p className="mt-1 text-xs">
-                  Mostrando {offset + 1}–{
-                    offset + result.recipes.length
-                  } de {result.total}
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Mostrando {pagination.start}–{pagination.end} de {result.total}
                 </p>
               )}
             </div>
-
-            {hasActiveFilters ? (
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand">
-                Filtros activos
-              </p>
-            ) : null}
-          </div>
-        )}
+          ) : null}
+          <RecipeCatalogueOrder key={filters.order} order={filters.order} />
+        </div>
 
         {invalidSearch ? (
           <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
-            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--warning mx-auto mb-4 size-14 text-2xl font-semibold">!</span>
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--warning mx-auto mb-4 size-14"><AlertTriangle className="size-7" aria-hidden="true" /></span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               Búsqueda no válida
             </h2>
@@ -448,14 +341,14 @@ export default async function RecipesPage({
 
             <Link
               href="/recipes"
-              className="mt-5 inline-flex font-semibold text-brand hover:underline"
+              className="mt-6 cocihub-button cocihub-button--primary"
             >
               Limpiar búsqueda y filtros
             </Link>
           </section>
-        ) : pageOutOfRange ? (
+        ) : pagination.outOfRange ? (
           <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
-            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--info mx-auto mb-4 size-14 text-2xl font-semibold">i</span>
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--info mx-auto mb-4 size-14"><Info className="size-7" aria-hidden="true" /></span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
               Esta página no está disponible
             </h2>
@@ -465,22 +358,35 @@ export default async function RecipesPage({
               Vuelve a una página disponible.
             </p>
 
-            <Link
-              href={buildPageHref(
-                filters,
-                totalPages,
-              )}
-              prefetch={false}
-              className="mt-5 inline-flex font-semibold text-brand hover:underline"
-            >
-              Volver a los resultados
-            </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href={`${buildCataloguePageHref(filters, pagination.last)}#resultados-recetas`}
+                prefetch={false}
+                className="cocihub-button cocihub-button--primary"
+              >
+                Volver a los resultados
+              </Link>
+              {pagination.last > 1 ? (
+                <Link
+                  href={`${buildCataloguePageHref(filters, 1)}#resultados-recetas`}
+                  prefetch={false}
+                  className="cocihub-button cocihub-button--outline"
+                >
+                  Primera página
+                </Link>
+              ) : null}
+              {hasSearchCriteria ? (
+                <Link href="/recipes" className="cocihub-button cocihub-button--outline">
+                  Limpiar búsqueda y filtros
+                </Link>
+              ) : null}
+            </div>
           </section>
         ) : result.recipes.length > 0 ? (
           <>
             <section
               aria-label="Listado de recetas"
-              className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+              className="mt-6 cocihub-catalogue-grid"
             >
               {result.recipes.map(recipe => (
                 <RecipeCard
@@ -497,23 +403,37 @@ export default async function RecipesPage({
             <RecipePagination
               filters={filters}
               currentPage={currentPage}
-              totalPages={totalPages}
+              totalPages={pagination.last}
+              capped={pagination.actualPages > pagination.last}
             />
           </>
         ) : (
           <section className="cocihub-state-panel mt-6 px-6 py-16 text-center">
-            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--empty mx-auto mb-4 size-14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-7"><path d="M6 13a5 5 0 0 1 1-9 5 5 0 0 1 10 0 5 5 0 0 1 1 9v7H6z"/><path d="M6 17h12"/></svg></span>
+            <span aria-hidden="true" className="cocihub-state-icon cocihub-feedback--empty mx-auto mb-4 size-14">
+              {hasSearchCriteria ? <SearchX className="size-7" aria-hidden="true" /> : <ChefHat className="size-7" aria-hidden="true" />}
+            </span>
             <h2 className="font-serif text-2xl font-bold text-foreground">
-              {hasActiveFilters
+              {hasSearchCriteria
                 ? "No encontramos recetas"
                 : "Todavía no hay recetas publicadas"}
             </h2>
 
             <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-              {hasActiveFilters
+              {hasSearchCriteria
                 ? "Prueba a cambiar o eliminar alguno de los filtros."
                 : "En cuanto haya recetas disponibles, aparecerán aquí."}
             </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {hasSearchCriteria ? (
+                <Link href="/recipes" className="cocihub-button cocihub-button--primary">
+                  Limpiar búsqueda y filtros
+                </Link>
+              ) : (
+                <Link href="/categories" className="cocihub-button cocihub-button--outline">
+                  Explorar categorías <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </section>
         )}
       </Container>

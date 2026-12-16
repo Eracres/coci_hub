@@ -249,3 +249,45 @@ Private evidence directory `phase16-category-icons-close-yycIlq` (relative to es
 - `rpc-counts.json`: `fe68037a8d630416e8d11e95a3a2856f67b10e0c88d04dcc1fb6f5baf85b4687`
 - `installation.sha256`: `e300301fa7f1fb8242c558de01b8b4c828c97f53dea698594194536263e8bb53`
 Final report and commit SHA are verified after checkpoint, not self-hashed here.
+
+## Phase 16.05 — Search and catalogue checkpoint (2026-12-16)
+
+Entry checkpoint `819eed8569a75fabd4326f0718003c1f31ce6199` (branch `feat/recipe-interactions`), CociHub-TEST. 16.05.00 diagnostic; 16.05.B catalogue search; additional Home iconography; 16.05.C filters/order; 16.05.D responsive grid; 16.05.E numbered pagination and recovery; 16.05.F CP-01/02 build and HTTP integration. All planned implementation blocks accepted within available TEST scope; final documentation and normal local commit/push verification (CP-03) are required before the new checkpoint is authoritative. Phase 16 and release remain open.
+
+Sergio reported SRC-M01–10 10/10, FLT-M01–12 12/12, GRD-M01–08 8/8 and final graphical acceptance 5/5 PASS; 35 explicitly numbered manual PASS observations, separate from the preceding 176 observations (211 raw reported observations if accumulated, not distinct criteria). Home illustrated cards separately accepted by screenshot; pagination screenshots and continuation approved, but no separately asserted 10/10 pagination checklist. Historical 911 distinct criteria unchanged; no duplicate credits for HTTP or isolated tests. Final graphical acceptance covers desktop without order-selector horizontal overflow, tablet, mobile, clear/dark states and browser console as operator-reported, not direct automation.
+
+CP-01 production-mode TEST build on Next.js 16.5.1/Turbopack: compiled 16.4 s, TypeScript 17.5 s, static generation completed 33/33; ESLint and TypeScript PASS, exact eight pending source paths unchanged. CP-02 compiled local loopback server: 31/31 HTTP requests (30 expected 200, one expected 400; JSON/no-store contract), two published recipes and two cards; five invalid page inputs returned first-page data; filtered and unfiltered recovery targets followed, query preservation checked; seven order options, Home/categories/sample category/recipe and sitemap responsive to HTTP. No production deployment. P16-RPC-01 stays open: four build messages (three category summaries, one Home selection); zero during targeted runtime. Root cause not established; no full security, load or production certification.
+
+Release gates retained: real catalogue with >24 published recipes; genuinely empty unfiltered catalogue; real category with >24 published recipes (separate gate); P16-RPC-01; historical outstanding release/security/accessibility obligations. No synthetic fixtures, DB mutation, migration, production action, dependency or worker activation. Five outstanding cultural paintings retain the approved fallback; 31 existing static WebPs, flags and panoramas preserved. No unrelated main-phase count reconciliation or release authorization.
+
+
+### Evidence index — private root `~/.local/state/cocihub/evidence/`
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-catalogue-diagnostic-Mj8k5E/report.txt` | `8efc41ec2413dd868d213af429e3066b01656b601294c8e1d0d664a25b348195` |
+| `phase16-catalogue-search-v10-fxXt6l/report.txt` | `1132ef56eafedb809c5b35d4e3f945e068d1a8cdb1d7c4376358ea82c99f28aa` |
+| `phase16-home-category-icons-v10-iS6XUu/report.txt` | `3b459a59e321d840db2a185a8fa587801c42a954ae24e53c5aadedab4b51fc74` |
+| `phase16-catalogue-filters-v10-9pb19U/report.txt` | `a4e5fa277cd200e683c123a32b6302969d90bf6d28f575dbb637c00f6dc9bd8d` |
+| `phase16-catalogue-grid-v10-c472se/report.txt` | `940bb17033ef8727da07e74c0c5bfcd6f19ae3b8a6c7aa63f4ee680c51859063` |
+| `phase16-catalogue-pagination-v10-3B2Vfu/report.txt` | `128ce51034c48f31a797b8e9a4958ee998d2beaf4883ecb84f929254838c15cc` |
+| `phase16-catalogue-build-v10-QyOcXs/report.txt` | `c01684fc90d28206c92139c582b2aba5c8d74f55bf2257622a5d42de159d69dc` |
+| `phase16-catalogue-build-v10-QyOcXs/build.txt` | `12a7e03036e63ccee75a13d58ed2b669225f48f565ce7cb5451c998d8be24a40` |
+| `phase16-catalogue-build-v10-QyOcXs/server.log` | `edaafb7c10ebd920cb338607291a417ba35140bbc0c0fcfde58ec3fc8b790ecf` |
+| `phase16-catalogue-build-v10-QyOcXs/prior-evidence.sha256` | `1df632c3602579884708f5198968eebc31de18c3b5d18791f7a219eb93b37cee` |
+| `phase16-catalogue-build-v10-QyOcXs/expected-sha256.txt` | `f659ab3fd587d75b7f4661f4546a3b5ed99c11fc037b358a843f819890acc7ef` |
+
+Operator acceptance transcription: `phase16-catalogue-docs-v10-etMpjm/manual-acceptance.txt`, SHA-256 `abea9b17e9ac582014d4b6aac40737e9da072757d735872904f2c5feb02c98f6`. Report and log hashes are recorded from operator files during CP-03; final CP-03 report/commit SHA are verified after generation, never self-hashed.
+
+### Accepted implementation hashes
+
+| Source path | SHA-256 |
+|---|---|
+| `src/app/(public)/page.tsx` | `2ae53cbd205ffd92460818a8da4de26828faeadfbe7ac801447437fcbf6f0f30` |
+| `src/app/(public)/recipes/page.tsx` | `4a9d5b7a0c4ee72c49b732d6d0942c3168e681e557d4c621741c616a9c331d0c` |
+| `src/app/globals.css` | `5a97a6ebc99e736f2a75beacddff987d4423b6acc69b460e5306f3e052481168` |
+| `src/components/categories/category-card.tsx` | `70e05b223d86b226c079770c76a5cacd84a4e3bcf1574b3ff75966128a83e81d` |
+| `src/components/recipes/recipe-catalogue-order.tsx` | `64931ab6b9d927b017b599ee53b4f002b5949bd42a70f859d128bd6fe8c6b8b3` |
+| `src/components/recipes/recipe-filters.tsx` | `6df81c279c7b30d1abbd444ab107366a8efb47a592a3c98e7d905a442693cecc` |
+| `src/components/recipes/recipe-search-autocomplete.tsx` | `6a63b454be9d9ae7c065c6231b72fc6b6d69aef4303a73c93463654349ad30da` |
+| `src/lib/recipes/catalogue-pagination.ts` | `f2202539a7e4a4b6e0639d94a0d9be009c3a873f20d68f472703b998ff43b13b` |

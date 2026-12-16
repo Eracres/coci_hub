@@ -1,10 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BookOpen, ChefHat, Drumstick, Fish, Apple, Leaf, Soup, CakeSlice, Globe2, Beef } from "lucide-react";
+import { getCategoryPresentation } from "@/config/category-presentation";
 import { getRecipeCategoryHeroImage } from "@/config/recipe-category-hero-images";
 import type { PublicCategorySummary } from "@/types/public-category";
 
-type CategoryCardProps = { category: PublicCategorySummary };
+type CategoryCardProps = { category: PublicCategorySummary; illustratedIcon?: boolean };
 function renderCategoryIcon(slug: string) {
   switch (slug) {
     case "arroces": return <Soup className="size-5" aria-hidden="true" />;
@@ -24,9 +26,12 @@ const culturalSlugs = new Set([
   "cocina-italiana", "cocina-francesa", "cocina-india",
 ]);
 
-export function CategoryCard({ category }: CategoryCardProps) {
+export function CategoryCard({ category, illustratedIcon = false }: CategoryCardProps) {
   const art = getRecipeCategoryHeroImage(category.slug);
   const cultural = Boolean(art) || culturalSlugs.has(category.slug);
+  const iconArtwork = illustratedIcon && !cultural
+    ? getCategoryPresentation(category).iconArtwork
+    : null;
   return (
     <article className="group h-full">
       <Link href={`/categories/${category.slug}`} className="cocihub-card cocihub-category-card">
@@ -44,7 +49,17 @@ export function CategoryCard({ category }: CategoryCardProps) {
         ) : null}
         <div className="flex flex-1 flex-col p-5">
           {!cultural ? (
-            <span className="cocihub-category-icon">{renderCategoryIcon(category.slug)}</span>
+            illustratedIcon ? (
+              <span className="flex size-14 shrink-0 items-center justify-center" aria-hidden="true">
+                {iconArtwork ? (
+                  <Image src={iconArtwork.src} width={56} height={56} alt="" unoptimized className="size-14 object-contain" />
+                ) : (
+                  <span className="cocihub-category-icon">{renderCategoryIcon(category.slug)}</span>
+                )}
+              </span>
+            ) : (
+              <span className="cocihub-category-icon">{renderCategoryIcon(category.slug)}</span>
+            )
           ) : null}
           <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-foreground">{category.name}</h2>
           <div className="mt-3">

@@ -92,7 +92,15 @@ function getDifficultyLabel(
 }
 
 
-export function RecipeSearchAutocomplete() {
+type RecipeSearchAutocompleteProps = {
+  initialQuery?: string;
+  embedded?: boolean;
+};
+
+export function RecipeSearchAutocomplete({
+  initialQuery = "",
+  embedded = false,
+}: RecipeSearchAutocompleteProps = {}) {
   const router =
     useRouter();
 
@@ -110,9 +118,9 @@ export function RecipeSearchAutocomplete() {
     query,
     setQuery,
   ] =
-    useState(
-      "",
-    );
+    useState(initialQuery);
+
+  const [activated, setActivated] = useState(false);
 
 
   const [
@@ -183,6 +191,7 @@ export function RecipeSearchAutocomplete() {
   useEffect(
     () => {
       if (
+        !activated ||
         trimmedQuery.length <
         MIN_SEARCH_LENGTH
       ) {
@@ -316,6 +325,7 @@ export function RecipeSearchAutocomplete() {
       };
     },
     [
+      activated,
       trimmedQuery,
     ],
   );
@@ -471,107 +481,122 @@ export function RecipeSearchAutocomplete() {
   }
 
 
+  const searchBar = (
+    <div className="cocihub-search-bar">
+      <div className="cocihub-search-inner">
+        <Search
+          className="size-5 shrink-0 text-muted-foreground"
+          aria-hidden="true"
+        />
+
+
+        <input
+          type="search"
+          role="combobox"
+          name="search"
+          value={
+            query
+          }
+          placeholder={embedded ? "Busca una receta..." : "Buscar recetas..."}
+          aria-label="Buscar recetas"
+          aria-autocomplete="list"
+          aria-expanded={listVisible}
+          aria-controls={
+            listVisible ? listboxId : undefined
+          }
+          aria-activedescendant={activeOptionId}
+          autoComplete="off"
+          onChange={
+            (
+              event,
+            ) => {
+              const nextQuery = event.target.value;
+
+              const nextTrimmedQuery =
+                nextQuery.trim();
+
+              const canSearch =
+                nextTrimmedQuery.length >=
+                MIN_SEARCH_LENGTH;
+
+              setQuery(nextQuery);
+
+              if (
+                nextTrimmedQuery !== trimmedQuery
+              ) {
+                setSearchError(null);
+                setResults([]);
+                setTotal(0);
+                setSelectedIndex(-1);
+                setLoading(canSearch);
+              }
+
+              if (canSearch) {
+                if (!activated) setLoading(true);
+                setActivated(true);
+              }
+              setOpen(canSearch);
+            }
+          }
+          onFocus={
+            () => {
+              if (
+                trimmedQuery.length >=
+                MIN_SEARCH_LENGTH
+              ) {
+                if (!activated) {
+                  setLoading(true);
+                  setActivated(true);
+                }
+                setOpen(true);
+              }
+            }
+          }
+          onKeyDown={
+            handleKeyDown
+          }
+          className="cocihub-search-input"
+        />
+      </div>
+
+
+      <button
+        type="submit"
+        className="cocihub-button cocihub-button--primary cocihub-button--lg cocihub-search-submit"
+      >
+        Buscar
+      </button>
+    </div>
+  );
+
   return (
     <div
       ref={
         containerRef
       }
-      className="relative mx-auto mt-9 max-w-4xl"
+      className={embedded
+        ? "cocihub-catalogue-search relative min-w-0"
+        : "relative mx-auto mt-9 max-w-4xl"}
       onBlur={
         handleBlur
       }
     >
-      <form
-        action="/recipes"
-        method="get"
-        role="search"
-      >
-        <div className="cocihub-search-bar">
-          <div className="cocihub-search-inner">
-            <Search
-              className="size-5 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
-
-
-            <input
-              type="search"
-              role="combobox"
-              name="search"
-              value={
-                query
-              }
-              placeholder="Buscar recetas..."
-              aria-label="Buscar recetas"
-              aria-autocomplete="list"
-              aria-expanded={listVisible}
-              aria-controls={
-                listVisible ? listboxId : undefined
-              }
-              aria-activedescendant={activeOptionId}
-              autoComplete="off"
-              onChange={
-                (
-                  event,
-                ) => {
-                  const nextQuery = event.target.value;
-
-                  const nextTrimmedQuery =
-                    nextQuery.trim();
-
-                  const canSearch =
-                    nextTrimmedQuery.length >=
-                    MIN_SEARCH_LENGTH;
-
-                  setQuery(nextQuery);
-
-                  if (
-                    nextTrimmedQuery !== trimmedQuery
-                  ) {
-                    setSearchError(null);
-                    setResults([]);
-                    setTotal(0);
-                    setSelectedIndex(-1);
-                    setLoading(canSearch);
-                  }
-
-                  setOpen(canSearch);
-                }
-              }
-              onFocus={
-                () => {
-                  if (
-                    trimmedQuery.length >=
-                    MIN_SEARCH_LENGTH
-                  ) {
-                    setOpen(
-                      true,
-                    );
-                  }
-                }
-              }
-              onKeyDown={
-                handleKeyDown
-              }
-              className="cocihub-search-input"
-            />
-          </div>
-
-
-          <button
-            type="submit"
-            className="cocihub-button cocihub-button--primary cocihub-button--lg cocihub-search-submit"
-          >
-            Buscar
-          </button>
-        </div>
-      </form>
+      {embedded ? searchBar : (
+        <form action="/recipes" method="get" role="search">
+          {searchBar}
+        </form>
+      )}
 
 
       {open ? (
         <div
           className="absolute left-0 right-0 top-full z-40 cocihub-search-panel"
         >
+          {embedded ? (
+            <p className="px-4 pt-3 text-xs text-muted-foreground">
+              Sugerencias de todo el recetario
+            </p>
+          ) : null}
           {loading ? (
             <div
               role="status"
@@ -719,36 +744,46 @@ export function RecipeSearchAutocomplete() {
               </div>
 
 
-              <Link
-                href={`/recipes?search=${encodeURIComponent(
-                  trimmedQuery,
-                )}`}
-                onClick={
-                  () =>
-                    setOpen(
-                      false,
-                    )
-                }
-                className="cocihub-search-all"
-              >
-                <span>
-                  Ver todos los resultados para “
-                  {
-                    trimmedQuery
+              {embedded ? (
+                <button
+                  type="submit"
+                  className="cocihub-search-all w-full cursor-pointer text-left"
+                >
+                  <span>Buscar con los filtros seleccionados</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </button>
+              ) : (
+                <Link
+                  href={`/recipes?search=${encodeURIComponent(
+                    trimmedQuery,
+                  )}`}
+                  onClick={
+                    () =>
+                      setOpen(
+                        false,
+                      )
                   }
-                  ”
-                </span>
+                  className="cocihub-search-all"
+                >
+                  <span>
+                    Ver todos los resultados para “
+                    {
+                      trimmedQuery
+                    }
+                    ”
+                  </span>
 
-                <span className="text-xs font-medium text-muted-foreground">
-                  {
-                    total
-                  }{" "}
-                  {total ===
-                  1
-                    ? "resultado"
-                    : "resultados"}
-                </span>
-              </Link>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {
+                      total
+                    }{" "}
+                    {total ===
+                    1
+                      ? "resultado"
+                      : "resultados"}
+                  </span>
+                </Link>
+              )}
             </>
           ) : (
             <div

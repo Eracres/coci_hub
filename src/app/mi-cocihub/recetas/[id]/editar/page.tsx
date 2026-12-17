@@ -621,7 +621,7 @@ export default async function EditMyRecipePage({
 
       {/* CONTENT */}
 
-      <div className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1680px] px-4 pb-12 pt-6 sm:px-6 lg:px-10 2xl:px-16">
 
         {/* BACK */}
 
@@ -639,21 +639,27 @@ export default async function EditMyRecipePage({
 
         {/* EDITOR HEADER */}
 
-        <section className="mt-5 grid gap-6 border-b border-border pb-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-center">
+        <section className="mt-5 grid gap-5 border-b border-border pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(270px,360px)] lg:items-center">
 
-          <div className="flex min-w-0 items-center gap-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-5">
 
-            <span className="flex size-24 shrink-0 items-center justify-center rounded-[1.6rem] border border-brand/15 bg-brand/[0.04] shadow-sm">
-
-              <Image
-                src="/brand/cocihub-mark-outline.webp"
-                alt=""
-                width={68}
-                height={68}
-                className="size-[68px] object-contain"
-                aria-hidden="true"
-              />
-
+            <span className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-page-muted shadow-sm sm:size-24" aria-hidden="true">
+              {imageUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element -- Same private editor preview URL; no shared image optimization. */
+                <img
+                  src={imageUrl}
+                  alt=""
+                  className="size-full object-cover"
+                />
+              ) : (
+                <Image
+                  src="/brand/cocihub-mark-outline.webp"
+                  alt=""
+                  width={68}
+                  height={68}
+                  className="size-10 object-contain sm:size-[68px]"
+                />
+              )}
             </span>
 
             <div className="min-w-0">
@@ -664,11 +670,11 @@ export default async function EditMyRecipePage({
 
               <div className="mt-1 flex flex-wrap items-center gap-3">
 
-                <h1 className="min-w-0 font-serif text-4xl font-bold tracking-tight sm:text-5xl">
+                <h1 className="min-w-0 break-words font-serif text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">
                   {recipe.title}
                 </h1>
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-warning">
+                <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-[color:var(--ch-feedback-warning-fg)]">
 
                   <FilePenLine
                     className="size-3.5"
@@ -681,7 +687,7 @@ export default async function EditMyRecipePage({
 
               </div>
 
-              <p className="mt-3 max-w-3xl font-serif text-base italic leading-7 text-muted-foreground">
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
                 Completa tu receta paso a paso.
                 Puedes editarla en cualquier momento
                 antes de enviarla a revisión.
@@ -693,9 +699,9 @@ export default async function EditMyRecipePage({
 
           {/* REQUIRED PROGRESS */}
 
-          <div className="border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div className="rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm sm:px-5">
 
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
 
               <div className="flex items-center gap-2.5">
 
@@ -746,7 +752,7 @@ export default async function EditMyRecipePage({
 
         {/* EDITOR */}
 
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="mt-6 grid min-w-0 items-start gap-5 lg:grid-cols-[240px_minmax(0,1fr)] 2xl:grid-cols-[268px_minmax(0,1fr)] 2xl:gap-6">
 
           <RecipeEditorStepper
             steps={stepperItems}

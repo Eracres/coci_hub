@@ -286,7 +286,7 @@ export function AdditionalInfoForm({
 
 
   return (
-    <section className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       {/* ===================================================
           HEADER
       =================================================== */}
@@ -303,7 +303,7 @@ export function AdditionalInfoForm({
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-serif text-3xl font-bold">
+              <h2 className="font-serif text-2xl font-bold sm:text-3xl">
                 Información adicional
               </h2>
 
@@ -344,7 +344,7 @@ export function AdditionalInfoForm({
           CONTENT
       =================================================== */}
 
-      <div className="grid gap-5 p-5 sm:p-7 xl:grid-cols-2">
+      <div className="grid gap-5 p-5 sm:p-7 min-[1440px]:grid-cols-2">
         {/* ===============================================
             ADVICE + PRESERVATION
         =============================================== */}
@@ -397,7 +397,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, usa limón recién exprimido, no de bote..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -405,7 +405,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.tips,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -441,7 +441,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, puedes usar pavo en lugar de pollo..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -449,7 +449,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.substitutions,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -485,7 +485,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, se conserva 2–3 días en la nevera..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -493,7 +493,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.storage,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -529,7 +529,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, se puede congelar una vez cocinada..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -537,7 +537,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.freezing,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -573,7 +573,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, calienta en sartén a fuego medio..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -581,7 +581,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.reheating,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -646,7 +646,7 @@ export function AdditionalInfoForm({
                     event.target.value,
                   )
                 }
-                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
               >
                 <option value="">
                   Sin indicar
@@ -678,7 +678,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.sourceType,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -714,7 +714,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Por ejemplo, Cocina de casa"
-                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -722,7 +722,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.sourceTitle,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -759,7 +759,7 @@ export function AdditionalInfoForm({
                     )
                   }
                   placeholder="Por ejemplo, María Pérez"
-                  className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                  className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
 
                 {firstError(
@@ -767,7 +767,7 @@ export function AdditionalInfoForm({
                     ?.fieldErrors
                     ?.sourceAuthor,
                 ) ? (
-                  <p className="mt-2 text-xs text-red-700">
+                  <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                     {
                       firstError(
                         result
@@ -803,7 +803,7 @@ export function AdditionalInfoForm({
                     )
                   }
                   placeholder="Por ejemplo, pág. 124"
-                  className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                  className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
 
                 {firstError(
@@ -811,7 +811,7 @@ export function AdditionalInfoForm({
                     ?.fieldErrors
                     ?.sourcePage,
                 ) ? (
-                  <p className="mt-2 text-xs text-red-700">
+                  <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                     {
                       firstError(
                         result
@@ -848,7 +848,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="https://..."
-                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -856,7 +856,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.sourceUrl,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -892,7 +892,7 @@ export function AdditionalInfoForm({
                   )
                 }
                 placeholder="Añade cualquier detalle relevante sobre el origen o las adaptaciones que hayas hecho..."
-                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/65 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
               {firstError(
@@ -900,7 +900,7 @@ export function AdditionalInfoForm({
                   ?.fieldErrors
                   ?.sourceNotes,
               ) ? (
-                <p className="mt-2 text-xs text-red-700">
+                <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                   {
                     firstError(
                       result
@@ -926,7 +926,7 @@ export function AdditionalInfoForm({
           className={`mx-5 mb-5 rounded-xl border px-4 py-3 text-sm sm:mx-7 ${
             result.success
               ? "border-secondary/30 bg-secondary/[0.07] text-secondary-hover"
-              : "border-red-200 bg-red-50 text-red-700"
+              : "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
           }`}
         >
           {
@@ -945,7 +945,7 @@ export function AdditionalInfoForm({
           href={
             previousStepHref
           }
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted"
         >
           <ArrowLeft
             className="size-4"
@@ -975,7 +975,7 @@ export function AdditionalInfoForm({
             onClick={
               handleContinue
             }
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPending ? (
               <>

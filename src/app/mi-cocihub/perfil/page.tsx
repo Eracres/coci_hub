@@ -1,4 +1,5 @@
 import { PublicHeader } from "@/components/layout/public-header";
+import { selectAutomaticProfileHero } from "@/lib/profile/automatic-profile-hero";
 
 import {
   ArrowLeft,
@@ -486,11 +487,11 @@ export default async function MyProfilePage() {
     });
 
 
-  const automaticRecipeImageUrl =
-    heroRecipeOptions[
-      0
-    ]?.imageUrl ??
-    null;
+  const automaticHero = selectAutomaticProfileHero(
+    userId,
+    claims.session_id,
+    heroRecipeOptions,
+  );
 
 
   // =======================================================
@@ -510,7 +511,7 @@ export default async function MyProfilePage() {
           CONTENT
       =================================================== */}
 
-      <div className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1680px] px-4 py-7 sm:px-6 lg:px-10 2xl:px-16">
         {/* ===============================================
             BACK LINK
         =============================================== */}
@@ -532,30 +533,23 @@ export default async function MyProfilePage() {
             PAGE TITLE
         =============================================== */}
 
-        <header className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-8">
-          <div className="flex items-center gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-              <UserRound
-                className="size-6"
-                aria-hidden="true"
-              />
-            </span>
-
-
+        <header className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
             <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl">
               Mi perfil
             </h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
+              Personaliza cómo te verá la comunidad y el ambiente de tu espacio personal.
+            </p>
           </div>
-
-
-          <div className="hidden h-10 w-px bg-brand/35 lg:block" />
-
-
-          <p className="max-w-xl font-serif text-base italic leading-7 text-muted-foreground">
-            Personaliza tu identidad
-            dentro de CociHub y gestiona
-            los datos públicos de tu cuenta.
-          </p>
+          <nav aria-label="Apartados del perfil" className="flex flex-wrap gap-2">
+            <a href="#identidad" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand">
+              Identidad
+            </a>
+            <a href="#cabecera" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand">
+              Imagen de Mi CociHub
+            </a>
+          </nav>
         </header>
 
 
@@ -661,20 +655,20 @@ export default async function MyProfilePage() {
             PROFILE EDITING
         =============================================== */}
 
-        <section className="mt-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-6">
-            <h2 className="font-serif text-3xl font-bold">
-              Tu perfil
-            </h2>
-
-            <p className="pb-1 text-sm text-muted-foreground">
-              Gestiona tu fotografía
-              y tus datos públicos.
-            </p>
+        <section id="identidad" className="mt-8 scroll-mt-24" aria-labelledby="profile-identity-title">
+          <div className="flex items-start gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+              <UserRound className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <h2 id="profile-identity-title" className="font-serif text-3xl font-bold">Tu identidad</h2>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                Tu fotografía y los datos públicos que te identifican.
+              </p>
+            </div>
           </div>
 
-
-          <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+          <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
             <AvatarForm
               displayName={
                 displayName
@@ -743,9 +737,7 @@ export default async function MyProfilePage() {
           recipes={
             heroRecipeOptions
           }
-          automaticRecipeImageUrl={
-            automaticRecipeImageUrl
-          }
+          automaticHero={automaticHero}
         />
       </div>
     </main>

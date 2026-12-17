@@ -1,5 +1,8 @@
 "use client";
 
+import { AutomaticProfileHeroImage } from "@/components/profile/automatic-profile-hero-image";
+import type { AutomaticProfileHero } from "@/lib/profile/automatic-profile-hero";
+
 import {
   Check,
   ChefHat,
@@ -107,8 +110,7 @@ type DashboardHeroFormProps = {
   recipes:
     DashboardHeroRecipeOption[];
 
-  automaticRecipeImageUrl:
-    string | null;
+  automaticHero: AutomaticProfileHero;
 };
 
 
@@ -469,7 +471,7 @@ export function DashboardHeroForm({
   initialHeroValue,
   initialCustomHeroUrl,
   recipes,
-  automaticRecipeImageUrl,
+  automaticHero,
 }: DashboardHeroFormProps) {
   const router =
     useRouter();
@@ -689,13 +691,7 @@ export function DashboardHeroForm({
           customPreviewUrl ??
           savedCustomHeroUrl
         )
-      : selectedRecipe
-          ?.imageUrl ??
-        (
-          isAutomatic
-            ? automaticRecipeImageUrl
-            : null
-        );
+      : selectedRecipe?.imageUrl ?? null;
 
 
   let previewStyle:
@@ -1249,7 +1245,7 @@ export function DashboardHeroForm({
 
 
   return (
-    <section className="mt-8 border-t border-border pt-7">
+    <section id="cabecera" className="mt-8 scroll-mt-24 border-t border-border pt-7" aria-labelledby="profile-hero-title">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-8">
         <div className="flex items-center gap-3">
           <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
@@ -1260,18 +1256,14 @@ export function DashboardHeroForm({
           </span>
 
 
-          <h2 className="font-serif text-3xl font-bold">
+          <h2 id="profile-hero-title" className="font-serif text-3xl font-bold">
             Imagen de Mi CociHub
           </h2>
         </div>
 
 
-        <p className="max-w-2xl pb-1 font-serif text-sm italic leading-6 text-muted-foreground">
-          Elige la imagen que
-          aparecerá en la cabecera de
-          tu espacio personal y haz
-          que Mi CociHub sea realmente
-          tuyo.
+        <p className="max-w-2xl pb-1 text-sm leading-6 text-muted-foreground">
+          Elige el fondo que acompañará tu espacio personal.
         </p>
       </div>
 
@@ -1282,9 +1274,9 @@ export function DashboardHeroForm({
 
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between gap-4">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-            Vista previa
-          </p>
+          <h3 className="font-serif text-lg font-bold">
+            Vista previa de tu cabecera
+          </h3>
 
 
           <span className="rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold text-muted-foreground">
@@ -1295,13 +1287,13 @@ export function DashboardHeroForm({
         </div>
 
 
-        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-surface shadow-sm">
-          <div className="relative grid min-h-[205px] gap-5 px-6 py-7 md:grid-cols-[auto_minmax(0,1fr)_210px] md:items-center lg:px-8">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
+          <div className="relative grid min-h-[220px] gap-5 px-6 py-7 md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:px-8">
             <div
-              className="pointer-events-none absolute inset-y-0 left-[35%] right-[13%] hidden md:block"
+              className="pointer-events-none absolute inset-0 opacity-25 md:inset-y-0 md:left-[40%] md:right-0 md:opacity-100"
               aria-hidden="true"
               style={{
-                ...previewStyle,
+                ...(isAutomatic ? {} : previewStyle),
 
                 WebkitMaskImage:
                   "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
@@ -1309,7 +1301,11 @@ export function DashboardHeroForm({
                 maskImage:
                   "linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%)",
               }}
-            />
+            >
+              {isAutomatic && (
+                <AutomaticProfileHeroImage {...automaticHero} sizes="(min-width: 768px) 60vw, 100vw" />
+              )}
+            </div>
 
 
             <div className="relative z-10 flex justify-center md:justify-start">
@@ -1336,13 +1332,13 @@ export function DashboardHeroForm({
             </div>
 
 
-            <div className="relative z-10 min-w-0 text-center md:text-left">
+            <div className="relative z-10 min-w-0 text-center md:max-w-[65%] md:text-left">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">
                 Mi CociHub
               </p>
 
 
-              <h3 className="mt-1 font-serif text-3xl font-bold">
+              <h3 className="mt-1 font-serif text-3xl font-bold [overflow-wrap:anywhere]">
                 Hola, {
                   displayName
                 }
@@ -1378,16 +1374,7 @@ export function DashboardHeroForm({
             </div>
 
 
-            <div className="relative z-10 hidden flex-col gap-2 md:flex">
-              <span className="rounded-xl bg-brand px-4 py-2.5 text-center text-xs font-semibold text-inverse shadow-sm">
-                + Nueva receta
-              </span>
 
-
-              <span className="rounded-xl border border-border bg-surface/95 px-4 py-2.5 text-center text-xs font-semibold shadow-sm">
-                Editar perfil
-              </span>
-            </div>
           </div>
         </div>
       </div>
@@ -1403,16 +1390,17 @@ export function DashboardHeroForm({
         </p>
 
 
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
+        <div className="mt-3 grid gap-3 md:grid-cols-3" role="group" aria-label="Origen de la imagen">
           <button
             type="button"
+            aria-pressed={activeTab === "preset"}
             onClick={
               () =>
                 openTab(
                   "preset",
                 )
             }
-            className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition ${
+            className={`flex min-h-24 items-center gap-3 rounded-xl border p-4 text-left transition ${
               activeTab ===
               "preset"
                 ? "border-brand bg-brand/[0.045] shadow-sm"
@@ -1427,7 +1415,7 @@ export function DashboardHeroForm({
             </span>
 
             <span>
-              <span className="block font-serif font-bold">
+              <span className="block font-serif text-lg font-bold">
                 Colección CociHub
               </span>
 
@@ -1441,13 +1429,14 @@ export function DashboardHeroForm({
 
           <button
             type="button"
+            aria-pressed={activeTab === "recipe"}
             onClick={
               () =>
                 openTab(
                   "recipe",
                 )
             }
-            className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition ${
+            className={`flex min-h-24 items-center gap-3 rounded-xl border p-4 text-left transition ${
               activeTab ===
               "recipe"
                 ? "border-secondary bg-secondary/[0.055] shadow-sm"
@@ -1462,7 +1451,7 @@ export function DashboardHeroForm({
             </span>
 
             <span>
-              <span className="block font-serif font-bold">
+              <span className="block font-serif text-lg font-bold">
                 Mis recetas
               </span>
 
@@ -1476,13 +1465,14 @@ export function DashboardHeroForm({
 
           <button
             type="button"
+            aria-pressed={activeTab === "custom"}
             onClick={
               () =>
                 openTab(
                   "custom",
                 )
             }
-            className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition ${
+            className={`flex min-h-24 items-center gap-3 rounded-xl border p-4 text-left transition ${
               activeTab ===
               "custom"
                 ? "border-accent bg-accent/[0.07] shadow-sm"
@@ -1497,7 +1487,7 @@ export function DashboardHeroForm({
             </span>
 
             <span>
-              <span className="block font-serif font-bold">
+              <span className="block font-serif text-lg font-bold">
                 Mi propia imagen
               </span>
 
@@ -1517,24 +1507,16 @@ export function DashboardHeroForm({
 
       {activeTab ===
       "preset" ? (
-        <div className="mt-6 rounded-[2rem] border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
-                CociHub al óleo
-              </p>
-
-              <h3 className="mt-1 font-serif text-2xl font-bold">
+              <h3 className="font-serif text-2xl font-bold">
                 Colección CociHub
               </h3>
             </div>
 
             <p className="max-w-lg text-sm leading-6 text-muted-foreground">
-              De momento utilizamos
-              fondos temporales. Después
-              los sustituiremos por las
-              ilustraciones al óleo
-              definitivas.
+              Seis ambientes gastronómicos al óleo. Ilustraciones provisionales: selecciona uno para verlo en tu cabecera.
             </p>
           </div>
 
@@ -1557,6 +1539,7 @@ export function DashboardHeroForm({
                       preset.key
                     }
                     type="button"
+                    aria-pressed={selected}
                     onClick={
                       () =>
                         selectPreset(
@@ -1617,7 +1600,7 @@ export function DashboardHeroForm({
 
       {activeTab ===
       "recipe" ? (
-        <div className="mt-6 rounded-[2rem] border border-border bg-surface p-5 shadow-sm sm:p-6">
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-hover">
               Tu recetario
@@ -1655,6 +1638,7 @@ export function DashboardHeroForm({
                         recipe.id
                       }
                       type="button"
+                      aria-pressed={selected}
                       onClick={
                         () =>
                           selectRecipe(
@@ -1724,7 +1708,7 @@ export function DashboardHeroForm({
 
       {activeTab ===
       "custom" ? (
-        <div className="mt-6 rounded-[2rem] border border-accent/30 bg-surface p-5 shadow-sm sm:p-6">
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-warning">
@@ -1766,7 +1750,7 @@ export function DashboardHeroForm({
               isPreparing ||
               isSaving
             }
-            className="sr-only"
+            className="peer sr-only"
             onChange={(
               event,
             ) => {
@@ -1782,7 +1766,7 @@ export function DashboardHeroForm({
 
           <label
             htmlFor="dashboardHeroImage"
-            className={`mt-5 flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-accent/45 bg-accent/[0.035] px-6 py-8 text-center transition ${
+            className={`mt-5 flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-accent/45 bg-accent/[0.035] px-6 py-8 text-center transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
               isPreparing ||
               isSaving
                 ? "cursor-not-allowed opacity-60"
@@ -1849,7 +1833,7 @@ export function DashboardHeroForm({
           SAVE
       =================================================== */}
 
-      <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-semibold">
             {
@@ -1859,7 +1843,7 @@ export function DashboardHeroForm({
 
           <p className="mt-1 text-xs text-muted-foreground">
             {isAutomatic
-              ? "CociHub elegirá automáticamente una imagen disponible de tus recetas."
+              ? "CociHub elige una fotografía de tus recetas para esta sesión. Si ninguna está disponible, utiliza la colección al óleo."
               : customFile
                 ? "La nueva fotografía todavía no se ha guardado."
                 : "La vista previa muestra cómo quedará tu hero."}
@@ -1867,7 +1851,7 @@ export function DashboardHeroForm({
         </div>
 
 
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={
@@ -1896,7 +1880,7 @@ export function DashboardHeroForm({
             disabled={
               !canSave
             }
-            className="inline-flex min-w-[210px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSaving ? (
               <Loader2

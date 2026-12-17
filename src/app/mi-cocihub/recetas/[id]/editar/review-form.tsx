@@ -618,7 +618,7 @@ export function ReviewForm({
 
               </h3>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-[var(--ch-feedback-warning-bg)] px-4 py-2 text-sm font-semibold text-[color:var(--ch-feedback-warning-fg)]">
 
                 <Clock3
                   className="size-4"
@@ -696,7 +696,7 @@ export function ReviewForm({
   ======================================================= */
 
   return (
-    <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid min-w-0 items-start gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_280px]">
 
       {/* =================================================
           MAIN CONTENT
@@ -727,7 +727,7 @@ export function ReviewForm({
                 09 · Revisar y enviar
               </p>
 
-              <h2 className="mt-1 font-serif text-2xl font-semibold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 ¡El último paso de tu receta!
               </h2>
 
@@ -818,8 +818,8 @@ export function ReviewForm({
             <div
               className={`mt-4 flex items-start gap-3 rounded-xl border p-3 ${
                 isReady
-                  ? "border-green-200 bg-green-50 text-green-800"
-                  : "border-amber-200 bg-amber-50 text-amber-900"
+                  ? "border-secondary/30 bg-[var(--ch-feedback-success-bg)] text-[color:var(--ch-feedback-success-fg)]"
+                  : "border-accent/35 bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]"
               }`}
             >
 
@@ -841,7 +841,7 @@ export function ReviewForm({
 
               <div>
 
-                <p className="text-sm font-semibold">
+                <p className="text-base font-semibold">
 
                   {isReady
                     ? "Tu receta está lista para enviar"
@@ -1185,7 +1185,7 @@ export function ReviewForm({
 
             {!timesComplete ? (
 
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-3 text-xs leading-5 text-[color:var(--ch-feedback-warning-fg)]">
 
                 <AlertTriangle
                   className="mt-0.5 size-4 shrink-0"
@@ -1274,7 +1274,7 @@ export function ReviewForm({
                   className={`group flex items-center justify-between gap-3 rounded-xl border p-3 transition sm:p-4 ${
                     item.complete
                       ? "border-secondary/15 bg-secondary/5 hover:border-secondary/40 hover:bg-secondary/10"
-                      : "border-amber-200 bg-amber-50/70 hover:border-amber-400 hover:bg-amber-50"
+                      : "border-accent/35 bg-[var(--ch-feedback-warning-bg)] hover:border-accent hover:bg-accent/15"
                   }`}
                 >
 
@@ -1284,7 +1284,7 @@ export function ReviewForm({
                       className={`flex size-9 shrink-0 items-center justify-center rounded-full ${
                         item.complete
                           ? "bg-secondary/10 text-secondary-hover"
-                          : "bg-amber-100 text-amber-700"
+                          : "bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]"
                       }`}
                     >
 
@@ -1318,7 +1318,7 @@ export function ReviewForm({
                         className={`mt-1 text-xs ${
                           item.complete
                             ? "text-secondary-hover"
-                            : "text-amber-800"
+                            : "text-[color:var(--ch-feedback-warning-fg)]"
                         }`}
                       >
 
@@ -1332,7 +1332,7 @@ export function ReviewForm({
 
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand group-hover:underline">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-hover group-hover:underline">
 
                     <Pencil
                       className="size-3.5"
@@ -1371,7 +1371,7 @@ export function ReviewForm({
 
                   <div className="min-w-0">
 
-                    <p className="text-sm font-semibold">
+                    <p className="text-base font-semibold">
                       Información adicional
                     </p>
 
@@ -1383,7 +1383,7 @@ export function ReviewForm({
 
                 </div>
 
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand group-hover:underline">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-hover group-hover:underline">
 
                   <Pencil
                     className="size-3.5"
@@ -1526,7 +1526,7 @@ export function ReviewForm({
 
               <div>
 
-                <p className="text-sm font-semibold">
+                <p className="text-base font-semibold">
                   Bloqueo temporal de edición
                 </p>
 
@@ -1617,7 +1617,7 @@ export function ReviewForm({
 
             {!isReady && (
 
-              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+              <div className="mt-4 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-4 text-[color:var(--ch-feedback-warning-fg)]">
 
                 <div className="flex items-start gap-3">
 
@@ -1628,7 +1628,7 @@ export function ReviewForm({
 
                   <div className="min-w-0">
 
-                    <p className="text-sm font-semibold">
+                    <p className="text-base font-semibold">
                       Revisa los requisitos pendientes
                     </p>
 
@@ -1684,7 +1684,7 @@ export function ReviewForm({
 
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                className="mt-4 flex items-start gap-3 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] p-4 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
 
                 <CircleAlert
@@ -1714,7 +1714,7 @@ export function ReviewForm({
 
                 <div>
 
-                  <p className="text-sm font-semibold">
+                  <p className="text-base font-semibold">
                     Enviando tu receta...
                   </p>
 
@@ -1805,7 +1805,7 @@ export function ReviewForm({
           RIGHT SIDEBAR
       =================================================== */}
 
-      <aside className="min-w-0 space-y-5 xl:sticky xl:top-6">
+      <aside className="min-w-0 space-y-5 min-[1440px]:sticky min-[1440px]:top-24">
 
         {/* =================================================
             COCIHUB TIPS

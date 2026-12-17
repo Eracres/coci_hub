@@ -325,8 +325,8 @@ export function ServingsForm({
   // =======================================================
 
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
-      <section className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm">
+    <div className="grid min-w-0 items-start gap-5 min-[1440px]:grid-cols-[minmax(0,1fr)_310px]">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
         {/* ===============================================
             HEADER
         =============================================== */}
@@ -347,7 +347,7 @@ export function ServingsForm({
               </p>
 
 
-              <h2 className="mt-1 font-serif text-3xl font-bold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 ¿Cuánto rinde tu receta?
               </h2>
 
@@ -523,7 +523,7 @@ export function ServingsForm({
               {errors.baseServings ? (
                 <p
                   role="alert"
-                  className="mt-3 text-center text-sm text-red-700"
+                  className="mt-3 text-center text-sm text-[color:var(--ch-feedback-error-fg)]"
                 >
                   {
                     errors
@@ -540,7 +540,7 @@ export function ServingsForm({
             =========================================== */}
 
             <div className="mt-8">
-              <p className="text-sm font-semibold">
+              <p className="text-base font-semibold">
                 Valores rápidos
               </p>
 
@@ -724,7 +724,7 @@ export function ServingsForm({
                   message.type ===
                   "success"
                     ? "border-secondary/30 bg-secondary/[0.07] text-secondary-hover"
-                    : "border-red-200 bg-red-50 text-red-700"
+                    : "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
                 }`}
               >
                 {
@@ -744,7 +744,7 @@ export function ServingsForm({
               href={
                 previousStepHref
               }
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted"
             >
               <ArrowLeft
                 className="size-4"
@@ -773,7 +773,7 @@ export function ServingsForm({
                       ),
                   )
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2
@@ -791,7 +791,7 @@ export function ServingsForm({
                 disabled={
                   isSubmitting
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -825,7 +825,7 @@ export function ServingsForm({
           HELP
       =================================================== */}
 
-      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm xl:sticky xl:top-6">
+      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm min-[1440px]:sticky min-[1440px]:top-24">
         <div className="border-b border-border px-6 py-6 text-center">
           <Image
             src="/brand/cocihub-mark-outline.webp"

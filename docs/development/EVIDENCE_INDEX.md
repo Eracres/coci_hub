@@ -387,3 +387,116 @@ Operator acceptance transcription: `phase16-recipe-detail-docs-v10-eBLKef/manual
 | `src/app/globals.css` | `cc65b5d840034933127ba2d8e1daac11436988d66fd238bc929ea6326bd0d784` |
 | `src/components/recipes/recipe-ingredients.tsx` | `eb98b122e4329bc23bdfb3d205907829c4a7a2a175e1b59fb6d93723de579bac` |
 | `src/components/recipes/recipe-print-button.tsx` | `554fb89b18b64cc338c8bee83a8d7f646ec81f4ce565486c9e0206d92a9448f7` |
+
+## Phase 16.07 — Mi CociHub editorial checkpoint (2026-12-17)
+
+Entry checkpoint `5da9ba569639633f3329414e124da6f5de5eb1ee` on `feat/recipe-interactions` (local CociHub-TEST). Consolidate 16.07 design scope after verified documentation and clean local/remote checkpoint; not a full release sign-off. 22 accepted source paths: 18 tracked modifications, four new files; eight living documents appended separately. Preliminary diagnosis 16.07.00: 107 baseline Git blobs, five private guest routes, no live authenticated safety certification. Original application identity, public header/theme, existing auth, queries, actions and moderation contracts retained.
+
+16.07.01 Mis recetas editorial V1.0: genuine own-recipe data, status filters and counts, search/order, card/list views and current-page state; existing published-edit server action with explicit inline confirmation. 16.07.02 Mi perfil V1.0: original welcome card, avatar/data forms and image origin controls retained; six provisional oil illustrations in one approved WebP sprite, original preset identities and gradients retained. R1 verifies exact installed files following duplicate-run STOP. R2 ranks automatic image candidates by validated session identity (per-user fallback if unavailable) and advances through inaccessible images; operator retest of PER-M09 still failed. P16-PER-01 remains OPEN/DEFERRED by operator; no claim of correction. 16.07.03 Mi CociHub V1.1: editorial dashboard, real recent recipes, four status counters and quick links, no modal substitutes; V1.0 test fixture STOP retained, V1.1 corrected test stub without changing proposal bytes. V1.2 shortened desktop fade, mobile gradient and image selection behavior unchanged. 16.07.04 editor V1.0: wider layout, thumbnail, mobile step disclosure, original help content/styles retained apart from responsive placement; approved artwork, theme-aware feedback, real inputs/actions, original save/continue/review gates, no autosave or new database query.
+
+Operator-reported TEST browser acceptance: REC-M01–M10 10/10; PER-M01–M08 and M10–M14 13/14 with PER-M09 FAIL after R2; HUB-M01–M12 12/12 on V1.1 and separate V1.2 fade visual approval (not a fresh 12/12); EDT-M01–M15 15/15, no observations. Total 50/51 distinct operator criteria; one deferred failure. Proposals approved by Sergio and Sandra. Do not modify or reconcile historical aggregate counters here; these are phase-specific observations.
+
+CP-01: ESLint and Next.js 16.5.1 production-mode TEST build PASS; public URL/key format and role guard (not full environment attestation), exact accepted paths/hashes before/after. Four targeted public RPC/data diagnostic lines in build, zero in controlled runtime; P16-RPC-01 OPEN, root cause not established.
+
+CP-02: 59 completed targeted GETs: 42 HTTP 200, 14 HTTP 307 (five unauthenticated private routes plus all nine editor-step queries to a placeholder UUID; expected session-required redirect), three expected HTTP 404. Login GET 200, no login submitted. All 31 original category WebPs + one profile preset sprite delivered byte-for-byte. Two published recipe samples, ingredient rows 5/4, steps 3/3, related cards 1/1, portions controls both present; editorial/guest/allergen contracts PASS, coverage incomplete (not food safety certification). Two compiled CSS deliveries, six HTML early-theme script checks with ten isolated preference/system cases (not distinct new criteria). Home, category index, catalogue, recipe detail, sitemap and original mask regressions passed. Local controlled server stopped. No real authenticated production browser interaction or RLS isolation verified by these GETs.
+
+P16-RPC-01 follow-up, 2026-12-17: operator reported two public RPC console messages on localhost (Home selection and category summaries) plus the resulting Home error. Inspected shared server-client path and both catch blocks hide the original exception; neither cause nor a fix is inferred. Diagnostic V1.0 run 2T1egW: both public RPCs returned HTTP 200 in isolated DEV and production settings (42 categories, two public recipes, featured/latest 1/1); three guest localhost probes returned ECONNREFUSED, so exit 1, not a failed RPC. After starting DEV server, run jgfZoq: all four isolated anonymous read-only RPC GETs again returned HTTP 200 and all three guest localhost GETs (Home, categories, catalogue) returned HTTP 200 with expected HTML markers and no tested error markers; exit 0. Both used .env.local, TEST URL/public-key guard and DNS succeeded; source blobs, Git status/diff/index/HEAD unchanged, 22 pending paths. This is a bounded diagnostic, not equivalent to actual SSR POST RPCs, authenticated cookies, real browser console or Next prerender/request context. No new authenticated browser decision or final root cause has been reported, so P16-RPC-01 stays OPEN and must be investigated before release. No source or DB changes were made by either diagnostic. Preserve both STOP/PASS reports separately.
+
+Dynamic unknown recipe HTTP 404 with raw marker/noindex, no raw H1/recovery anchor/early theme script in both request profiles; qualified observation only, original raw dynamic-404 HTML contract NOT certified. Global 404 delivered custom raw heading/recovery and noindex. Browser-like headers are not real browser execution, hydration, first paint or computed styles. Real multipage, RLS/account isolation, authenticated production saves/uploads/review transitions, accessibility/security, and other release gates remain open.
+
+Next approved main scope: 16.08 authentication diagnosis, then CH-MET-001 proposal/demo/operator feedback/approval before changes. No fixtures, DB mutation commands, migration, production deployment, worker activation or authorization for release. No invented checkpoint SHA; record actual local/remote SHA in private checkpoint report after explicit CP-04.
+
+### Evidence — private root `~/.local/state/cocihub/evidence/`
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-mi-cocihub-build-v10-PMVc58/build.log` | `943b3dc4be41d90322df596956c52f14324aacb3241172cc4ad79963984884dc` |
+| `phase16-mi-cocihub-build-v10-PMVc58/early-theme-2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec.js` | `2a53a82530f329a28d560ca7b54ee87a14f4bd7a1634cfcfc69493f432ec12ec` |
+| `phase16-mi-cocihub-build-v10-PMVc58/expected-sha256.json` | `fbc68cf790571467e18ec4f38ab4b68d9f4e2927023ba640466c5b1421dfa557` |
+| `phase16-mi-cocihub-build-v10-PMVc58/guest-observations.json` | `4bf385700ac0545d9956f1f7e9985f6d648ad92a912e979a251976f213a89970` |
+| `phase16-mi-cocihub-build-v10-PMVc58/lint.log` | `10cdd7dd56066331df85f3e95aebddf83116fda28f5bca8d4256bd0b636fe725` |
+| `phase16-mi-cocihub-build-v10-PMVc58/not-found-observations.json` | `3df17ffce9e25cd28c316a4107f599235cf7c327cddc9c5a83f8f6ce197d3c15` |
+| `phase16-mi-cocihub-build-v10-PMVc58/prior-evidence.json` | `c4925a77e1016bf6fe269b342131d8b93e6b43ea552a5606e794e72c6f4365a4` |
+| `phase16-mi-cocihub-build-v10-PMVc58/reference-blobs.json` | `904ec64d76b7963e602814d0d7b6cfb6ab6d837d3f9e78182e62e1e54705518c` |
+| `phase16-mi-cocihub-build-v10-PMVc58/report.txt` | `27473e73c45858fbba9c92846456a6ca9a3cb6013b436b40201837f389971c1e` |
+| `phase16-mi-cocihub-build-v10-PMVc58/server.log` | `ef305064348c90245a42266ff3d1e41abbfb1581660d88bba6f77df36a902a0f` |
+| `phase16-mi-cocihub-diagnostic-v10-TxBhLA/report.txt` | `920efd7aaf52281dd373b62fc0a0aa9796adbcf991a16c1656875e77ba46ced4` |
+| `phase16-mi-cocihub-editorial-v10-eThjWb/report.txt` | `672c28ba08542bd0ccc37c57724ab534303f16e837a2c7adc83e401ea37694b5` |
+| `phase16-mi-cocihub-editorial-v11-PXAFlV/report.txt` | `8cc5ad41d3be4a9e24b96e49bb5fcaddedc6835faa5c38f058e19267b417ab78` |
+| `phase16-mi-cocihub-editorial-v12-m9p1Z6/report.txt` | `1198ec80fc4ea0579d1c5db49a3267461b2a6be5ef10def449386b302d2983a3` |
+| `phase16-my-profile-auto-v10-tttRxm/report.txt` | `13727fa699819f06f10f58b71c3731b45b6a60e4de5778848400718a331f5229` |
+| `phase16-my-profile-editorial-v10-6V4lus/report.txt` | `9cf3f123fee28c8e734a98857be3fe01292380fa53b3a56ae560f20830507e20` |
+| `phase16-my-profile-editorial-v10-r6hMzg/report.txt` | `436b71dac8e092b081fd855bd4fbd48eaf68aba649e57d5080c8b2f883840b49` |
+| `phase16-my-profile-recovery-v10-SCpJ0S/report.txt` | `8f24218018f0cb06c79ba38c5b8a0c6ddc0b297bab3b0d28b5ad80ec433e617f` |
+| `phase16-my-recipes-editorial-v10-Cvl6FX/report.txt` | `d415ce3c2856f9be4f5e9dfaf5b30678330d1d70391d7ef9edeaa5382e4e29c8` |
+| `phase16-recipe-detail-checkpoint-v10-tCZEJN/report.txt` | `3d153e4a24d8dc680f8e4fa386f74bbae95fe372bb55b038b4d0571b013392e8` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/editor-manifest.json` | `1b73c3e52ef0b36b64f5af70bb284abc9241f2d13feae377a8fa08532bcdfd4f` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/install.py` | `438dc92d22c264dbbf66ab800052bdfcbf3f642c6a081fa4861e6967dfb8a434` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/additional-info-form.tsx` | `6d04e20e2282f4a4cbe8a910fa903385f87331846ad81b6b9f9105fd6d98c108` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/basic-info-form.tsx` | `ad0a9fe8ede6888ac1aa8b731fd8653d0241f20cb3c6dac854c7c0be87add146` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/classification-form.tsx` | `11ee2e2fca22a9149f2d03647bc2defb6440ec2c04b61765e7b9db835fea7f2b` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/image-form.tsx` | `7bafba7bb26f945dc8c11bcd82284633defb85981d98ff79765f784e3a232836` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/ingredients-form.tsx` | `1150d5483999deffa0f20a4aa4c4a96795481101b2ae3bd43db9d69cfb0ead11` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/page.tsx` | `061bac45b629245c02c99ed837b0af0d38b14c4ce3305c93af35c815ea642e30` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/review-form.tsx` | `3e978cadb5c15ce02874698b663a7d564d6395346bfd96e3a69fbc7f99b7ebe2` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/servings-form.tsx` | `3fb95e2492d240207850130da552f8ecd7031bb7c7198fa184573f61a8f71f38` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/steps-form.tsx` | `fc6a7d329a184d1cba578f227479ea7cc6693fa6a7c97c296f5687608146784f` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/app/mi-cocihub/recetas/[id]/editar/times-form.tsx` | `948e9a207c08e6f657c96bdbeaafeca9e17968e4a6268997615142e35aac0a6e` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/original/src/components/recipes/recipe-editor-stepper.tsx` | `0f11e5568f8db5cacfb79a88954f865f9b757c788224437f6f49b29dcfb534f4` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/prior-evidence.json` | `c9b07b83689ce65897f99fe70072dc9ccbbb8c06690a585d0b3e8b776343399c` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal-tests.log` | `60de658f86b3875d20842440e3444daf13b87eec8cbf96b671b02d8f26276484` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/additional-info-form.tsx` | `23cdd4c07b6812a2348eb047902999d354835bfb2c5f2e7451f263972c39e0e4` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/basic-info-form.tsx` | `fcd9dab0acb3d7e6756a0d422b94defd916fba9026b14e8ac16126f7b6821b71` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/classification-form.tsx` | `2defa01efbeaa74824c300961ba462f900333278c39c9c1e06c3e76061b03edd` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/image-form.tsx` | `f68fee0e9ac1c28660bafc2929eb4ccc6628c87609752a885ef97164870ac567` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/ingredients-form.tsx` | `02c52a9cfe69accec6cd25e7292bd168432f9bf10516045cd5e730ce938643bc` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/page.tsx` | `59efebd5f2e92e9ffa2bf734260683679f238a801a2af28007e9e17224bca6b2` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/review-form.tsx` | `e625e8b8201b53a656b18a30d2b7cde22c9b61c2e40fe4040890bc2181426221` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/servings-form.tsx` | `8f8cb71c6a1a4d3e7743071ec77b7c94aedc2e65b0a0eebe070008ef01324960` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/steps-form.tsx` | `ec27f9b41d6138aac6fd827cd8b6e16a9d6e848f21fb6bdf749afbb9692c6873` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/app/mi-cocihub/recetas/[id]/editar/times-form.tsx` | `a598990fabd584ca46209ab2c6ff0e644a424432c337a501dbdd0e945611c3e0` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/proposal/src/components/recipes/recipe-editor-stepper.tsx` | `74b9023c7dcce5bd4b95dfa2f52954aa80ec1f897d26fdae851a7ccaebbe8b53` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/report.txt` | `fdcffa7dd1b1dc6f83b54ef3b919deae78b4dc53a5dd657a9f278834f8579849` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/source-manifest.json` | `fbc68cf790571467e18ec4f38ab4b68d9f4e2927023ba640466c5b1421dfa557` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/typescript.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-recipe-editor-editorial-v10-2rEJCV/verify-editor.cjs` | `6124f13ba9352b810bc6a1e919e22d367020262be4c8cb91500496b5bfdc8f1f` |
+| `phase16-rpc-diagnostic-v10-2T1egW/diff.sha256` | `c98727fcc94440f78a19186bd8c1d5ea10386b18bf3c44b8edcdc9a4a9afe9ba` |
+| `phase16-rpc-diagnostic-v10-2T1egW/head.sha256` | `5678109508577b2dc8ecf85fc8dd3c24cd200aa1baff9a2d6efc1e3b3a0b39aa` |
+| `phase16-rpc-diagnostic-v10-2T1egW/index.sha256` | `cd372fb85148700fa88095e3492d3f9f5beb43e555e5ff26d95f5a6adc36f8e6` |
+| `phase16-rpc-diagnostic-v10-2T1egW/report.txt` | `80a31c6480e75643777c09299a0714863f56452683489ee5d544ac6415f8d374` |
+| `phase16-rpc-diagnostic-v10-2T1egW/status.sha256` | `8d5096ec931332565cd4661972f2b4ab1500b301e70cd0bc3a205fe0cbbbf0a9` |
+| `phase16-rpc-diagnostic-v10-jgfZoq/diff.sha256` | `c98727fcc94440f78a19186bd8c1d5ea10386b18bf3c44b8edcdc9a4a9afe9ba` |
+| `phase16-rpc-diagnostic-v10-jgfZoq/head.sha256` | `5678109508577b2dc8ecf85fc8dd3c24cd200aa1baff9a2d6efc1e3b3a0b39aa` |
+| `phase16-rpc-diagnostic-v10-jgfZoq/index.sha256` | `cd372fb85148700fa88095e3492d3f9f5beb43e555e5ff26d95f5a6adc36f8e6` |
+| `phase16-rpc-diagnostic-v10-jgfZoq/report.txt` | `a676b8dfc6037c3bfa885ea6b7892e05399c3776ba3fa42241d83f71da7ff77a` |
+| `phase16-rpc-diagnostic-v10-jgfZoq/status.sha256` | `8d5096ec931332565cd4661972f2b4ab1500b301e70cd0bc3a205fe0cbbbf0a9` |
+
+Operator acceptance transcription: `phase16-mi-cocihub-docs-v11-YzJmCc/manual-acceptance.txt`, SHA-256 `64572c37d8f2c48c9fdca7baf5b82d673972fb8221137f4408a53df891178fc2`. CP-03/04 reports remain private and the final commit SHA is verified after creation.
+
+### Accepted implementation hashes
+
+| Path | SHA-256 |
+|---|---|
+| `public/profile-hero-presets-v1.webp` | `3fc6646eaafc6ad7ee0b0e91c3d0a2178aac03ad90766081aeb35fba2e0d44db` |
+| `src/app/mi-cocihub/page.tsx` | `8e7af256a57718eda5d3106d701909b4454f2ebe9b4b55a7f47c5f518a9cbfae` |
+| `src/app/mi-cocihub/perfil/avatar-form.tsx` | `0a2063fd0ac3d93a550b78ddaedda9ac9318e4c9944673341e325fcabc711751` |
+| `src/app/mi-cocihub/perfil/dashboard-hero-form.tsx` | `f5a4d84cf12a62be83c2a6a20700b59f7f94e99112bfa9ea8ec3dbd1f277ce96` |
+| `src/app/mi-cocihub/perfil/page.tsx` | `26dc94590cab296bfa85c8615c5447bac84ba2e769fad7ea9bbb343811e1cd25` |
+| `src/app/mi-cocihub/perfil/profile-form.tsx` | `9532c080dcf8f6f9ad4b5096c3adb2e1b53612b9516adf0b2393466f09ae1c6d` |
+| `src/app/mi-cocihub/recetas/[id]/editar/additional-info-form.tsx` | `23cdd4c07b6812a2348eb047902999d354835bfb2c5f2e7451f263972c39e0e4` |
+| `src/app/mi-cocihub/recetas/[id]/editar/basic-info-form.tsx` | `fcd9dab0acb3d7e6756a0d422b94defd916fba9026b14e8ac16126f7b6821b71` |
+| `src/app/mi-cocihub/recetas/[id]/editar/classification-form.tsx` | `2defa01efbeaa74824c300961ba462f900333278c39c9c1e06c3e76061b03edd` |
+| `src/app/mi-cocihub/recetas/[id]/editar/image-form.tsx` | `f68fee0e9ac1c28660bafc2929eb4ccc6628c87609752a885ef97164870ac567` |
+| `src/app/mi-cocihub/recetas/[id]/editar/ingredients-form.tsx` | `02c52a9cfe69accec6cd25e7292bd168432f9bf10516045cd5e730ce938643bc` |
+| `src/app/mi-cocihub/recetas/[id]/editar/page.tsx` | `59efebd5f2e92e9ffa2bf734260683679f238a801a2af28007e9e17224bca6b2` |
+| `src/app/mi-cocihub/recetas/[id]/editar/review-form.tsx` | `e625e8b8201b53a656b18a30d2b7cde22c9b61c2e40fe4040890bc2181426221` |
+| `src/app/mi-cocihub/recetas/[id]/editar/servings-form.tsx` | `8f8cb71c6a1a4d3e7743071ec77b7c94aedc2e65b0a0eebe070008ef01324960` |
+| `src/app/mi-cocihub/recetas/[id]/editar/steps-form.tsx` | `ec27f9b41d6138aac6fd827cd8b6e16a9d6e848f21fb6bdf749afbb9692c6873` |
+| `src/app/mi-cocihub/recetas/[id]/editar/times-form.tsx` | `a598990fabd584ca46209ab2c6ff0e644a424432c337a501dbdd0e945611c3e0` |
+| `src/app/mi-cocihub/recetas/my-recipes-collection.tsx` | `3024dfa3a0440d940665a63ce1b35c5479479614a35b3e96d8ac723f080c3590` |
+| `src/app/mi-cocihub/recetas/page.tsx` | `4b523681344a6f082b6e289c6ce2a24213862d1c3d04419ec2935ab0fa6d572e` |
+| `src/components/profile/automatic-profile-hero-image.tsx` | `cfa992230be7e103463c5b71584ac0f1c48253ff1d30c61481da3b8790e73806` |
+| `src/components/recipes/recipe-editor-stepper.tsx` | `74b9023c7dcce5bd4b95dfa2f52954aa80ec1f897d26fdae851a7ccaebbe8b53` |
+| `src/config/profile-hero-presets.ts` | `965d4c5657d5e61c58cce68a47e4be9d1224499883ad9c3eaffb825c1d495f8d` |
+| `src/lib/profile/automatic-profile-hero.ts` | `d81234cdd26db7b5938636ae2725c30c5a847cddb890a1463713e6897849e584` |

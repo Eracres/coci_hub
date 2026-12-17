@@ -146,12 +146,12 @@ export function ProfileForm({
 
 
   return (
-    <section className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-sm">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       {/* =================================================
           HEADER
       ================================================= */}
 
-      <header className="border-b border-border bg-secondary/[0.035] px-6 py-5 sm:px-7">
+      <header className="border-b border-border px-5 py-5 sm:px-6">
         <div className="flex items-start gap-4">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary/15 text-secondary-hover">
             <UserRound
@@ -162,20 +162,13 @@ export function ProfileForm({
 
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary-hover">
-              Información pública
-            </p>
-
-
-            <h2 className="mt-1 font-serif text-2xl font-bold">
+            <h3 className="font-serif text-2xl font-bold">
               Datos del perfil
-            </h2>
+            </h3>
 
 
             <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-              Esta información identifica
-              tu cuenta y será visible
-              dentro de CociHub.
+              Elige tu nombre visible y tu identificador personal.
             </p>
           </div>
         </div>
@@ -190,13 +183,14 @@ export function ProfileForm({
         onSubmit={
           handleSubmit
         }
-        className="space-y-6 p-6 sm:p-7"
+        className="space-y-5 p-5 sm:p-6"
       >
+        <div className="grid gap-5 xl:grid-cols-2">
         {/* ===============================================
             DISPLAY NAME
         =============================================== */}
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="displayName"
             className="block text-sm font-semibold"
@@ -243,7 +237,7 @@ export function ProfileForm({
                     .value,
                 )
               }
-              className="w-full bg-transparent px-3 py-3.5 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-w-0 w-full bg-transparent px-3 py-3.5 text-base outline-none disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
         </div>
@@ -253,7 +247,7 @@ export function ProfileForm({
             USERNAME
         =============================================== */}
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="username"
             className="block text-sm font-semibold"
@@ -303,7 +297,7 @@ export function ProfileForm({
                     .toLowerCase(),
                 )
               }
-              className="w-full bg-transparent px-3 py-3.5 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-w-0 w-full bg-transparent px-3 py-3.5 text-base outline-none disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
 
@@ -320,15 +314,17 @@ export function ProfileForm({
         </div>
 
 
+        </div>
+
         {/* ===============================================
             EMAIL
         =============================================== */}
 
         {email && (
           <div>
-            <label className="block text-sm font-semibold">
+            <p className="block text-sm font-semibold">
               Correo electrónico
-            </label>
+            </p>
 
 
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -345,7 +341,7 @@ export function ProfileForm({
               />
 
 
-              <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
+              <span className="min-w-0 flex-1 break-all text-base text-muted-foreground">
                 {
                   email
                 }
@@ -381,7 +377,19 @@ export function ProfileForm({
             SAVE
         =============================================== */}
 
-        <div className="flex justify-end border-t border-border pt-5">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-border pt-5">
+          <button
+            type="button"
+            disabled={isSaving}
+            onClick={() => {
+              setDisplayName(initialDisplayName);
+              setUsername(initialUsername);
+              setMessage(null);
+            }}
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold transition hover:border-brand/50 hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Descartar cambios
+          </button>
           <button
             type="submit"
             disabled={
@@ -404,7 +412,7 @@ export function ProfileForm({
 
             {isSaving
               ? "Guardando..."
-              : "Guardar cambios"}
+              : "Guardar datos"}
           </button>
         </div>
       </form>

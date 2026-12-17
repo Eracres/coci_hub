@@ -170,7 +170,7 @@ function getImageQuality(
         "La fotografía tiene unas dimensiones adecuadas para mostrar tu receta.",
 
       className:
-        "border-green-200 bg-green-50 text-green-800",
+        "border-secondary/30 bg-[var(--ch-feedback-success-bg)] text-[color:var(--ch-feedback-success-fg)]",
 
       recommended: true,
     };
@@ -184,7 +184,7 @@ function getImageQuality(
         "Puedes utilizar esta imagen, aunque una resolución superior ofrecerá más detalle.",
 
       className:
-        "border-amber-200 bg-amber-50 text-amber-900",
+        "border-accent/35 bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]",
 
       recommended: false,
     };
@@ -197,7 +197,7 @@ function getImageQuality(
       "La fotografía podría perder nitidez al mostrarse en pantallas grandes.",
 
     className:
-      "border-amber-200 bg-amber-50 text-amber-900",
+      "border-accent/35 bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]",
 
     recommended: false,
   };
@@ -989,7 +989,7 @@ export function ImageForm({
   ======================================================= */
 
   return (
-    <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid min-w-0 items-start gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_280px]">
 
       {/* =================================================
           MAIN CONTENT
@@ -1018,7 +1018,7 @@ export function ImageForm({
                 07 · Imagen
               </p>
 
-              <h2 className="mt-1 font-serif text-2xl font-semibold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Dale vida a tu receta
               </h2>
 
@@ -1184,8 +1184,8 @@ export function ImageForm({
                   <span
                     className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                       selectedFile
-                        ? "bg-amber-50 text-amber-900"
-                        : "bg-green-50 text-green-800"
+                        ? "bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]"
+                        : "bg-[var(--ch-feedback-success-bg)] text-[color:var(--ch-feedback-success-fg)]"
                     }`}
                   >
 
@@ -1374,7 +1374,7 @@ export function ImageForm({
                         onClick={() =>
                           setConfirmDelete(true)
                         }
-                        className="inline-flex items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-xl border border-error/30 px-4 py-2.5 text-sm font-semibold text-[color:var(--ch-feedback-error-fg)] transition hover:bg-[var(--ch-feedback-error-bg)] disabled:opacity-50"
                       >
 
                         <Trash2
@@ -1405,7 +1405,7 @@ export function ImageForm({
 
                 <div
                   role="alert"
-                  className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+                  className="mt-4 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] p-4 text-[color:var(--ch-feedback-error-fg)]"
                 >
 
                   <p className="flex items-center gap-2 text-sm font-semibold">
@@ -1608,7 +1608,7 @@ export function ImageForm({
 
                     <div>
 
-                      <p className="text-sm font-semibold">
+                      <p className="text-base font-semibold">
                         {imageQuality.title}
                       </p>
 
@@ -1664,7 +1664,7 @@ export function ImageForm({
 
                   <label
                     htmlFor="imageAlt"
-                    className="text-sm font-medium"
+                    className="text-base font-medium"
                   >
 
                     Descripción de la imagen
@@ -1700,7 +1700,7 @@ export function ImageForm({
 
                     setFeedback(null);
                   }}
-                  className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm leading-6 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:opacity-60"
+                  className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base leading-6 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:opacity-60"
                   placeholder="Ej. Pollo dorado servido en una cazuela de barro, acompañado de papas arrugadas."
                 />
 
@@ -1762,7 +1762,7 @@ export function ImageForm({
 
             <p
               role="status"
-              className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900"
+              className="flex items-start gap-2 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-3 text-xs leading-5 text-[color:var(--ch-feedback-warning-fg)]"
             >
 
               <Info
@@ -1784,7 +1784,7 @@ export function ImageForm({
 
             <div
               role="alert"
-              className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+              className="space-y-3 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-4 text-sm text-[color:var(--ch-feedback-warning-fg)]"
             >
 
               <p className="flex items-center gap-2 font-semibold">
@@ -1821,7 +1821,7 @@ export function ImageForm({
                   allowNavigation.current = true;
                   window.location.reload();
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-surface px-4 py-2 text-sm font-semibold transition hover:bg-amber-100 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-accent/50 bg-surface px-4 py-2 text-sm font-semibold transition hover:bg-accent/15 disabled:opacity-50"
               >
                 <RefreshCw className="size-4" aria-hidden="true" />
                 Recargar receta
@@ -1843,9 +1843,9 @@ export function ImageForm({
               }
               className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
                 feedback.type === "error"
-                  ? "border-red-200 bg-red-50 text-red-700"
+                  ? "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
                   : feedback.type === "success"
-                    ? "border-green-200 bg-green-50 text-green-800"
+                    ? "border-secondary/30 bg-[var(--ch-feedback-success-bg)] text-[color:var(--ch-feedback-success-fg)]"
                     : "border-border bg-page-muted/40 text-muted-foreground"
               }`}
             >
@@ -1971,7 +1971,7 @@ export function ImageForm({
           RIGHT SIDEBAR
       =================================================== */}
 
-      <aside className="min-w-0 space-y-5 xl:sticky xl:top-6">
+      <aside className="min-w-0 space-y-5 min-[1440px]:sticky min-[1440px]:top-24">
 
         {/* PHOTOGRAPHY TIPS */}
 

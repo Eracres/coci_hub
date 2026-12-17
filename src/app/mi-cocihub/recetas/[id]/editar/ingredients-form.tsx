@@ -257,7 +257,7 @@ function IconButton({
       onClick={onClick}
       className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface transition focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-30 ${
         danger
-          ? "text-red-700 hover:border-red-300 hover:bg-red-50"
+          ? "text-[color:var(--ch-feedback-error-fg)] hover:border-error/60 hover:bg-[var(--ch-feedback-error-bg)]"
           : "text-muted-foreground hover:border-secondary/40 hover:bg-page-muted hover:text-foreground"
       }`}
     >
@@ -1144,13 +1144,13 @@ export function IngredientsForm({
   ======================================================= */
 
   return (
-    <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
+    <div className="grid min-w-0 items-start gap-5 min-[1440px]:grid-cols-[minmax(0,1fr)_310px]">
 
       {/* =================================================
           MAIN CARD
       ================================================= */}
 
-      <section className="min-w-0 overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
 
         {/* HEADER */}
 
@@ -1170,7 +1170,7 @@ export function IngredientsForm({
                 04 · Ingredientes
               </p>
 
-              <h2 className="mt-1 font-serif text-3xl font-bold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Construye tu lista de ingredientes
               </h2>
 
@@ -2034,7 +2034,7 @@ export function IngredientsForm({
 
                                     <label
                                       htmlFor={`ingredient-notes-${group.clientId}`}
-                                      className="text-sm font-semibold"
+                                      className="text-base font-semibold"
                                     >
                                       Notas
                                     </label>
@@ -2112,7 +2112,7 @@ export function IngredientsForm({
                               {editorError && (
                                 <p
                                   role="alert"
-                                  className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                                  className="mt-4 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] p-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
                                 >
                                   {editorError}
                                 </p>
@@ -2239,7 +2239,7 @@ export function IngredientsForm({
                 className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
                   feedback.type === "success"
                     ? "border-secondary/25 bg-secondary/[0.08] text-secondary-hover"
-                    : "border-red-200 bg-red-50 text-red-700"
+                    : "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
                 }`}
               >
 
@@ -2349,7 +2349,7 @@ export function IngredientsForm({
           HELP SIDEBAR
       ================================================= */}
 
-      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm xl:sticky xl:top-6">
+      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm min-[1440px]:sticky min-[1440px]:top-24">
 
         <div className="border-b border-border px-6 py-6 text-center">
 

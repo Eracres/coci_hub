@@ -679,9 +679,9 @@ export function StepsForm({
 
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid min-w-0 items-start gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_280px]">
 
-      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
 
         <div className="p-5 sm:p-6">
 
@@ -703,7 +703,7 @@ export function StepsForm({
                   05 · Elaboración
                 </p>
 
-                <h2 className="mt-1 font-serif text-2xl font-semibold">
+                <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                   Enseña a preparar tu receta
                 </h2>
 
@@ -725,17 +725,17 @@ export function StepsForm({
                 </p>
               </div>
 
-              <div className="min-w-32 rounded-xl bg-green-50 px-3 py-3 text-center">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-green-800">
+              <div className="min-w-32 rounded-xl bg-[var(--ch-feedback-success-bg)] px-3 py-3 text-center">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--ch-feedback-success-fg)]">
                   Tiempo indicado
                 </p>
-                <p className="mt-1 text-xl font-bold text-green-800">
+                <p className="mt-1 text-xl font-bold text-[color:var(--ch-feedback-success-fg)]">
                   {stepsWithDuration.length === 0
                     ? "—"
                     : formatMinutes(indicatedMinutes)}
                 </p>
                 {steps.length > 0 && (
-                  <p className="mt-0.5 text-[10px] text-green-800">
+                  <p className="mt-0.5 text-[10px] text-[color:var(--ch-feedback-success-fg)]">
                     {hasPartialDuration
                       ? "estimación parcial"
                       : hasCompleteDuration
@@ -998,9 +998,9 @@ export function StepsForm({
                               {isDeletePending ? (
                                 <div
                                   role="alert"
-                                  className="mt-4 flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                                  className="mt-4 flex flex-col gap-3 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                                 >
-                                  <p className="text-sm text-red-800">
+                                  <p className="text-sm text-[color:var(--ch-feedback-error-fg)]">
                                     ¿Eliminar este paso? Esta acción no se puede deshacer.
                                   </p>
                                   <div className="flex gap-2">
@@ -1057,7 +1057,7 @@ export function StepsForm({
                                     onClick={() =>
                                       requestRemoveStep(step.clientId)
                                     }
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-50"
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-[color:var(--ch-feedback-error-fg)] transition hover:border-error/60 hover:bg-[var(--ch-feedback-error-bg)]"
                                   >
                                     <Trash2
                                       className="size-3.5"
@@ -1113,7 +1113,7 @@ export function StepsForm({
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <label
                     htmlFor="step-title"
-                    className="text-sm font-medium"
+                    className="text-base font-medium"
                   >
                     Título del paso
                     <span className="ml-1 font-normal text-muted-foreground">
@@ -1154,7 +1154,7 @@ export function StepsForm({
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <label
                     htmlFor="step-instructions"
-                    className="text-sm font-medium"
+                    className="text-base font-medium"
                   >
                     Instrucciones
                     <span className="ml-1 text-brand">*</span>
@@ -1239,7 +1239,7 @@ export function StepsForm({
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <label
                       htmlFor="step-tip"
-                      className="text-sm font-medium"
+                      className="text-base font-medium"
                     >
                       Consejo del autor
                       <span className="ml-1 font-normal text-muted-foreground">
@@ -1280,7 +1280,7 @@ export function StepsForm({
             {editorError && (
               <p
                 role="alert"
-                className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                className="mt-4 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] px-4 py-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
                 {editorError}
               </p>
@@ -1289,7 +1289,7 @@ export function StepsForm({
             {hasUnconfirmedStep && (
               <p
                 role="status"
-                className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                className="mt-4 flex items-start gap-2 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] px-4 py-3 text-sm text-[color:var(--ch-feedback-warning-fg)]"
               >
                 <AlertTriangle
                   className="mt-0.5 size-4 shrink-0"
@@ -1352,7 +1352,7 @@ export function StepsForm({
           {validationError && (
             <p
               role="alert"
-              className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mt-5 rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] px-4 py-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
             >
               {validationError}
             </p>
@@ -1361,14 +1361,14 @@ export function StepsForm({
           {message && (
             <p
               role="status"
-              className="mt-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+              className="mt-5 rounded-xl border border-secondary/30 bg-[var(--ch-feedback-success-bg)] px-4 py-3 text-sm text-[color:var(--ch-feedback-success-fg)]"
             >
               {message}
             </p>
           )}
 
 
-          <div className="mt-5 flex items-start gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-xs leading-5 text-green-900">
+          <div className="mt-5 flex items-start gap-2 rounded-xl border border-secondary/30 bg-[var(--ch-feedback-success-bg)] px-4 py-3 text-xs leading-5 text-[color:var(--ch-feedback-success-fg)]">
             <Info
               className="mt-0.5 size-4 shrink-0"
               aria-hidden="true"
@@ -1436,7 +1436,7 @@ export function StepsForm({
 
       {/* CONTEXTUAL HELP */}
 
-      <aside className="h-fit rounded-2xl border border-border bg-surface xl:sticky xl:top-6">
+      <aside className="h-fit rounded-2xl border border-border bg-surface min-[1440px]:sticky min-[1440px]:top-24">
 
         <div className="border-b border-border px-5 py-5 text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">

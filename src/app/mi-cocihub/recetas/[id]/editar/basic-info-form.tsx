@@ -328,12 +328,12 @@ export function BasicInfoForm({
   // =======================================================
 
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
+    <div className="grid min-w-0 items-start gap-5 min-[1440px]:grid-cols-[minmax(0,1fr)_310px]">
       {/* ===================================================
           MAIN FORM
       =================================================== */}
 
-      <section className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
         {/* ===============================================
             HEADER
         =============================================== */}
@@ -354,7 +354,7 @@ export function BasicInfoForm({
               </p>
 
 
-              <h2 className="mt-1 font-serif text-3xl font-bold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Dale identidad a tu receta
               </h2>
 
@@ -421,7 +421,7 @@ export function BasicInfoForm({
                 <div className="mb-2 flex items-end justify-between gap-4">
                   <label
                     htmlFor="title"
-                    className="text-sm font-semibold"
+                    className="text-base font-semibold"
                   >
                     Título de la receta
                   </label>
@@ -445,7 +445,7 @@ export function BasicInfoForm({
                   {...register(
                     "title",
                   )}
-                  className="w-full rounded-xl border border-border bg-page px-4 py-3.5 text-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                  className="w-full rounded-xl border border-border bg-page px-4 py-3.5 text-base outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
 
 
@@ -470,7 +470,7 @@ export function BasicInfoForm({
                 {errors.title ? (
                   <p
                     role="alert"
-                    className="mt-2 text-sm text-red-700"
+                    className="mt-2 text-sm text-[color:var(--ch-feedback-error-fg)]"
                   >
                     {
                       errors
@@ -490,7 +490,7 @@ export function BasicInfoForm({
                 <div className="mb-2 flex items-end justify-between gap-4">
                   <label
                     htmlFor="shortDescription"
-                    className="text-sm font-semibold"
+                    className="text-base font-semibold"
                   >
                     Descripción corta
                   </label>
@@ -513,7 +513,7 @@ export function BasicInfoForm({
                   {...register(
                     "shortDescription",
                   )}
-                  className="w-full resize-y rounded-xl border border-border bg-page px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                  className="w-full resize-y rounded-xl border border-border bg-page px-4 py-3 text-base leading-6 outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
 
 
@@ -524,7 +524,7 @@ export function BasicInfoForm({
                   />
 
                   <div>
-                    <p className="text-sm font-semibold">
+                    <p className="text-base font-semibold">
                       ¿Qué debería escribir aquí?
                     </p>
 
@@ -550,7 +550,7 @@ export function BasicInfoForm({
                 {errors.shortDescription ? (
                   <p
                     role="alert"
-                    className="mt-2 text-sm text-red-700"
+                    className="mt-2 text-sm text-[color:var(--ch-feedback-error-fg)]"
                   >
                     {
                       errors
@@ -570,7 +570,7 @@ export function BasicInfoForm({
                 <div className="mb-2 flex items-end justify-between gap-4">
                   <label
                     htmlFor="slug"
-                    className="text-sm font-semibold"
+                    className="text-base font-semibold"
                   >
                     Dirección pública
                   </label>
@@ -625,7 +625,7 @@ export function BasicInfoForm({
                 {errors.slug ? (
                   <p
                     role="alert"
-                    className="mt-2 text-sm text-red-700"
+                    className="mt-2 text-sm text-[color:var(--ch-feedback-error-fg)]"
                   >
                     {
                       errors
@@ -680,7 +680,7 @@ export function BasicInfoForm({
               <div className="mb-2 flex items-end justify-between gap-4">
                 <label
                   htmlFor="introduction"
-                  className="text-sm font-semibold"
+                  className="text-base font-semibold"
                 >
                   Introducción
                 </label>
@@ -703,7 +703,7 @@ export function BasicInfoForm({
                 {...register(
                   "introduction",
                 )}
-                className="w-full resize-y rounded-xl border border-border bg-page px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
+                className="w-full resize-y rounded-xl border border-border bg-page px-4 py-3 text-base leading-6 outline-none transition placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/15"
               />
 
 
@@ -720,7 +720,7 @@ export function BasicInfoForm({
               {errors.introduction ? (
                 <p
                   role="alert"
-                  className="mt-2 text-sm text-red-700"
+                  className="mt-2 text-sm text-[color:var(--ch-feedback-error-fg)]"
                 >
                   {
                     errors
@@ -750,7 +750,7 @@ export function BasicInfoForm({
                   message.type ===
                   "success"
                     ? "border-secondary/30 bg-secondary/[0.07] text-secondary-hover"
-                    : "border-red-200 bg-red-50 text-red-700"
+                    : "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
                 }`}
               >
                 {
@@ -795,7 +795,7 @@ export function BasicInfoForm({
                       ),
                   )
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2
@@ -813,7 +813,7 @@ export function BasicInfoForm({
                 disabled={
                   isSubmitting
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -847,7 +847,7 @@ export function BasicInfoForm({
           HELP
       =================================================== */}
 
-      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm xl:sticky xl:top-6">
+      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm min-[1440px]:sticky min-[1440px]:top-24">
         <div className="border-b border-border px-6 py-6 text-center">
           <Image
             src="/brand/cocihub-mark-outline.webp"

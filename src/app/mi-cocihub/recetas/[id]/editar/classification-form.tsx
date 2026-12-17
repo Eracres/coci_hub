@@ -367,17 +367,76 @@ const CATEGORY_MARKERS:
 };
 
 
-function getCategoryMarker(
-  categoryName:
-    string,
-) {
-  return (
-    CATEGORY_MARKERS[
-      normalizeRecipeCategoryName(
-        categoryName,
-      )
-    ] ??
-    "🏷️"
+const CATEGORY_ART: Record<string, string> = {
+  [normalizeRecipeCategoryName("Aves")]: "/category-icons/aves.webp",
+  [normalizeRecipeCategoryName("Carnes")]: "/category-icons/carnes.webp",
+  [normalizeRecipeCategoryName("Cerdo")]: "/category-icons/cerdo.webp",
+  [normalizeRecipeCategoryName("Mariscos")]: "/category-icons/mariscos.webp",
+  [normalizeRecipeCategoryName("Pescados")]: "/category-icons/pescados.webp",
+  [normalizeRecipeCategoryName("Arroces")]: "/category-icons/arroces.webp",
+  [normalizeRecipeCategoryName("Pasta")]: "/category-icons/pasta.webp",
+  [normalizeRecipeCategoryName("Legumbres")]: "/category-icons/legumbres.webp",
+  [normalizeRecipeCategoryName("Patatas")]: "/category-icons/patatas.webp",
+  [normalizeRecipeCategoryName("Setas y hongos")]: "/category-icons/setas-y-hongos.webp",
+  [normalizeRecipeCategoryName("Verduras y hortalizas")]: "/category-icons/verduras-y-hortalizas.webp",
+  [normalizeRecipeCategoryName("Frutas")]: "/category-icons/frutas.webp",
+  [normalizeRecipeCategoryName("Frutos secos")]: "/category-icons/frutos-secos.webp",
+  [normalizeRecipeCategoryName("Huevos")]: "/category-icons/huevos.webp",
+  [normalizeRecipeCategoryName("Quesos y lácteos")]: "/category-icons/quesos-y-lacteos.webp",
+  [normalizeRecipeCategoryName("Croquetas y frituras")]: "/category-icons/croquetas-y-frituras.webp",
+  [normalizeRecipeCategoryName("Ensaladas")]: "/category-icons/ensaladas.webp",
+  [normalizeRecipeCategoryName("Guisos y estofados")]: "/category-icons/guisos-y-estofados.webp",
+  [normalizeRecipeCategoryName("Platos de cuchara")]: "/category-icons/platos-de-cuchara.webp",
+  [normalizeRecipeCategoryName("Salsas")]: "/category-icons/salsas.webp",
+  [normalizeRecipeCategoryName("Sopas y cremas")]: "/category-icons/sopas-y-cremas.webp",
+  [normalizeRecipeCategoryName("Bocadillos y sándwiches")]: "/category-icons/bocadillos-y-sandwiches.webp",
+  [normalizeRecipeCategoryName("Empanadas")]: "/category-icons/empanadas.webp",
+  [normalizeRecipeCategoryName("Panes y masas")]: "/category-icons/panes-y-masas.webp",
+  [normalizeRecipeCategoryName("Pizzas")]: "/category-icons/pizzas.webp",
+  [normalizeRecipeCategoryName("Galletas y dulces")]: "/category-icons/galletas-y-dulces.webp",
+  [normalizeRecipeCategoryName("Helados y postres fríos")]: "/category-icons/helados-y-postres-frios.webp",
+  [normalizeRecipeCategoryName("Tartas y pasteles")]: "/category-icons/tartas-y-pasteles.webp",
+  [normalizeRecipeCategoryName("Bebidas")]: "/category-icons/bebidas.webp",
+  [normalizeRecipeCategoryName("Conservas y encurtidos")]: "/category-icons/conservas-y-encurtidos.webp",
+  [normalizeRecipeCategoryName("Cocina tradicional")]: "/category-icons/cocina-tradicional.webp",
+};
+
+const RECIPE_TYPE_ART: Record<string, string> = {
+  [normalizeRecipeCategoryName("Desayuno")]: "/category-icons/panes-y-masas.webp",
+  [normalizeRecipeCategoryName("Aperitivo")]: "/category-icons/croquetas-y-frituras.webp",
+  [normalizeRecipeCategoryName("Entrante")]: "/category-icons/ensaladas.webp",
+  [normalizeRecipeCategoryName("Primer plato")]: "/category-icons/pasta.webp",
+  [normalizeRecipeCategoryName("Segundo plato")]: "/category-icons/carnes.webp",
+  [normalizeRecipeCategoryName("Plato único")]: "/category-icons/platos-de-cuchara.webp",
+  [normalizeRecipeCategoryName("Guarnición")]: "/category-icons/patatas.webp",
+  [normalizeRecipeCategoryName("Ensalada")]: "/category-icons/ensaladas.webp",
+  [normalizeRecipeCategoryName("Sopas y cremas")]: "/category-icons/sopas-y-cremas.webp",
+  [normalizeRecipeCategoryName("Salsa")]: "/category-icons/salsas.webp",
+  [normalizeRecipeCategoryName("Panes y masas")]: "/category-icons/panes-y-masas.webp",
+  [normalizeRecipeCategoryName("Postre")]: "/category-icons/tartas-y-pasteles.webp",
+  [normalizeRecipeCategoryName("Bebida")]: "/category-icons/bebidas.webp",
+  [normalizeRecipeCategoryName("Snack")]: "/category-icons/bocadillos-y-sandwiches.webp",
+  [normalizeRecipeCategoryName("Conserva")]: "/category-icons/conservas-y-encurtidos.webp",
+  [normalizeRecipeCategoryName("Repostería")]: "/category-icons/galletas-y-dulces.webp",
+};
+
+function getCategoryMarker(categoryName: string) {
+  const name = normalizeRecipeCategoryName(categoryName);
+  const image = Object.prototype.hasOwnProperty.call(CATEGORY_ART, name) ? CATEGORY_ART[name] : null;
+  return image ? (
+    <Image src={image} alt="" width={28} height={28} className="inline-block size-7 object-contain" />
+  ) : (
+    CATEGORY_MARKERS[name] ?? "🏷️"
+  );
+}
+
+function RecipeTypeMarker({ name, selected }: { name: string; selected: boolean }) {
+  const key = normalizeRecipeCategoryName(name);
+  const image = Object.prototype.hasOwnProperty.call(RECIPE_TYPE_ART, key) ? RECIPE_TYPE_ART[key] : null;
+  return image ? (
+    <Image src={image} alt="" width={44} height={44} className="size-11 object-contain" />
+  ) : (
+    <ChefHat className={selected ? "size-6 text-secondary-hover" : "size-6 text-brand"} aria-hidden="true" />
   );
 }
 
@@ -927,8 +986,8 @@ export function ClassificationForm({
   // =======================================================
 
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
-      <section className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm">
+    <div className="grid min-w-0 items-start gap-5 min-[1440px]:grid-cols-[minmax(0,1fr)_310px]">
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
         <header className="border-b border-border px-5 py-6 sm:px-7">
           <div className="flex items-start gap-4">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand">
@@ -945,7 +1004,7 @@ export function ClassificationForm({
               </p>
 
 
-              <h2 className="mt-1 font-serif text-3xl font-bold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Ayuda a que la comunidad
                 encuentre tu receta
               </h2>
@@ -1010,7 +1069,7 @@ export function ClassificationForm({
                 disponibles.
               </p>
             ) : (
-              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 min-[1640px]:grid-cols-4">
                 {recipeTypes.map(
                   (
                     recipeType,
@@ -1025,7 +1084,7 @@ export function ClassificationForm({
                         key={
                           recipeType.id
                         }
-                        className={`relative flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition ${
+                        className={`relative flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand ${
                           selected
                             ? "border-secondary bg-secondary/[0.08] shadow-sm"
                             : "border-border bg-surface hover:border-secondary/40 hover:bg-page-muted/40"
@@ -1051,14 +1110,7 @@ export function ClassificationForm({
                         />
 
 
-                        <ChefHat
-                          className={`size-6 ${
-                            selected
-                              ? "text-secondary-hover"
-                              : "text-brand"
-                          }`}
-                          aria-hidden="true"
-                        />
+                        <RecipeTypeMarker name={recipeType.name} selected={selected} />
 
 
                         <span className="text-sm font-bold">
@@ -1091,7 +1143,7 @@ export function ClassificationForm({
             {errors.recipeTypeId ? (
               <p
                 role="alert"
-                className="mt-3 text-sm text-red-700"
+                className="mt-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
                 {
                   errors
@@ -1227,7 +1279,7 @@ export function ClassificationForm({
             {errors.difficulty ? (
               <p
                 role="alert"
-                className="mt-3 text-sm text-red-700"
+                className="mt-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
                 {
                   errors
@@ -1348,7 +1400,7 @@ export function ClassificationForm({
             {errors.categoryIds ? (
               <p
                 role="alert"
-                className="mt-3 text-sm text-red-700"
+                className="mt-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
                 {
                   errors
@@ -1778,7 +1830,7 @@ export function ClassificationForm({
             {errors.tagIds ? (
               <p
                 role="alert"
-                className="mt-3 text-sm text-red-700"
+                className="mt-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
               >
                 {
                   errors
@@ -1821,7 +1873,7 @@ export function ClassificationForm({
                         )
                     }
                     placeholder="Buscar una etiqueta..."
-                    className="w-full rounded-xl border border-border bg-page py-3 pl-10 pr-4 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
+                    className="w-full rounded-xl border border-border bg-page py-3 pl-10 pr-4 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
                   />
                 </div>
 
@@ -1922,7 +1974,7 @@ export function ClassificationForm({
                   message.type ===
                   "success"
                     ? "border-secondary/30 bg-secondary/[0.07] text-secondary-hover"
-                    : "border-red-200 bg-red-50 text-red-700"
+                    : "border-error/30 bg-[var(--ch-feedback-error-bg)] text-[color:var(--ch-feedback-error-fg)]"
                 }`}
               >
                 {
@@ -1942,7 +1994,7 @@ export function ClassificationForm({
               href={
                 previousStepHref
               }
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted"
             >
               <ArrowLeft
                 className="size-4"
@@ -1971,7 +2023,7 @@ export function ClassificationForm({
                       ),
                   )
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-sm font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 text-base font-semibold transition hover:bg-page-muted disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2
@@ -1989,7 +2041,7 @@ export function ClassificationForm({
                 disabled={
                   isSubmitting
                 }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -2023,7 +2075,7 @@ export function ClassificationForm({
           HELP
       =================================================== */}
 
-      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm xl:sticky xl:top-6">
+      <aside className="overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-sm min-[1440px]:sticky min-[1440px]:top-24">
         <div className="border-b border-border px-6 py-6 text-center">
           <Image
             src="/brand/cocihub-mark-outline.webp"

@@ -419,7 +419,7 @@ export function TimesForm({
   ======================================================= */
 
   return (
-    <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid min-w-0 items-start gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_280px]">
 
       {/* MAIN CONTENT */}
 
@@ -446,7 +446,7 @@ export function TimesForm({
                 06 · Tiempos
               </p>
 
-              <h2 className="mt-1 font-serif text-2xl font-semibold">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Tiempos de la receta
               </h2>
 
@@ -654,7 +654,7 @@ export function TimesForm({
 
                 <div>
 
-                  <p className="text-sm font-medium">
+                  <p className="text-base font-medium">
                     Ajustes rápidos
                   </p>
 
@@ -711,7 +711,7 @@ export function TimesForm({
               {preparation !== null &&
                 !validation.success && (
 
-                  <p className="mt-2 text-xs text-red-700">
+                  <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
 
                     {
                       validation.error.issues[0]
@@ -725,7 +725,7 @@ export function TimesForm({
               {preparation === null &&
                 (hours !== "" || minutes !== "") && (
 
-                  <p className="mt-2 text-xs text-red-700">
+                  <p className="mt-2 text-xs text-[color:var(--ch-feedback-error-fg)]">
                     Introduce horas enteras y minutos
                     entre 0 y 59.
                   </p>
@@ -769,8 +769,8 @@ export function TimesForm({
                 <span
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                     consistent
-                      ? "bg-green-50 text-green-800"
-                      : "bg-amber-50 text-amber-900"
+                      ? "bg-[var(--ch-feedback-success-bg)] text-[color:var(--ch-feedback-success-fg)]"
+                      : "bg-[var(--ch-feedback-warning-bg)] text-[color:var(--ch-feedback-warning-fg)]"
                   }`}
                 >
 
@@ -844,7 +844,7 @@ export function TimesForm({
                             <span
                               className={`shrink-0 text-right text-xs font-semibold sm:text-sm ${
                                 step.duration === null
-                                  ? "text-amber-800"
+                                  ? "text-[color:var(--ch-feedback-warning-fg)]"
                                   : "text-secondary-hover"
                               }`}
                             >
@@ -889,7 +889,7 @@ export function TimesForm({
 
               ) : (
 
-                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                <div className="mt-4 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-4 text-sm text-[color:var(--ch-feedback-warning-fg)]">
 
                   <p className="flex items-start gap-2 font-semibold">
 
@@ -952,7 +952,7 @@ export function TimesForm({
 
             <p
               role="status"
-              className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
+              className="flex items-center gap-2 rounded-xl border border-accent/35 bg-[var(--ch-feedback-warning-bg)] p-3 text-xs text-[color:var(--ch-feedback-warning-fg)]"
             >
 
               <Info
@@ -972,7 +972,7 @@ export function TimesForm({
 
             <p
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+              className="rounded-xl border border-error/30 bg-[var(--ch-feedback-error-bg)] p-3 text-sm text-[color:var(--ch-feedback-error-fg)]"
             >
 
               {error}
@@ -987,7 +987,7 @@ export function TimesForm({
 
             <p
               role="status"
-              className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800"
+              className="rounded-xl border border-secondary/30 bg-[var(--ch-feedback-success-bg)] p-3 text-sm text-[color:var(--ch-feedback-success-fg)]"
             >
 
               {message}
@@ -1066,7 +1066,7 @@ export function TimesForm({
 
       {/* RIGHT SIDEBAR */}
 
-      <aside className="min-w-0 space-y-5 xl:sticky xl:top-6">
+      <aside className="min-w-0 space-y-5 min-[1440px]:sticky min-[1440px]:top-24">
 
         {/* COCIHUB TIPS */}
 

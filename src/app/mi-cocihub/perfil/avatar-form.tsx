@@ -832,12 +832,12 @@ export function AvatarForm({
 
 
   return (
-    <section className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-sm">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       {/* =================================================
           HEADER
       ================================================= */}
 
-      <header className="border-b border-border bg-brand/[0.025] px-6 py-5 sm:px-7">
+      <header className="border-b border-border px-5 py-5 sm:px-6">
         <div className="flex items-start gap-4">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand">
             <Camera
@@ -848,20 +848,13 @@ export function AvatarForm({
 
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
-              Tu imagen
-            </p>
-
-
-            <h2 className="mt-1 font-serif text-2xl font-bold">
+            <h3 className="font-serif text-2xl font-bold">
               Fotografía de perfil
-            </h2>
+            </h3>
 
 
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Personaliza la imagen
-              con la que aparecerás
-              dentro de CociHub.
+              Así aparecerás junto a tus recetas y comentarios.
             </p>
           </div>
         </div>
@@ -872,14 +865,14 @@ export function AvatarForm({
           CONTENT
       ================================================= */}
 
-      <div className="flex h-full flex-col p-6 sm:p-7">
+      <div className="flex min-w-0 flex-col p-5 sm:p-6">
         {/* ===============================================
             AVATAR PREVIEW
         =============================================== */}
 
-        <div className="flex flex-col items-center text-center">
-          <div className="relative">
-            <div className="relative flex size-36 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-brand/10 shadow-md ring-1 ring-border sm:size-40">
+        <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left lg:flex-col lg:text-center xl:flex-row xl:text-left">
+          <div className="relative shrink-0">
+            <div className="relative flex size-28 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-brand/10 shadow-md ring-1 ring-border sm:size-32">
               {displayedAvatar ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
@@ -900,12 +893,6 @@ export function AvatarForm({
               )}
 
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-11 items-center justify-center bg-black/45 text-white">
-                <Camera
-                  className="size-4"
-                  aria-hidden="true"
-                />
-              </div>
             </div>
 
 
@@ -917,7 +904,8 @@ export function AvatarForm({
           </div>
 
 
-          <p className="mt-5 font-serif text-lg font-bold">
+          <div className="min-w-0">
+          <p className="font-serif text-xl font-bold [overflow-wrap:anywhere]">
             {
               displayName
             }
@@ -925,7 +913,7 @@ export function AvatarForm({
 
 
           <span
-            className={`mt-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+            className={`mt-2 inline-flex max-w-full items-center rounded-full px-3 py-1 text-xs font-semibold ${
               previewUrl
                 ? "bg-accent/15 text-warning"
                 : hasCustomAvatar
@@ -943,6 +931,7 @@ export function AvatarForm({
                   ? "Imagen de tu cuenta"
                   : "Sin imagen personalizada"}
           </span>
+          </div>
         </div>
 
 
@@ -950,7 +939,7 @@ export function AvatarForm({
             DESCRIPTION
         =============================================== */}
 
-        <div className="mt-6 rounded-2xl border border-border bg-page-muted/35 px-4 py-4">
+        <div className="mt-5 rounded-xl border border-border bg-page-muted/35 px-4 py-3">
           <p className="text-sm leading-6 text-muted-foreground">
             {hasCustomAvatar
               ? "Estás utilizando un avatar personalizado de CociHub."
@@ -985,7 +974,7 @@ export function AvatarForm({
             isSaving ||
             isDeleting
           }
-          className="sr-only"
+          className="peer sr-only"
           onChange={(
             event,
           ) => {
@@ -1003,10 +992,10 @@ export function AvatarForm({
             ACTIONS
         =============================================== */}
 
-        <div className="mt-5 flex flex-col gap-3">
+        <div className="mt-5 flex flex-col gap-3 peer-focus-visible:[&>label]:outline-2 peer-focus-visible:[&>label]:outline-offset-2 peer-focus-visible:[&>label]:outline-brand">
           <label
             htmlFor="profileAvatar"
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand/20 bg-brand/[0.035] px-4 py-3 text-sm font-semibold text-brand transition ${
+            className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold transition ${
               isPreparing ||
               isSaving ||
               isDeleting
@@ -1079,7 +1068,7 @@ export function AvatarForm({
               onClick={
                 handleDelete
               }
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-surface px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-brand transition hover:border-brand/40 hover:bg-brand/5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isDeleting ? (
                 <Loader2

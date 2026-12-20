@@ -1,4 +1,5 @@
 import { PublicHeader } from "@/components/layout/public-header";
+import { getEmailChangeTestConfig } from "@/lib/auth/email-change";
 import { selectAutomaticProfileHero } from "@/lib/profile/automatic-profile-hero";
 
 import {
@@ -701,6 +702,7 @@ export default async function MyProfilePage() {
               email={
                 email
               }
+              emailChangeEnabled={profile.role === "user" && Boolean(await getEmailChangeTestConfig())}
             />
           </div>
         </section>

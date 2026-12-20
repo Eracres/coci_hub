@@ -15,9 +15,9 @@ export async function getPublicHomeRecipeSelection(): Promise<{
   featured: PublicRecipeListItem[];
   latest: PublicRecipeListItem[];
 }> {
+  const supabase = await createClient();
   let payload: unknown;
   try {
-    const supabase = await createClient();
     const { data, error } = await supabase.rpc("get_public_home_recipe_selection");
     if (error) throw new Error("Home selection RPC failed");
     payload = data;

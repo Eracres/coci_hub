@@ -38,7 +38,7 @@ const initialState:
 };
 
 
-export function LoginForm() {
+export function LoginForm({ recoveryEnabled = false }: { recoveryEnabled?: boolean }) {
   const [
     state,
     formAction,
@@ -91,16 +91,16 @@ export function LoginForm() {
 
 
   return (
-    <div className="px-6 py-8 sm:px-8">
+    <div className="min-w-0">
 
       <GoogleAuthButton />
 
 
-      <div className="my-7 flex items-center gap-4">
+      <div className="my-5 flex items-center gap-4">
         <div className="h-px flex-1 bg-border" />
 
         <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          o
+          o con tu correo
         </span>
 
         <div className="h-px flex-1 bg-border" />
@@ -111,12 +111,12 @@ export function LoginForm() {
         "error" &&
         state.message && (
           <div
-            className="mb-6 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            className="mb-6 flex gap-3 rounded-2xl border border-error/30 bg-error/10 p-4 text-sm text-foreground"
             role="alert"
             aria-live="polite"
           >
             <AlertCircle
-              className="mt-0.5 size-5 shrink-0"
+              className="mt-0.5 size-5 shrink-0 text-error"
               aria-hidden="true"
             />
 
@@ -131,7 +131,7 @@ export function LoginForm() {
         action={
           formAction
         }
-        className="space-y-5"
+        className="space-y-4"
       >
 
         <div>
@@ -239,12 +239,20 @@ export function LoginForm() {
         </div>
 
 
+        {recoveryEnabled && (
+          <div className="-mt-1 flex justify-end">
+            <Link href="/forgot-password" className="text-sm font-semibold text-brand-hover underline-offset-4 hover:underline">
+              ¿Has olvidado tu contraseña?
+            </Link>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={
             isPending
           }
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-hover px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? (
             <>
@@ -269,14 +277,14 @@ export function LoginForm() {
       </form>
 
 
-      <div className="mt-8 border-t border-border pt-6 text-center">
+      <div className="mt-5 border-t border-border pt-4 text-center">
         <p className="text-sm text-muted-foreground">
           ¿Todavía no tienes
           una cuenta?{" "}
 
           <Link
             href="/register"
-            className="font-semibold text-brand transition hover:text-brand-hover"
+            className="font-semibold text-brand-hover underline-offset-4 hover:underline"
           >
             Crear una cuenta
           </Link>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   AtSign,
   Loader2,
@@ -31,6 +33,8 @@ type ProfileFormProps = {
 
   email:
     string | null;
+
+  emailChangeEnabled?: boolean;
 };
 
 
@@ -38,6 +42,7 @@ export function ProfileForm({
   initialDisplayName,
   initialUsername,
   email,
+  emailChangeEnabled = false,
 }: ProfileFormProps) {
   const router =
     useRouter();
@@ -353,6 +358,11 @@ export function ProfileForm({
                 aria-hidden="true"
               />
             </div>
+            {emailChangeEnabled && (
+              <Link href="/mi-cocihub/perfil/cambiar-correo" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-brand transition hover:border-brand/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
+                Cambiar correo electrónico
+              </Link>
+            )}
           </div>
         )}
 

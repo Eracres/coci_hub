@@ -500,3 +500,74 @@ Operator acceptance transcription: `phase16-mi-cocihub-docs-v11-YzJmCc/manual-ac
 | `src/components/recipes/recipe-editor-stepper.tsx` | `74b9023c7dcce5bd4b95dfa2f52954aa80ec1f897d26fdae851a7ccaebbe8b53` |
 | `src/config/profile-hero-presets.ts` | `965d4c5657d5e61c58cce68a47e4be9d1224499883ad9c3eaffb825c1d495f8d` |
 | `src/lib/profile/automatic-profile-hero.ts` | `d81234cdd26db7b5938636ae2725c30c5a847cddb890a1463713e6897849e584` |
+
+
+## 2026-12-20 — Phase 16.08 authentication consolidation and P16-RPC-01 R1
+
+Entry checkpoint: `dc9cd3f3530251927f55462ebc423b58e948e60c`, branch `feat/recipe-interactions`. This dated record supersedes the earlier next-step instructions, not the historical evidence. The 16.08 scope is accepted in TEST; consolidation is conditional on the explicit commit and verified local/remote SHA equality and clean tree. No future checkpoint SHA is presumed or production release authorized.
+
+Operator reports: AUT-M01–M12 12/12 editorial acceptance; password recovery 6/6 real TEST criteria; successful registration/email confirmation and received password-change notification; COR-M01–M12 12/12 secure email change; ART-M01–M09 9/9 final artwork acceptance. These are scoped operator reports, not independently rerun browser or security certification. Do not double-count the 39 named criteria into earlier totals; main-action accounting still requires explicit reconciliation.
+
+Technical evidence: initial 16.08 validation STOP (build exit zero but known RPC markers present); R1 later PASS with Node 24, Next 16.5.1, lint/noEmit/build in production mode against TEST with both experimental flags disabled, two isolated anonymous SSR SDK POSTs HTTP 200 with valid shapes, and 20 bounded guest GET contracts. R1 moves client acquisition outside the catch in the two public RPC services only. This avoids swallowing initialization/control-flow exceptions; mocks confirm propagation and existing RPC result/error behavior. No original exception type was captured. P16-RPC-01 remains OPEN (prerender symptom recovered in this bounded build; original authenticated browser incident/root cause not verified). Retain earlier STOP and PASS reports, not just the successful result.
+
+P16-PER-01 remains OPEN/DEFERRED; original raw dynamic recipe 404 HTML contract, real multipage (>24 real published recipes), authenticated production workflows, actual Google OAuth/complete-profile workflow, RLS/account isolation, accessibility/security, and other release gates remain open. No schema/migration, policy, dependency, worker or production configuration changes are authorized by this consolidation. The TEST-only password recovery and email-change capabilities stay disabled in production mode until a separate reviewed enablement/release step.
+
+### Retained private report/log evidence (SHA-256)
+
+Root on operator machine: `~/.local/state/cocihub/evidence/`. Do not commit raw logs or secrets.
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-auth-artwork-v10-gk_44109/report.txt` | `2d55431e6c1fe637db45a22d07250604211aa8de9ae9f9cb9a26de9aed3589ab` |
+| `phase16-auth-diagnostic-v10-Nk32fX/report.txt` | `6d9ea8c44ffe70570858eccf961380d853b4b4b62937c74205f4eb03acdebd38` |
+| `phase16-auth-editorial-v10-L2ItmZ/report.txt` | `9d9a3139520acc89090cebe3e50ff3840ea25add127bd9531e5eb76a7f430b63` |
+| `phase16-auth-validation-v10-6tdgcfyf/build.log` | `3e34873faea92ab4923a528485088f25f9d2615235b826e1fa857a92bd240d70` |
+| `phase16-auth-validation-v10-6tdgcfyf/report.txt` | `8a043428c74cd5b665cd2be2699a72039cf7e94c0994f5658dd5ed49fa434c83` |
+| `phase16-email-change-v10-gjckjufw/report.txt` | `e870cb6fa21fd8ca5975fbaf44eebaa13a1cb9f813fde2882f395fbe6fb37410` |
+| `phase16-password-recovery-v10-dX6AUD/report.txt` | `38f03f55e098a57d3d811bf9c006873400880bc1282ebd015f30167cc3931d5e` |
+| `phase16-rpc-r1-v10-l_wpvb7_/build.log` | `9cf1c5ed385ee10adbc3879082d6780d1f4ed5d7230276c8680dba89c552febf` |
+| `phase16-rpc-r1-v10-l_wpvb7_/environment.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-rpc-r1-v10-l_wpvb7_/http-contracts.json` | `c06939ebdd98338299f9591ce17337c5082cd5e5907caa1cd6cd87692eca4705` |
+| `phase16-rpc-r1-v10-l_wpvb7_/isolated-rpc-contracts.log` | `f7cd89d50918e183a08c2fa09ceb03b37776c33870fbc3d9917b69cf22f83f8c` |
+| `phase16-rpc-r1-v10-l_wpvb7_/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-rpc-r1-v10-l_wpvb7_/report.txt` | `b39e4dc532fc577aacd275124edd851060aea6714b5a01e5d82504680f78627b` |
+| `phase16-rpc-r1-v10-l_wpvb7_/rpc-post-summary.json` | `3f1d16a8ff4b90cd250d76860cd28e141fbcd67e94d4c36ad3162d6292a0e2aa` |
+| `phase16-rpc-r1-v10-l_wpvb7_/server.log` | `a9f3f04331dfa01f24d3adffcd41127bd65c95272737fa6b8d98e46cc503fd87` |
+| `phase16-rpc-r1-v10-l_wpvb7_/source-manifest.json` | `7e13637e0def7bb9d3c60390196c8a3907a5d4edf184c2daab32af836c101606` |
+| `phase16-rpc-r1-v10-l_wpvb7_/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### Exact accepted implementation manifest
+
+| Path | SHA-256 |
+|---|---|
+| `public/auth/artisan-bakery.webp` | `65ab696e653eb4379f111b27f3a2e728c2c687ec9894d9889076de8ced4297fd` |
+| `public/auth/herbs-and-garden.webp` | `19bab10459fc33c24e9985f58afb7ed6d8e74024621abe3d08259e23ddd66cf3` |
+| `public/auth/mediterranean-still-life.webp` | `52fd4fe08a242f0b208d23337c2fa344d367dc6e5f993dbb379b83685c3f8968` |
+| `public/auth/mexican-kitchen.webp` | `a67de636b39f685b70c6a4b30290292ac118ee4593f5ee94f8d16a65bc247d5a` |
+| `public/auth/rustic-pantry.webp` | `bef880153636166506f9f00820ad62cf74d6ffed417d409bd6c86a386d1bde4a` |
+| `public/auth/traditional-stove.webp` | `058f658ceabc3077bbeb27f59a90d91cd89255e31030609c2c82081fafed084d` |
+| `src/app/auth/recovery/route.ts` | `9b2d057d833c80064a5cd78c256d7acb4c3d1da31c618e850064413474d8ac2f` |
+| `src/app/complete-profile/complete-profile-form.tsx` | `62e0ba77e84ebeaad96be81dd4dad0b146d4863a6ffbf615a4bea5d5ee33115a` |
+| `src/app/complete-profile/layout.tsx` | `62b00be8cd41632a24a50ea7d0329271fcc1e7cde9c53a047714f62231f1606a` |
+| `src/app/complete-profile/page.tsx` | `578b0d4f2d76b1d9cb053e0a8ab502777b476a9626b1d55b6e1706e3d1478532` |
+| `src/app/forgot-password/actions.ts` | `0f4ef2524c14036881bfc69fc8e06c71b96c3d84ef50bfc9ebfebdcf7f89ba17` |
+| `src/app/forgot-password/forgot-password-form.tsx` | `517aaa09e59a00f8642940f5002b33286f18a472e91fc8dfb4be9e5320e8f9b8` |
+| `src/app/forgot-password/page.tsx` | `834b5619f29846e6164856345a70871a5b20f5fa87b869d2e82c9ae4f605613d` |
+| `src/app/login/login-form.tsx` | `2bda891315258f1ef3a5f2b95a23128cd3a61efbf05e4e52f58d329e6d67542c` |
+| `src/app/login/page.tsx` | `8703d8c89ee4793e87511446b16e30eb85541a63fe5b7b4b808f2a99918bd0f4` |
+| `src/app/mi-cocihub/perfil/cambiar-correo/actions.ts` | `07b1cd8167b9d357905eeac63a1849e3c12e0b48e757bfc9758443df9c7a3b93` |
+| `src/app/mi-cocihub/perfil/cambiar-correo/email-change-form.tsx` | `4b6e0155b0b0ce9031c25455aa88283134c688f3c3f641acdb5f5c339ec84d9b` |
+| `src/app/mi-cocihub/perfil/cambiar-correo/page.tsx` | `a5044cd25e2c1260ac4e0d0863aeb4b14093dac999626f46c71f6a47cfc2eb01` |
+| `src/app/mi-cocihub/perfil/page.tsx` | `1257bedda9123ff5c5cce8cc3c90b785a5e2e4730f7eeaa49d1c716796704416` |
+| `src/app/mi-cocihub/perfil/profile-form.tsx` | `67181d53dc2a75ecfdd18bd95de2a65d530629eb994b7a5c1a0b3ca07a7fda02` |
+| `src/app/register/check-email/page.tsx` | `41f8b9506600838b5b4744d3d8cc90e276a2695cfb8f5692388bcbd9eff59eca` |
+| `src/app/register/page.tsx` | `96dc8a6497f03f2e67cd0d06c64653df939d6603335b54a839981afc49f29868` |
+| `src/app/register/register-form.tsx` | `d2d925a26ea039e35d46e57f7cc0daf8e83dce023502561edf00d64f683f35c5` |
+| `src/app/reset-password/actions.ts` | `00e446089cc777d118d00e8df81d436110936d41f45a9bdf8409dcdc66446b77` |
+| `src/app/reset-password/page.tsx` | `cabcb30f69b05c3166338efd1e6402a808b23fe2ed19e954346db0f87fec5856` |
+| `src/app/reset-password/reset-password-form.tsx` | `b6f45fa562fb847ef1adea9c0950a4215d9e7c0eae19d24cfcbfa8997b8ec77f` |
+| `src/components/auth/auth-editorial-shell.tsx` | `4fcc09cbd3b2b772586511b7db82c85444f69128e7474cbe3b104bbfff61fd3d` |
+| `src/lib/auth/email-change.ts` | `2c52b1c4ac6df26b813b340f723775518bcbc3f52450132fed0ee1e3cfa957f2` |
+| `src/lib/auth/password-recovery.ts` | `46f2e8d4e5469be8ac43620c2328a7984a889a9d25db383d7a9341d4ffe0c5c3` |
+| `src/services/categories/public-category-service.ts` | `f4f49e059ca884d4c2ba2b9095b1a4b5c25543bc8b9883287cb260d1cdc388d6` |
+| `src/services/recipes/public-home-recipe-service.ts` | `6da0f95d7a2b57668d7cd590c3261456cc154ce53a3de65859b788a623e2c44e` |

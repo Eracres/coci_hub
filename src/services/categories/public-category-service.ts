@@ -19,9 +19,9 @@ const categorySummariesSchema = z.array(z.object({
 }).strict());
 
 export async function getPublicCategories(): Promise<PublicCategorySummary[]> {
+  const supabase = await createClient();
   let payload: unknown;
   try {
-    const supabase = await createClient();
     const { data, error } = await supabase.rpc("get_public_category_summaries");
     if (error) throw new Error("Category summaries RPC failed");
     payload = data;

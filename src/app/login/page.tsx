@@ -1,77 +1,46 @@
-import {
-  ArrowLeft,
-  ChefHat,
-} from "lucide-react";
+import { AlertCircle } from "lucide-react";
+import { AuthEditorialShell } from "@/components/auth/auth-editorial-shell";
+import { LoginForm } from "./login-form";
+import { getPasswordRecoveryConfig } from "@/lib/auth/password-recovery";
 
-import Link from "next/link";
+type LoginPageProps = {
+  searchParams: Promise<{ error?: string | string[] }>;
+};
 
-import {
-  LoginForm,
-} from "./login-form";
+function loginErrorMessage(error: string | string[] | undefined) {
+  switch (error) {
+    case "oauth-callback":
+    case "oauth-failed":
+    case "oauth-session":
+      return "No hemos podido iniciar el acceso con Google. Inténtalo de nuevo.";
+    case "session-required":
+      return "Inicia sesión para continuar.";
+    case "profile-missing":
+      return "No hemos podido acceder a tu perfil. Inténtalo de nuevo.";
+    default:
+      return null;
+  }
+}
 
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { error } = await searchParams;
+  const message = loginErrorMessage(error);
+  const recoveryEnabled = Boolean(await getPasswordRecoveryConfig());
 
-export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-page px-4 py-10 text-foreground">
-      <div className="mx-auto w-full max-w-lg">
-
-        <Link
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft
-            className="size-4"
-            aria-hidden="true"
-          />
-
-          Volver a CociHub
-        </Link>
-
-
-        <section className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
-
-          <div className="border-b border-border bg-page-muted px-6 py-8 sm:px-8">
-
-            <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-brand text-inverse shadow-sm">
-              <ChefHat
-                className="size-6"
-                aria-hidden="true"
-              />
-            </div>
-
-
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-              CociHub
-            </p>
-
-
-            <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-              Bienvenido de nuevo
-            </h1>
-
-
-            <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-              Accede a tu cuenta para
-              continuar cocinando,
-              compartiendo y disfrutando
-              de CociHub.
-            </p>
-
-          </div>
-
-
-          <LoginForm />
-
-        </section>
-
-
-        <p className="mt-6 text-center font-serif text-sm italic text-muted-foreground">
-          Comer es un placer,
-          cocinar un privilegio,
-          enseñar una responsabilidad.
-        </p>
-
-      </div>
-    </main>
+    <AuthEditorialShell
+      title="Bienvenido de nuevo"
+      description="Accede a tu cuenta y continúa donde lo dejaste."
+      storyTitle="Tu cocina. Tu recetario."
+      storyDescription="Guarda tus platos favoritos, comparte lo que cocinas y forma parte de una comunidad que disfruta de la buena mesa."
+    >
+      {message && (
+        <div role="alert" className="mb-4 flex gap-3 rounded-xl border border-error/30 bg-error/10 p-4 text-sm text-foreground">
+          <AlertCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-error" />
+          <p>{message}</p>
+        </div>
+      )}
+      <LoginForm recoveryEnabled={recoveryEnabled} />
+    </AuthEditorialShell>
   );
 }

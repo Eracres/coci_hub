@@ -147,7 +147,7 @@ export function RegisterForm() {
     "success"
   ) {
     return (
-      <div className="px-6 py-8 sm:px-8">
+      <div className="min-w-0">
 
         <div className="flex gap-3 rounded-2xl border border-border bg-page-muted p-4 text-sm">
           <CheckCircle2
@@ -167,14 +167,14 @@ export function RegisterForm() {
         </div>
 
 
-        <div className="mt-8 border-t border-border pt-6 text-center">
+        <div className="mt-5 border-t border-border pt-4 text-center">
           <p className="text-sm text-muted-foreground">
             ¿Ya has confirmado
             tu cuenta?{" "}
 
             <Link
               href="/login"
-              className="font-semibold text-brand transition hover:text-brand-hover"
+              className="font-semibold text-brand-hover underline-offset-4 hover:underline"
             >
               Iniciar sesión
             </Link>
@@ -187,18 +187,18 @@ export function RegisterForm() {
 
 
   return (
-    <div className="px-6 py-8 sm:px-8">
+    <div className="min-w-0">
 
       <GoogleAuthButton
         label="Registrarme con Google"
       />
 
 
-      <div className="my-7 flex items-center gap-4">
+      <div className="my-5 flex items-center gap-4">
         <div className="h-px flex-1 bg-border" />
 
         <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          o
+          o regístrate con tu correo
         </span>
 
         <div className="h-px flex-1 bg-border" />
@@ -209,12 +209,12 @@ export function RegisterForm() {
         "error" &&
         state.message && (
           <div
-            className="mb-6 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            className="mb-6 flex gap-3 rounded-2xl border border-error/30 bg-error/10 p-4 text-sm text-foreground"
             role="alert"
             aria-live="polite"
           >
             <AlertCircle
-              className="mt-0.5 size-5 shrink-0"
+              className="mt-0.5 size-5 shrink-0 text-error"
               aria-hidden="true"
             />
 
@@ -229,9 +229,10 @@ export function RegisterForm() {
         action={
           formAction
         }
-        className="space-y-5"
+        className="space-y-4"
       >
 
+        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         <div>
           <label
             htmlFor="displayName"
@@ -320,6 +321,8 @@ export function RegisterForm() {
         </div>
 
 
+        </div>
+
         <div>
           <label
             htmlFor="email"
@@ -354,6 +357,7 @@ export function RegisterForm() {
         </div>
 
 
+        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         <div>
           <label
             htmlFor="password"
@@ -427,7 +431,7 @@ export function RegisterForm() {
 
           <p className="mt-2 text-xs text-muted-foreground">
             Utiliza al menos
-            8 caracteres.
+            8 caracteres (máximo 72).
           </p>
         </div>
 
@@ -505,12 +509,14 @@ export function RegisterForm() {
         </div>
 
 
+        </div>
+
         <button
           type="submit"
           disabled={
             isPending
           }
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-hover px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? (
             <>
@@ -551,13 +557,13 @@ export function RegisterForm() {
       </form>
 
 
-      <div className="mt-8 border-t border-border pt-6 text-center">
+      <div className="mt-5 border-t border-border pt-4 text-center">
         <p className="text-sm text-muted-foreground">
           ¿Ya tienes una cuenta?{" "}
 
           <Link
             href="/login"
-            className="font-semibold text-brand transition hover:text-brand-hover"
+            className="font-semibold text-brand-hover underline-offset-4 hover:underline"
           >
             Iniciar sesión
           </Link>

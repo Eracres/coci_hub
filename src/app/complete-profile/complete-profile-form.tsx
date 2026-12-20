@@ -52,11 +52,11 @@ export function CompleteProfileForm() {
         "error" &&
         state.message && (
           <div
-            className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            className="flex gap-3 rounded-2xl border border-error/30 bg-error/10 p-4 text-sm text-foreground"
             role="alert"
           >
             <AlertCircle
-              className="mt-0.5 size-5 shrink-0"
+              className="mt-0.5 size-5 shrink-0 text-error"
               aria-hidden="true"
             />
 
@@ -117,7 +117,7 @@ export function CompleteProfileForm() {
         disabled={
           isPending
         }
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-hover px-5 py-3.5 text-sm font-semibold text-inverse shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? (
           <>

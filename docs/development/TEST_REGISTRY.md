@@ -1695,3 +1695,28 @@ EDT-M01 header/margins/composition; M02 basic info; M03 servings; M04 classifica
 Total 50/51 distinct operator criteria PASS; 1 FAIL deferred. Design proposals approved by Sergio and Sandra, preserving original profile welcome card and original editor help panels. No modal replacements for actual pages.
 
 CP-01 lint/build PASS; CP-02 59 GETs (42x200, 14x307, 3x404), two qualified dynamic 404 observations; no independent authenticated production-mode browser certification. P16-RPC-01 diagnostics: first exit 1 (localhost not reachable), second 7/7 bounded HTTP probes PASS; do not infer original authenticated/prerender error resolved.
+
+
+## 2026-12-20 — Phase 16.08 authentication consolidation and P16-RPC-01 R1
+
+Entry checkpoint: `dc9cd3f3530251927f55462ebc423b58e948e60c`, branch `feat/recipe-interactions`. This dated record supersedes the earlier next-step instructions, not the historical evidence. The 16.08 scope is accepted in TEST; consolidation is conditional on the explicit commit and verified local/remote SHA equality and clean tree. No future checkpoint SHA is presumed or production release authorized.
+
+Operator reports: AUT-M01–M12 12/12 editorial acceptance; password recovery 6/6 real TEST criteria; successful registration/email confirmation and received password-change notification; COR-M01–M12 12/12 secure email change; ART-M01–M09 9/9 final artwork acceptance. These are scoped operator reports, not independently rerun browser or security certification. Do not double-count the 39 named criteria into earlier totals; main-action accounting still requires explicit reconciliation.
+
+Technical evidence: initial 16.08 validation STOP (build exit zero but known RPC markers present); R1 later PASS with Node 24, Next 16.5.1, lint/noEmit/build in production mode against TEST with both experimental flags disabled, two isolated anonymous SSR SDK POSTs HTTP 200 with valid shapes, and 20 bounded guest GET contracts. R1 moves client acquisition outside the catch in the two public RPC services only. This avoids swallowing initialization/control-flow exceptions; mocks confirm propagation and existing RPC result/error behavior. No original exception type was captured. P16-RPC-01 remains OPEN (prerender symptom recovered in this bounded build; original authenticated browser incident/root cause not verified). Retain earlier STOP and PASS reports, not just the successful result.
+
+P16-PER-01 remains OPEN/DEFERRED; original raw dynamic recipe 404 HTML contract, real multipage (>24 real published recipes), authenticated production workflows, actual Google OAuth/complete-profile workflow, RLS/account isolation, accessibility/security, and other release gates remain open. No schema/migration, policy, dependency, worker or production configuration changes are authorized by this consolidation. The TEST-only password recovery and email-change capabilities stay disabled in production mode until a separate reviewed enablement/release step.
+
+### 16.08 scoped acceptance register (operator-reported)
+- AUT-M01–M12: visual composition/identity, login, register, confirmation, errors, password visibility, navigation, three theme modes, responsive, painting, TEST login, console — 12/12 PASS.
+- Recovery real TEST: email link -> form; mismatch rejection; password saved; old password rejected; new password login; used link cannot reset again — 6/6 PASS.
+- Registration and confirmation successful; password-changed mail received after enabling TEST notification (additional observations, not numbered criteria).
+- COR-M01–M12: design/navigation/responsive; unauthorized protection; current credentials/email validation; both emails; branded mail/logo; bad codes; first confirmation unchanged; second confirmation/local logout; new email login/old rejected; profile/recipes/photos preserved; used/expired code rejection; reversed order — 12/12 PASS.
+- ART-M01–M09: seven mapped surfaces, fit/themes/responsive, navigation/forms/console — 9/9 PASS.
+- Total 39 scoped numbered operator criteria across these four sets; not independent reruns or cumulative historical registry adjustment.
+
+### Technical validation (private reports, separate from manual criteria)
+- 16.08.00 isolated app-origin/public-key tests + 12 bounded guest HTTP contracts PASS on laptop. Earlier desktop Node 20 TS loader and environment guard failures not evidence of invalid credentials; desktop migration remains separate.
+- 16.08.02–.05 static TS/TSX, isolated mocked contracts, lint and noEmit PASS, no live request claim by installers.
+- Initial validation STOP: four known markers (three category summaries, one home selection), despite successful build command. R1 anonymous real read-only POSTs `get_public_home_recipe_selection` and `get_public_category_summaries` both HTTP 200 / valid shape. R1 mocked exception propagation, lint, noEmit, production-mode TEST build and inspected build/server marker checks PASS.
+- R1 20 guest GETs: six HTML 200, seven artwork 200 exact bytes, four guest 307 local redirects, three recovery-route 404 with flags disabled. Login recovery link absent in this mode. This is not real browser execution or authenticated runtime certification.

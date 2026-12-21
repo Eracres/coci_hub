@@ -651,3 +651,80 @@ Root on operator machine: `~/.local/state/cocihub/evidence/`. Do not commit raw 
 | `src/services/admin/admin-traffic-service.ts` | `ee8a1ede0b4fedcf23723bb84cfaaaf8502575f1b409f51bb031d3778e833b9b` |
 | `supabase/migrations/20261220163000_admin_editorial_pagination_v2.sql` | `aeeccd45c465fb1df7d34c8f3f15db7647f10c2dd58477d90111cb1d7be3f31e` |
 | `supabase/migrations/20261220180000_traffic_analytics_v1.sql` | `537d0f6921e2b992c996f8df2a5265abbfa9666140e4933b0a9d7114586d02d0` |
+
+
+## 2026-12-21 — Phase 16.09.03 B–D: community, service health and administrative audit TEST acceptance
+
+Entry checkpoint `8f4b4b7a6bc3e96ff1bea86aa0a93cc750077d8b`, branch `feat/recipe-interactions`. This record supersedes the earlier next-step proposal, not historical evidence. Community V1.0, service health V1.0 and administrative audit V1.0 have scoped operator acceptance in DEV/CociHub-TEST (`vvceibaxtpljppibrwyk`), with installed static contracts, lint and TypeScript noEmit PASS. Their cumulative implementation is exactly 15 unstaged paths before this documentation action (one modified admin page and 14 new paths). Three additive SQL files have been applied in TEST, not production. Eight living documents append this dated record; the new commit and push remain a separate explicit action. Do not invent a checkpoint SHA or increase the historical distinct-test counter automatically.
+
+This is scoped TEST acceptance, not full production, security, availability, privacy, load or regression certification. Preserve all earlier release gates and evidence, including P16-PER-01, the original P16-RPC-01 incident/root cause, raw dynamic recipe 404 HTML, true multipage data and genuinely empty catalogue, OAuth/onboarding, authenticated workflows, responsive/accessibility, retention/abuse/privacy/consent, and production bucket/configuration/cutover/backup/worker verification. No build, worker activation, mail, production migration or deployment performed for this closure.
+
+### Operator evidence registered (not independently regenerated)
+21 Dec: B community 30/90 captures, earlier grant and nonadmin SQL screenshots; C HTTP terminal output, Supabase counts/Auth and Storage, Resend domain/delivery/key screenshots, queue/Cron/scheduler output, manual check and expanded light/dark, disabled/re-enabled captures; D diagnosis counts/schema, terminal migration and SQL rejection transcript, 7/30/90 dark and light, complete chronology and console, flag-off/on captures. Raw screenshots are not committed. D final acceptance screenshots supplied 21 Dec include `image(20261221-154138).webp`, `image(20261221-154152).webp`, `image(20261221-154817).webp`, `image(20261221-154831).webp`, `image(20261221-155011).webp`, `image(20261221-155027).webp` (the chat attachments); chronological coverage from overlapping captures. D nonadmin transcript is operator-pasted, not a claimed local log. D failed/ successful psql attempts distinguished; local successful transcript below is checked for expected DDL and matrix markers. All report hashes calculated on the VM from actual retained evidence; this script does not independently replay browser, service, SQL or role tests.
+
+### Retained private report/log evidence (SHA-256)
+
+Root on operator machine: `~/.local/state/cocihub/evidence/`. Retained hashes are calculated from original files; never commit raw logs or secrets.
+
+| Relative path | SHA-256 |
+|---|---|
+| `audit-sql-v10-UZy7gJ.log` | `c232ad3b750fef9a4bd5e6edcfe5ec97a81ccaf96ebd39307c6adff13f15de17` |
+| `audit-sql-v10-VHCU4N.log` | `e52fc2f2445ab2675773c9a5902cce5e43047cd9bd8f7e95f5c7b7a0aecea99b` |
+| `phase16-admin-audit-v10-2gnxmytv/backups/src/app/admin/page.tsx` | `54554c14050d14fae095f4e5e42dd3e1a162376ebb2b1b5219287e931b60b6b7` |
+| `phase16-admin-audit-v10-2gnxmytv/isolated-contracts.log` | `766884651897764ac5bf8280d1e13d6166f74ba47aa20159d59ff2ce2f5d41b0` |
+| `phase16-admin-audit-v10-2gnxmytv/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-audit-v10-2gnxmytv/report.txt` | `6cdb1080837fa3665a6424032350ec4f32e1b6f22b2f33b89fb26b16aab2d997` |
+| `phase16-admin-audit-v10-2gnxmytv/source-manifest.json` | `3f25a14f97b6ad8a0f5b16301dcb919e1d9fc83a000456111362f944672bc260` |
+| `phase16-admin-audit-v10-2gnxmytv/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-checkpoint-v10-z96w7xwe/manifest.json` | `031bb9528368ae4517fdd571f2a5274c666e74557ea38502f85b00c98dcc26bc` |
+| `phase16-admin-checkpoint-v10-z96w7xwe/report.txt` | `8fcfc4041abddf99019da37d182a5e9468d526db2d3a468aa8bdc2e0b82b96a6` |
+| `phase16-admin-community-v10-ay7y53ng/isolated-contracts.log` | `991b7b1813e809a862d90841d66b466b348b8995f6bbba89a98661824ce3cd54` |
+| `phase16-admin-community-v10-ay7y53ng/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-community-v10-ay7y53ng/report.txt` | `fb8e181432bfd479590ae2434f2498689c1a9b5017450b4979f95c21c2ef4a1b` |
+| `phase16-admin-community-v10-ay7y53ng/source-manifest.json` | `f6ae2b86ec82a10b10470e84efa91996da7ff9551527a64805c7313ad1487ab5` |
+| `phase16-admin-community-v10-ay7y53ng/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/http-contracts.json` | `e1622be85dc4bf65e73e51dc8af36c1c2bc90705e69a59ac0e81c96ba0110444` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/report.txt` | `6f4c99ec02944199f859fdbec79bd92f06b5f7abe502cb5111c2ad9a51380b52` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/source-manifest.json` | `7a3504be4184eec3ffdb6acc9932218c94c48651bd459aa8020ce8f88a92e1a2` |
+| `phase16-admin-editorial-b1-v10-md5o3x06/report.txt` | `18c4b62929349abb649c8a67df3079e6fdce8e8d3be5bbfd24c92b0931d56f8a` |
+| `phase16-admin-editorial-b1-v10-md5o3x06/source-manifest.json` | `cf9b0bdbfb6200491b49dffa8c4fd20ba0e2f79558f2bf18c57c1467295f2d5a` |
+| `phase16-admin-editorial-b2-v10-y58__01z/report.txt` | `2fe7e8eacb7a5536a4fec52a55fd3d94ca393bebbc6aeafd3b6de5e2fd87fd14` |
+| `phase16-admin-editorial-b2-v10-y58__01z/source-manifest.json` | `234108032e71b2f99af8b57a1bbe3bbac5dca4f5525c07b5c1cf87be7156c900` |
+| `phase16-admin-service-health-v10-gmt54gjq/backups/src/app/admin/page.tsx` | `992cb60df9d21d943a1d76abf13b826124b33401520b1c4c488b3d14af0d12a4` |
+| `phase16-admin-service-health-v10-gmt54gjq/isolated-contracts.log` | `f5ec2d87d10c67ca15d623566c3ed15f8f7edd92d3b7e37ab3fa4dd4a1bd7d0c` |
+| `phase16-admin-service-health-v10-gmt54gjq/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-service-health-v10-gmt54gjq/report.txt` | `929670b8f569bfb33ede708811993509c2bbbd0c9cf1cab26760e2748826991d` |
+| `phase16-admin-service-health-v10-gmt54gjq/source-manifest.json` | `702ef2eef72c4aebb71d4721653f482b825d14e47f0543f4dade8af7214999e4` |
+| `phase16-admin-service-health-v10-gmt54gjq/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-shell-v10-_eask_ls/report.txt` | `9aba8b9b0e6b51640aa012f426376392a43e33f037fc7ba9b57da4640204396d` |
+| `phase16-admin-shell-v10-_eask_ls/source-manifest.json` | `c3944c3af8b718459b9dbe5ab496cd46040e42c55c0702a71802872ba649cc01` |
+| `phase16-admin-sidebar-contrast-v10-px7g17j3/report.txt` | `9b6a291b54ceec012a1d7cd58ba64f5fdd0143890c7c7b19e5ee99fcbd207a7a` |
+| `phase16-admin-sidebar-contrast-v10-px7g17j3/source-manifest.json` | `88ca6fe8174fd447b804268a2fb64cefc0601fd401bceb11a4c75d5e8bfdc738` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/isolated-contracts.log` | `8d28dc5331796f25f2c8f5cb61a2b3ce807e5351d8ac08fd5c9484e9d222b845` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/report.txt` | `4e887b01b1372a052b8ebbd9f6ff1007d1dbfd2fab29b4af74b626529c7cfb08` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/source-manifest.json` | `aa1e7c0215cc61b03318c54bc528455328d2aab98450a3724216a2b8ce99ae12` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-traffic-v10-1o1yuvoj/report.txt` | `206e3d036a15565c403d9f10ec187ff249c2d9b77064a68153336ed022424792` |
+| `phase16-admin-traffic-v10-1o1yuvoj/source-manifest.json` | `0f7059abbfa0985c0f106a24dbf8069504676c2e4cd995a41c9b2f71ebd3c534` |
+| `phase16-auth-checkpoint-v10-a4si8c2b/report.txt` | `7b854b50a51612c9e5330ffcba4ec8a353a4688b44ca8a88f059003f1a29f005` |
+
+### Exact accepted B–D implementation manifest
+
+| Path | SHA-256 |
+|---|---|
+| `src/app/admin/page.tsx` | `4b40f8ebf4f270daca1333e1a189d2239aa6324a136fb77f9f5906c7da8aeb66` |
+| `src/app/admin/service-health-actions.ts` | `682544da9759d03029ac0f89b0c5c990403bd194ba980bbb7d58baece7474a33` |
+| `src/components/admin/admin-audit-panel.tsx` | `5c77ff64af7ace7a920f4f6e284dbb547366e011309fb5ca44f6b9b33b5c7a58` |
+| `src/components/admin/admin-community-panel.tsx` | `e9240e5cc9fc18aee8bd4c178a9c343b2b25fd9cb6d4578f39cf764df9d8528c` |
+| `src/components/admin/admin-service-health-panel.tsx` | `b2967aed09ad08b6aef47a7b06dbbf12c596fb300f388bca01a65fc342aa3412` |
+| `src/lib/admin/audit-test-gate.ts` | `265fb7ae1dd60c17e2d4f2ae1cc039db41835a7fa8348bfc7f3f9a24723e7349` |
+| `src/lib/admin/community-test-gate.ts` | `49aa05c95d46e6cb725faa3f3e60ef280cc33cbe121e6f792c691ff9d11add5f` |
+| `src/lib/admin/service-health-contract.ts` | `5f5c9356ab2ed6950dc322ef6d398eb9059aed853dbdb02142f2ce2b0b49cd20` |
+| `src/lib/admin/services-test-gate.ts` | `3a8c75d51464bd726e572bd01436fa9d768a008f2d5fe2620149af60f9ef0583` |
+| `src/services/admin/admin-audit-service.ts` | `dca555d982c1bf66d0fb8ba69bc9f60985782e19669e6d36cfdc6e7cf17d64c5` |
+| `src/services/admin/admin-community-service.ts` | `9b75c896013553aba6cbbf0ce3d4417369fa203dfaef57ba31be9503670c4dd1` |
+| `src/services/admin/admin-service-health-service.ts` | `09465caaae8df6ac1d7b3f5ac9b778095b7a817c6fb0db3fdbf7737c6e17990a` |
+| `supabase/migrations/20261221130000_admin_community_v1.sql` | `81abfee5b07e1495083046d7ce92a424224e59d96aac72431887ef5afa179ed6` |
+| `supabase/migrations/20261221143000_admin_service_health_v1.sql` | `1eda6792190f00565cc82b12d6b5b49e0713e04e78488103a3bd267eefd93acc` |
+| `supabase/migrations/20261221160000_admin_audit_v1.sql` | `183fcc729931fa81b7b1c07bb2383b83c1041907f57fcadea285162e865391e8` |

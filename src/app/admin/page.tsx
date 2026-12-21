@@ -1,3 +1,9 @@
+import { AdminAuditPanel } from "@/components/admin/admin-audit-panel";
+import { getAdminAuditData } from "@/services/admin/admin-audit-service";
+import { AdminServiceHealthPanel } from "@/components/admin/admin-service-health-panel";
+import { isAdminServicesTestEnabled } from "@/lib/admin/services-test-gate";
+import { AdminCommunityPanel } from "@/components/admin/admin-community-panel";
+import { getAdminCommunityData } from "@/services/admin/admin-community-service";
 import {AdminTrafficPanel} from "@/components/admin/admin-traffic-panel";
 import {getAdminTrafficData} from "@/services/admin/admin-traffic-service";
 import {parseTrafficDays} from "@/lib/analytics/traffic-contract";
@@ -21,8 +27,9 @@ const anchor = "scroll-mt-24";
 
 export default async function AdminPage({searchParams}:{searchParams:Promise<{trafficDays?:string|string[]}>}) {
   const data = await getAdminDashboardData();
+  const servicesEnabled = await isAdminServicesTestEnabled();
   const days=parseTrafficDays((await searchParams).trafficDays);
-  const traffic=await getAdminTrafficData(days);
+  const [traffic, community, audit] = await Promise.all([getAdminTrafficData(days), getAdminCommunityData(days), getAdminAuditData(days)]);
   const states = [
     { label: "Publicadas", count: data.published, color: "bg-secondary" },
     { label: "Borradores", count: data.drafts, color: "bg-brand" },
@@ -117,31 +124,15 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{tr
               ))}
             </ul>
           )}
+          {audit.status !== "disabled" && <a href="#auditoria" className="mt-4 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-brand hover:underline">Consultar auditoría <ArrowRight size={14} aria-hidden="true" /></a>}
         </section>
 
-        <section id="comunidad" className={`${card} ${anchor} lg:col-span-2 xl:col-span-1`}>
-          <h2 className="font-serif text-xl font-semibold text-foreground">Comunidad</h2>
-          <p className="mt-1 text-xs text-muted-foreground">Perfiles registrados en CociHub</p>
-          <p className="mt-5 text-3xl font-bold tracking-tight text-foreground tabular-nums">{value(data.profiles)}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{data.profiles === null ? "Dato no disponible" : "Recuento de perfiles visible para la sesión administrativa"}</p>
-          <div className="mt-5 space-y-3 border-t border-border pt-4 text-sm text-muted-foreground">
-            <div className="flex justify-between gap-3"><span>Usuarios activos</span><span>Sin medición</span></div>
-            <div className="flex justify-between gap-3"><span>Registros por periodo</span><span>Sin medición</span></div>
-            <div className="flex justify-between gap-3"><span>Interacciones por periodo</span><span>Sin medición</span></div>
-          </div>
-        </section>
+        <AdminCommunityPanel result={community} days={days} profileCount={data.profiles}/>
       </div>
 
-      <section id="servicios" className={`${card} ${anchor}`}>
-        <h2 className="font-serif text-xl font-semibold text-foreground">Estado de los servicios</h2>
-        <p className="mt-1 text-xs text-muted-foreground">Pendiente de integrar una fuente de comprobaciones técnicas.</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {[["Aplicación web", "Disponibilidad y latencia"], ["Supabase", "Auth, datos y almacenamiento"], ["Resend", "Entrega y errores"], ["Workers internos", "Colas y ejecución"]].map(([name, description]) => (
-            <div key={name} className="rounded-xl border border-border bg-page-muted p-3"><p className="text-sm font-semibold text-foreground">{name}</p><p className="mt-1 text-xs text-muted-foreground">{description}</p><p className="mt-2 text-xs font-medium text-muted-foreground">Sin monitorización</p></div>
-          ))}
-        </div>
-      </section>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">Los recuentos se consultan al abrir el panel con la sesión administrativa; no hay sondeo periódico. Una raya indica dato no disponible, no cero. La analítica TEST cuenta observaciones recibidas; la monitorización técnica se integrará por separado.</p>
+      <AdminAuditPanel result={audit} days={days}/>
+      <AdminServiceHealthPanel enabled={servicesEnabled}/>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Los recuentos se consultan al abrir el panel con la sesión administrativa; no hay sondeo periódico. Una raya indica dato no disponible, no cero. La analítica TEST cuenta observaciones recibidas; las comprobaciones técnicas son puntuales y bajo demanda.</p>
     </main>
   );
 }

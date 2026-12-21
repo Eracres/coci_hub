@@ -1,3 +1,6 @@
+import { isAdminEditorialB2Enabled } from "@/lib/admin/editorial-b2-gate";
+import { AdminCommentsEditorial } from "@/components/admin/comments/admin-comments-editorial";
+import type { EditorialSearchParams } from "@/lib/admin/editorial-query";
 import {
   MessageCircle,
   ShieldCheck,
@@ -12,7 +15,8 @@ import {
 } from "@/services/recipes/admin-recipe-comment-service";
 
 
-export default async function AdminCommentsPage() {
+export default async function AdminCommentsPage({searchParams}:{searchParams:Promise<EditorialSearchParams>}) {
+  if (await isAdminEditorialB2Enabled()) return <AdminCommentsEditorial params={await searchParams}/>;
   const comments =
     await getAdminRecipeComments();
 

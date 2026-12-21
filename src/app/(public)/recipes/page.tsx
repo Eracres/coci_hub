@@ -1,3 +1,4 @@
+import { TrafficPageView } from "@/components/analytics/traffic-page-view";
 import type { Metadata } from "next";
 
 import Link from "next/link";
@@ -284,6 +285,7 @@ export default async function RecipesPage({
 
   return (
     <main className="min-h-screen py-12 md:py-16">
+      <TrafficPageView kind="recipe_index" />
       <Container>
         <header className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">

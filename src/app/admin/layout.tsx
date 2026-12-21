@@ -1,6 +1,7 @@
 import type {
   Metadata,
 } from "next";
+import { AdminShell } from "@/components/admin/admin-shell";
 
 import {
   redirect,
@@ -102,8 +103,6 @@ export default async function AdminLayout({
 
 
   return (
-    <>
-      {children}
-    </>
+    <AdminShell>{children}</AdminShell>
   );
 }

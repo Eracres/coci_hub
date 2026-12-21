@@ -1,3 +1,5 @@
+import { isAdminEditorialB2Enabled } from "@/lib/admin/editorial-b2-gate";
+import { AdminIngredientsEditorial } from "@/components/admin/ingredients/admin-ingredients-editorial";
 import {
   CircleAlert,
   Pencil,
@@ -84,9 +86,9 @@ function formatReviewDate(value: string) {
 export default async function AdminIngredientsPage({
   searchParams,
 }: AdminIngredientsPageProps) {
-  const request = parseCatalogSearchParams(
-    await searchParams,
-  );
+  const params = await searchParams;
+  if (await isAdminEditorialB2Enabled()) return <AdminIngredientsEditorial params={params}/>;
+  const request = parseCatalogSearchParams(params);
 
   const { query, status, editId } = request;
 

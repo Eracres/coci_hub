@@ -129,3 +129,27 @@ export async function deleteCategoryAction(
     );
   }
 }
+// Editorial UI: recheck the association count immediately before calling
+// the existing deletion RPC. This is not a transactional database constraint.
+export async function deleteEmptyCategoryAction(categoryId: string): Promise<CategoryActionResult> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(categoryId)) {
+    return { success: false, message: "Categoría no válida." };
+  }
+  const { createClient } = await import("@/lib/supabase/server");
+  const supabase = await createClient();
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub;
+  if (claimsError || !userId) return { success: false, message: "No autorizado." };
+  const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", userId).single();
+  if (profileError || profile?.role !== "admin") return { success: false, message: "No autorizado." };
+  const { count, error } = await supabase.from("recipe_categories").select("recipe_id", { count: "exact", head: true }).eq("category_id", categoryId);
+  if (error || count !== 0) return { success: false, message: "No se puede eliminar: hay recetas vinculadas o no se ha podido comprobar el catálogo." };
+  try {
+    await deleteCategory(categoryId);
+    revalidatePath("/admin/categories");
+    revalidatePath("/admin/recipes");
+    return { success: true, message: "Categoría eliminada." };
+  } catch {
+    return { success: false, message: "No se pudo eliminar la categoría." };
+  }
+}

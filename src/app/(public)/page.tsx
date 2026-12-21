@@ -1,3 +1,4 @@
+import { TrafficPageView } from "@/components/analytics/traffic-page-view";
 import Link from "next/link";
 import Image from "next/image";
 import { HomeCuisineCarousel } from "@/components/layout/home-cuisine-carousel";
@@ -83,6 +84,7 @@ export default async function HomePage() {
 
   return (
     <main className="overflow-hidden">
+      <TrafficPageView kind="home" />
 
       {/* ===================================================
           HERO

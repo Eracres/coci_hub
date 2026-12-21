@@ -1,3 +1,4 @@
+import { TrafficPageView } from "@/components/analytics/traffic-page-view";
 import type {
   Metadata,
 } from "next";
@@ -319,6 +320,7 @@ export default async function RecipePage({
 
   return (
     <main className="cocihub-recipe-detail pb-14 md:pb-16">
+      <TrafficPageView kind="recipe" contentId={recipe.id} />
       {/* ===================================================
           HERO
       =================================================== */}

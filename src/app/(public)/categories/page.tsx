@@ -1,3 +1,4 @@
+import { TrafficPageView } from "@/components/analytics/traffic-page-view";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -76,6 +77,7 @@ export default async function CategoriesPage() {
   const cuisineCount = sections.find(section => section.id === "origen")?.groups.reduce((sum, group) => sum + group.cards.length, 0) ?? 0;
   return (
     <main>
+      <TrafficPageView kind="category_index" />
       <Container className="ch-category-index py-10 md:py-14">
         <header className="ch-index-hero">
           <div className="min-w-0">

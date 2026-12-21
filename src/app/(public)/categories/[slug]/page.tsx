@@ -1,3 +1,4 @@
+import { TrafficPageView } from "@/components/analytics/traffic-page-view";
 /* eslint-disable @next/next/no-img-element */
 
 import type {
@@ -570,6 +571,7 @@ export default async function CategoryPage({
 
   return (
     <main>
+      <TrafficPageView kind="category" contentId={result.category.id} />
       {/* ===================================================
           HERO
       =================================================== */}

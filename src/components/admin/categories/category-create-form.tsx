@@ -93,14 +93,14 @@ export function CategoryCreateForm() {
     <form
       ref={formRef}
       action={handleSubmit}
-      className="space-y-6 rounded-xl border p-6"
+      className="space-y-5"
     >
       <div>
-        <h2 className="text-xl font-semibold">
+        <h2 className="sr-only">
           Nueva categoría
         </h2>
 
-        <p className="mt-1 text-sm">
+        <p className="text-sm text-muted-foreground">
           Crea una categoría que después podrá asignarse a las recetas.
         </p>
       </div>
@@ -108,7 +108,7 @@ export function CategoryCreateForm() {
       <div>
         <label
           htmlFor="name"
-          className="mb-2 block font-medium"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Nombre
         </label>
@@ -119,14 +119,14 @@ export function CategoryCreateForm() {
           type="text"
           maxLength={80}
           required
-          className="w-full rounded-lg border px-4 py-3"
+          className="w-full rounded-xl border border-border bg-page px-4 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           placeholder="Ej. Arroces"
         />
 
         {nameError && (
           <p
             role="alert"
-            className="mt-2 text-sm"
+            className="mt-2 text-sm text-error"
           >
             {nameError}
           </p>
@@ -136,7 +136,7 @@ export function CategoryCreateForm() {
       <div>
         <label
           htmlFor="description"
-          className="mb-2 block font-medium"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Descripción
         </label>
@@ -146,27 +146,27 @@ export function CategoryCreateForm() {
           name="description"
           rows={3}
           maxLength={500}
-          className="w-full rounded-lg border px-4 py-3"
+          className="w-full rounded-xl border border-border bg-page px-4 py-3 text-sm text-foreground focus:border-brand focus:outline-none"
           placeholder="Descripción opcional de la categoría."
         />
 
         {descriptionError && (
           <p
             role="alert"
-            className="mt-2 text-sm"
+            className="mt-2 text-sm text-error"
           >
             {descriptionError}
           </p>
         )}
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={
             isSubmitting
           }
-          className="rounded-lg bg-black px-5 py-3 text-white disabled:opacity-50"
+          className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-inverse hover:bg-brand-hover disabled:opacity-50"
         >
           {isSubmitting
             ? "Creando..."
@@ -176,7 +176,7 @@ export function CategoryCreateForm() {
         {message && (
           <p
             role="status"
-            className="text-sm"
+            className="text-sm text-muted-foreground"
           >
             {message}
           </p>

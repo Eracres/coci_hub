@@ -728,3 +728,95 @@ Root on operator machine: `~/.local/state/cocihub/evidence/`. Retained hashes ar
 | `supabase/migrations/20261221130000_admin_community_v1.sql` | `81abfee5b07e1495083046d7ce92a424224e59d96aac72431887ef5afa179ed6` |
 | `supabase/migrations/20261221143000_admin_service_health_v1.sql` | `1eda6792190f00565cc82b12d6b5b49e0713e04e78488103a3bd267eefd93acc` |
 | `supabase/migrations/20261221160000_admin_audit_v1.sql` | `183fcc729931fa81b7b1c07bb2383b83c1041907f57fcadea285162e865391e8` |
+
+
+## 2026-12-21 — Phase 16.10: informational and legal design V1.0 acceptance
+
+Entry checkpoint `7d2fc54c50db985f895f96cb984e20c0fcb38875` on `feat/recipe-interactions`. Scoped visual/functional DEV/TEST acceptance of the approved CH-MET-001 proposal/demo and local implementation. Operator supplied the successful 16.10 apply report (UTC 2026-12-21T20:26:14.787951+00:00) and subsequently confirmed “Todo está correcto :D” in chat following the local acceptance checklist. This is general operator acceptance; no individually itemized browser results or post-change screenshots/console were supplied with that confirmation. It is not independent certification. The exact eight implementation paths and original checkpoint are verified by the closure script. This dated append supersedes the previous next-step proposal, not historical evidence. Separate explicit commit/push remains required. Do not invent a checkpoint SHA or increase the historical distinct-test counter automatically.
+
+This closes the design scope only, not the substantive legal review or production approval. All existing release gates remain open, including P16-PER-01, original P16-RPC-01 incident/root cause, raw dynamic recipe 404 HTML, true multipage data and genuinely empty catalogue, OAuth/onboarding/authenticated workflows, full responsive/accessibility, retention/abuse/privacy/consent, performance, production bucket/configuration/cutover/backup/worker verification and three failed outbox items (ten pending in the prior snapshot). No retries, worker activation or production authorization.
+
+### Evidence register
+Original 16.09.03 B–D checkpoint report and exact manifest, including all named private evidence references, retained. 16.10 apply report: `phase16-informational-legal-v10-haekpm9y/report.txt`, source manifest, the exact proposed bytes and original source backups, local contract package and its three test logs. Approved visual demo: original standalone V1.0 HTML; operator screenshots supplied before redesign and general acceptance in chat after local validation. Do not mistake earlier screenshots for post-change verification. Record the chat confirmation as an operator statement, not as a fabricated per-case test log or screenshot. SHA-256 below calculated on the operator VM from actual retained files. No raw logs, personal data or secrets committed.
+
+### Retained private report/log evidence (SHA-256)
+
+Root on operator machine: `~/.local/state/cocihub/evidence/`. Retained hashes are calculated from original files; never commit raw logs or secrets.
+
+| Relative path | SHA-256 |
+|---|---|
+| `audit-sql-v10-UZy7gJ.log` | `c232ad3b750fef9a4bd5e6edcfe5ec97a81ccaf96ebd39307c6adff13f15de17` |
+| `audit-sql-v10-VHCU4N.log` | `e52fc2f2445ab2675773c9a5902cce5e43047cd9bd8f7e95f5c7b7a0aecea99b` |
+| `phase16-admin-audit-v10-2gnxmytv/backups/src/app/admin/page.tsx` | `54554c14050d14fae095f4e5e42dd3e1a162376ebb2b1b5219287e931b60b6b7` |
+| `phase16-admin-audit-v10-2gnxmytv/isolated-contracts.log` | `766884651897764ac5bf8280d1e13d6166f74ba47aa20159d59ff2ce2f5d41b0` |
+| `phase16-admin-audit-v10-2gnxmytv/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-audit-v10-2gnxmytv/report.txt` | `6cdb1080837fa3665a6424032350ec4f32e1b6f22b2f33b89fb26b16aab2d997` |
+| `phase16-admin-audit-v10-2gnxmytv/source-manifest.json` | `3f25a14f97b6ad8a0f5b16301dcb919e1d9fc83a000456111362f944672bc260` |
+| `phase16-admin-audit-v10-2gnxmytv/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-checkpoint-v10-z96w7xwe/manifest.json` | `031bb9528368ae4517fdd571f2a5274c666e74557ea38502f85b00c98dcc26bc` |
+| `phase16-admin-checkpoint-v10-z96w7xwe/report.txt` | `8fcfc4041abddf99019da37d182a5e9468d526db2d3a468aa8bdc2e0b82b96a6` |
+| `phase16-admin-community-v10-ay7y53ng/isolated-contracts.log` | `991b7b1813e809a862d90841d66b466b348b8995f6bbba89a98661824ce3cd54` |
+| `phase16-admin-community-v10-ay7y53ng/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-community-v10-ay7y53ng/report.txt` | `fb8e181432bfd479590ae2434f2498689c1a9b5017450b4979f95c21c2ef4a1b` |
+| `phase16-admin-community-v10-ay7y53ng/source-manifest.json` | `f6ae2b86ec82a10b10470e84efa91996da7ff9551527a64805c7313ad1487ab5` |
+| `phase16-admin-community-v10-ay7y53ng/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/http-contracts.json` | `e1622be85dc4bf65e73e51dc8af36c1c2bc90705e69a59ac0e81c96ba0110444` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/report.txt` | `6f4c99ec02944199f859fdbec79bd92f06b5f7abe502cb5111c2ad9a51380b52` |
+| `phase16-admin-diagnostic-v10-eifxcyj9/source-manifest.json` | `7a3504be4184eec3ffdb6acc9932218c94c48651bd459aa8020ce8f88a92e1a2` |
+| `phase16-admin-editorial-b1-v10-md5o3x06/report.txt` | `18c4b62929349abb649c8a67df3079e6fdce8e8d3be5bbfd24c92b0931d56f8a` |
+| `phase16-admin-editorial-b1-v10-md5o3x06/source-manifest.json` | `cf9b0bdbfb6200491b49dffa8c4fd20ba0e2f79558f2bf18c57c1467295f2d5a` |
+| `phase16-admin-editorial-b2-v10-y58__01z/report.txt` | `2fe7e8eacb7a5536a4fec52a55fd3d94ca393bebbc6aeafd3b6de5e2fd87fd14` |
+| `phase16-admin-editorial-b2-v10-y58__01z/source-manifest.json` | `234108032e71b2f99af8b57a1bbe3bbac5dca4f5525c07b5c1cf87be7156c900` |
+| `phase16-admin-service-health-v10-gmt54gjq/backups/src/app/admin/page.tsx` | `992cb60df9d21d943a1d76abf13b826124b33401520b1c4c488b3d14af0d12a4` |
+| `phase16-admin-service-health-v10-gmt54gjq/isolated-contracts.log` | `f5ec2d87d10c67ca15d623566c3ed15f8f7edd92d3b7e37ab3fa4dd4a1bd7d0c` |
+| `phase16-admin-service-health-v10-gmt54gjq/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-service-health-v10-gmt54gjq/report.txt` | `929670b8f569bfb33ede708811993509c2bbbd0c9cf1cab26760e2748826991d` |
+| `phase16-admin-service-health-v10-gmt54gjq/source-manifest.json` | `702ef2eef72c4aebb71d4721653f482b825d14e47f0543f4dade8af7214999e4` |
+| `phase16-admin-service-health-v10-gmt54gjq/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-shell-v10-_eask_ls/report.txt` | `9aba8b9b0e6b51640aa012f426376392a43e33f037fc7ba9b57da4640204396d` |
+| `phase16-admin-shell-v10-_eask_ls/source-manifest.json` | `c3944c3af8b718459b9dbe5ab496cd46040e42c55c0702a71802872ba649cc01` |
+| `phase16-admin-sidebar-contrast-v10-px7g17j3/report.txt` | `9b6a291b54ceec012a1d7cd58ba64f5fdd0143890c7c7b19e5ee99fcbd207a7a` |
+| `phase16-admin-sidebar-contrast-v10-px7g17j3/source-manifest.json` | `88ca6fe8174fd447b804268a2fb64cefc0601fd401bceb11a4c75d5e8bfdc738` |
+| `phase16-admin-telemetry-checkpoint-v10-s4x0qzxs/manifest.json` | `a3b0c586fbfdd20bc2b7bf8b4bd9e673448d4d7c71a2faca2b33d190469da524` |
+| `phase16-admin-telemetry-checkpoint-v10-s4x0qzxs/report.txt` | `6aa4d9518bae52c217e01638e7653bb54f8da34ff6faeed71530f7939d641f24` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/isolated-contracts.log` | `8d28dc5331796f25f2c8f5cb61a2b3ce807e5351d8ac08fd5c9484e9d222b845` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/report.txt` | `4e887b01b1372a052b8ebbd9f6ff1007d1dbfd2fab29b4af74b626529c7cfb08` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/source-manifest.json` | `aa1e7c0215cc61b03318c54bc528455328d2aab98450a3724216a2b8ce99ae12` |
+| `phase16-admin-traffic-hydration-v11-krrx31pj/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `phase16-admin-traffic-v10-1o1yuvoj/report.txt` | `206e3d036a15565c403d9f10ec187ff249c2d9b77064a68153336ed022424792` |
+| `phase16-admin-traffic-v10-1o1yuvoj/source-manifest.json` | `0f7059abbfa0985c0f106a24dbf8069504676c2e4cd995a41c9b2f71ebd3c534` |
+| `phase16-auth-checkpoint-v10-a4si8c2b/report.txt` | `7b854b50a51612c9e5330ffcba4ec8a353a4688b44ca8a88f059003f1a29f005` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/app/(public)/about/page.tsx` | `c0795c51ada1824c2ff4fad95a7378042b17cb48b217ed171a5e438290ff3c43` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/app/(public)/cookies/page.tsx` | `d7c6a706a7f202dcb230f3f455a58a0be761620795d20c24889b4a4b920abe1a` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/app/(public)/legal-notice/page.tsx` | `8de86e132e80869b06f9d1732f8787f3378befff6424cf156fc52a031c206a85` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/app/(public)/privacy/page.tsx` | `9436db08a818636080a23bda623965e4c9c05b3181db9c5d6995bda412afa0cc` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/components/layout/container.tsx` | `583190d31c4475923ed04bf0399ff23218619daee5e2ba1ba076c9ecf5da0a0a` |
+| `phase16-informational-legal-v10-haekpm9y/backups/src/components/legal/legal-page-layout.tsx` | `723b619f7905d016dba19c67eb5aa1c23f4fbf679e0849114d0408d1beb2ad97` |
+| `phase16-informational-legal-v10-haekpm9y/contracts.cjs` | `daa0d321ba264f710b0fd5811a5b6c1f411115cbad3a67a14f706e19252315f7` |
+| `phase16-informational-legal-v10-haekpm9y/isolated-contracts.log` | `d720f5722e3ffce989ce406c566a0691f11831c86d9a5575c9dba5756a37ef4b` |
+| `phase16-informational-legal-v10-haekpm9y/lint.log` | `d23a096c1a88ee84c1607ba8e9295f39def7a4b378264ae460e9ffc8d1e694c7` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/app/(public)/about/about-cta.module.css` | `c9c2f3468c4d3b82ea7d600f74f5510a41625f31ad727033184671ede85a25b1` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/app/(public)/about/page.tsx` | `f62a663bb7399a3b85df63b02356318505aab8933d1e642fce5f1c6cf16571d9` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/app/(public)/cookies/page.tsx` | `6d5642cbd2b614387a4996616a3237fdee9895a5eb3cc78cd5e6034f9723877c` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/app/(public)/legal-notice/page.tsx` | `bdc1e092ce9c1c5bcd7b80fb354ad387c4e873a6414e50e5a250ad5c761172bd` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/app/(public)/privacy/page.tsx` | `f839bf66ac019bd2d6b2d02561548a5819f6792562ebb84e0498dcb147b6da56` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/components/legal/legal-page-layout.module.css` | `f5aae04b3302b025ea7a5163af91ec971140052ceec6f401af59942853097f72` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/components/legal/legal-page-layout.tsx` | `f3c9a624744759200ce0544b66e9ab7cc5976835621c24f852d0a952362d5e13` |
+| `phase16-informational-legal-v10-haekpm9y/proposals/src/components/legal/legal-section-index.tsx` | `8ee4ba8eb97b422ceb5610f38a72c5a736f2627b695dccaedf4586dd0f2eb6a7` |
+| `phase16-informational-legal-v10-haekpm9y/report.txt` | `65c22111914a2bfef8a765e33cb5cce508e88c3a45705b08e24caf4b23929da6` |
+| `phase16-informational-legal-v10-haekpm9y/source-manifest.json` | `d9cfc15e2285817c82bc3553da86a3cb46305a2c707f1bc19cad4486dd649f94` |
+| `phase16-informational-legal-v10-haekpm9y/typecheck.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### Exact accepted 16.10 implementation manifest
+
+| Path | SHA-256 |
+|---|---|
+| `src/app/(public)/about/about-cta.module.css` | `c9c2f3468c4d3b82ea7d600f74f5510a41625f31ad727033184671ede85a25b1` |
+| `src/app/(public)/about/page.tsx` | `f62a663bb7399a3b85df63b02356318505aab8933d1e642fce5f1c6cf16571d9` |
+| `src/app/(public)/cookies/page.tsx` | `6d5642cbd2b614387a4996616a3237fdee9895a5eb3cc78cd5e6034f9723877c` |
+| `src/app/(public)/legal-notice/page.tsx` | `bdc1e092ce9c1c5bcd7b80fb354ad387c4e873a6414e50e5a250ad5c761172bd` |
+| `src/app/(public)/privacy/page.tsx` | `f839bf66ac019bd2d6b2d02561548a5819f6792562ebb84e0498dcb147b6da56` |
+| `src/components/legal/legal-page-layout.module.css` | `f5aae04b3302b025ea7a5163af91ec971140052ceec6f401af59942853097f72` |
+| `src/components/legal/legal-page-layout.tsx` | `f3c9a624744759200ce0544b66e9ab7cc5976835621c24f852d0a952362d5e13` |
+| `src/components/legal/legal-section-index.tsx` | `8ee4ba8eb97b422ceb5610f38a72c5a736f2627b695dccaedf4586dd0f2eb6a7` |

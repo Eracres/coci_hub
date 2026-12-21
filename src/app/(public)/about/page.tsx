@@ -3,6 +3,7 @@ import type {
 } from "next";
 
 import Link from "next/link";
+import styles from "./about-cta.module.css";
 
 import {
   ArrowRight,
@@ -444,20 +445,10 @@ export default function AboutPage() {
 
       <section className="pb-16 md:pb-20">
         <Container>
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-secondary-hover px-6 py-12 text-center text-inverse shadow-lg md:px-12 md:py-14">
-            <div
-              className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/10 blur-3xl"
-              aria-hidden="true"
-            />
-
-            <div
-              className="pointer-events-none absolute -bottom-20 -left-16 size-64 rounded-full bg-accent/20 blur-3xl"
-              aria-hidden="true"
-            />
-
+          <div className={`mx-auto max-w-6xl ${styles.cta}`}>
 
             <div className="relative">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+              <p className={styles.eyebrow}>
                 La cocina está lista
               </p>
 
@@ -468,7 +459,7 @@ export default function AboutPage() {
               </h2>
 
 
-              <p className="mx-auto mt-4 max-w-xl leading-7 text-white/80">
+              <p className={styles.description}>
                 Explora el recetario
                 de CociHub o navega
                 entre sus categorías
@@ -477,10 +468,10 @@ export default function AboutPage() {
               </p>
 
 
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <div className={styles.actions}>
                 <Link
                   href="/recipes"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-inverse shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-md"
+                  className={styles.primary}
                 >
                   Explorar recetas
 
@@ -493,7 +484,7 @@ export default function AboutPage() {
 
                 <Link
                   href="/categories"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 bg-white/5 px-6 font-semibold text-inverse transition duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+                  className={styles.secondary}
                 >
                   Ver categorías
                 </Link>

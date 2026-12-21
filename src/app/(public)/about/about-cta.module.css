@@ -1,0 +1,80 @@
+/* Approved 16.10 informational CTA — local palette only. */
+.cta {
+  --cta-a: #f5dfd4;
+  --cta-b: #f4e9dc;
+  --cta-title: #38251f;
+  --cta-body: #68473c;
+  --cta-tag: #913b25;
+  --cta-line: #916b59;
+  --cta-primary: #a63f25;
+  --cta-primary-hover: #84331e;
+  --cta-primary-text: #ffffff;
+  --cta-secondary-hover: #ecd0c3;
+  padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--cta-line);
+  border-radius: 1.5rem;
+  background: linear-gradient(112deg, var(--cta-a), var(--cta-b));
+  color: var(--cta-title);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+:global(html[data-theme="dark"]) .cta {
+  --cta-a: #472b22;
+  --cta-b: #342821;
+  --cta-title: #fff4ea;
+  --cta-body: #e4cfc2;
+  --cta-tag: #ffb598;
+  --cta-line: #bd8974;
+  --cta-primary: #f08b6c;
+  --cta-primary-hover: #ffae94;
+  --cta-primary-text: #1c1917;
+  --cta-secondary-hover: #593b2f;
+}
+.eyebrow {
+  color: var(--cta-tag);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.description {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  color: var(--cta-body);
+  line-height: 1.8;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1.875rem;
+}
+.primary, .secondary {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .625rem 1.375rem;
+  border: 1px solid transparent;
+  border-radius: .8125rem;
+  text-align: center;
+  font-weight: 600;
+  transition: background-color var(--duration-normal);
+}
+.primary { background: var(--cta-primary); color: var(--cta-primary-text); }
+.primary:hover { background: var(--cta-primary-hover); }
+.secondary { border-color: var(--cta-line); color: var(--cta-title); }
+.secondary:hover { background: var(--cta-secondary-hover); }
+.primary:focus-visible, .secondary:focus-visible {
+  outline: 3px solid var(--cta-title);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .primary, .secondary { width: 100%; }
+}
+@media (forced-colors: active) {
+  .primary, .secondary { border-color: ButtonText; }
+}

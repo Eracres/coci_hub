@@ -1,101 +1,83 @@
-import type {
-  ReactNode,
-} from "react";
-
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/layout/container";
+import { LegalSectionIndex } from "./legal-section-index";
+import styles from "./legal-page-layout.module.css";
 
-import {
-  ArrowLeft,
-  Scale,
-} from "lucide-react";
+const documents = [
+  { key: "legal-notice", href: "/legal-notice", label: "Aviso legal" },
+  { key: "privacy", href: "/privacy", label: "Política de privacidad" },
+  { key: "cookies", href: "/cookies", label: "Política de cookies" },
+] as const;
 
-import {
-  Container,
-} from "@/components/layout/container";
+type LegalDocument = (typeof documents)[number]["key"];
 
+type LegalPageLayoutProps = Readonly<{
+  document: LegalDocument;
+  title: string;
+  description: string;
+  sections: readonly Readonly<{ id: string; title: string; content: ReactNode }>[];
+}>;
 
-type LegalPageLayoutProps = {
-  eyebrow:
-    string;
-
-  title:
-    string;
-
-  description:
-    string;
-
-  children:
-    ReactNode;
-};
-
-
-export function LegalPageLayout({
-  eyebrow,
-  title,
-  description,
-  children,
-}: LegalPageLayoutProps) {
+export function LegalPageLayout({ document, title, description, sections }: LegalPageLayoutProps) {
   return (
-    <main>
-      <section className="relative overflow-hidden border-b border-border bg-page-muted/50">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand/10 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div
-          className="pointer-events-none absolute -bottom-28 -left-24 size-72 rounded-full bg-secondary/20 blur-3xl"
-          aria-hidden="true"
-        />
-
-
-        <Container className="relative py-14 md:py-20">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-brand transition hover:bg-brand/10 hover:text-brand-hover"
-          >
-            <ArrowLeft
-              className="size-4"
-              aria-hidden="true"
-            />
-
-            Volver al inicio
-          </Link>
-
-
-          <div className="mt-7 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-4 py-2 text-sm font-semibold text-brand">
-              <Scale
-                className="size-4"
-                aria-hidden="true"
-              />
-
-              {eyebrow}
-            </div>
-
-
-            <h1 className="mt-6 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              {title}
-            </h1>
-
-
-            <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-              {description}
-            </p>
-          </div>
-        </Container>
-      </section>
-
-
-      <section className="py-12 md:py-16">
+    <main className={styles.layout} id="legal-document-top">
+      <div className={styles.intro}>
         <Container>
-          <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-surface p-6 shadow-sm md:p-10">
-            <div className="space-y-10 text-foreground">
-              {children}
-            </div>
+          <div className={styles.crumb}>
+            <Link href="/">Inicio</Link>
+            <span aria-hidden="true">/</span>
+            <span>Información legal</span>
           </div>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.description}>{description}</p>
+          <nav className={styles.tabs} aria-label="Documentos legales">
+            {documents.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={item.key === document ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </Container>
-      </section>
+      </div>
+      <Container className={styles.grid}>
+        <LegalSectionIndex
+          title={title}
+          sections={sections.map(({ id, title }) => ({ id, title }))}
+        />
+        <article className={styles.document} aria-label={title}>
+          <div className={styles.draft} role="note">
+            <strong>Borrador · pendiente de revisión</strong>
+            <p>Texto actual de CociHub, aún no validado para publicación. La revisión de datos y funcionalidades se realizará antes del lanzamiento.</p>
+          </div>
+          {sections.map((section) => (
+            <section
+              className={styles.section}
+              id={section.id}
+              key={section.id}
+              tabIndex={-1}
+            >
+              <h2>{section.title}</h2>
+              {section.content}
+            </section>
+          ))}
+          <div className={styles.bottom}>
+            <a className={styles.topLink} href="#legal-document-top">↑ Volver arriba</a>
+            <nav aria-label="Otros documentos legales">
+              {documents.filter((item) => item.key !== document).map((item) => (
+                <Link key={item.key} href={item.href}>
+                  {item.label}<ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </article>
+      </Container>
     </main>
   );
 }

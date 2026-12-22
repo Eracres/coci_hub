@@ -940,3 +940,67 @@ Root on operator machine: `~/.local/state/cocihub/evidence/`. Retained hashes ar
 | `src/components/admin/admin-shell.tsx` | `fe02968ffcc538cbe415d57bc40e65ca7b9ca17f9f2e90de7e8ce8dd6de2056b` |
 | `src/components/layout/public-header.tsx` | `a7f9148b08b86e0bc7a9a3242ed594310098a0465350a0f9d156fd4b5118ceb7` |
 | `tests/accessibility-foundations.test.mjs` | `ce3e53caf82b46e9783800d04ad129ec2dc1082086e3699fb36a06d8872d1a7b` |
+
+
+## 2026-12-22 — Phase 16.12.05: scoped regression and design consolidation
+
+Technical checkpoint `ebe04667a0bfa577f562ff461e5a43a0e630ec0d` on `feat/recipe-interactions`; parent `41810664855ec10e73925eab8332f809a0314785`. This dated append supersedes earlier current-status and next-step instructions, not the historical evidence. Phase 16 design/DEV-TEST scope is accepted with qualifications. **12/12 main design blocks (100% of Phase 16 scope only) after this eight-document append is reviewed, committed and independently matched local/tracking/remote on GitHub.** Do not presume the future documentary commit SHA. No release, production deployment, full security/accessibility/legal certification or percentage of the overall project is implied.
+
+### Regression and evidence summary
+- 16.12.01 first run: initial Node STOP 348/350 on 30 indexed JS files, NEXT-A11 and SEARCH-A12; nine SQL tests inventoried, not executed. Exact two test-only repairs reproduce baseline 22/24 and corrected 24/24 targeted, then 350/350 full Node, ESLint and TypeScript noEmit PASS. Test-only checkpoint `41810664855ec10e73925eab8332f809a0314785`; no application code changed by the repair.
+- 16.12.02: compiled Next 16.5.1 / Node 24 in production mode against local CociHub-TEST, opt-ins and workers off. Two anonymous read RPCs HTTP 200 (42 categories, Home total 2, featured 1/latest 1); build exit 0, static 37/37, elapsed 69.09 s, zero known RPC/prerender markers. This does not close historical P16-RPC-01.
+- 16.12.03: original script STOP preserved (root canonical string mismatch despite 99/99 status expectations). Supplemental review confirmed same-origin root equivalence; /about inherits root canonical and four dynamic raw-HTML 404 profiles remained qualified. No application SEO change.
+- 16.12.04 original compiled browser session: local loopback lifecycle and artifact checks PASS, zero known markers. Operator separately reported NAV-01–05, UI-01–04, USR-01–05 and ADM-01/02 PASS, later ADM-04 PASS, ADM-03 pending B2 editor appearance (17/18 across operator confirmations, not an independent automated browser suite).
+- R1: DEV-only B2 gate explained legacy Ingredients/Comments in compiled mode. Isolated DEV TEST session PASS, operator confirmed editorial HTML V1.1 appearance and requested no cosmetic changes. No individually itemized 15-case DEV checklist submitted; do not infer 15/15.
+- R2: exactly `src/lib/admin/editorial-b2-gate.ts` (blob `4191c5ff342c039cc834d93e2e1b5a66192571ea`) and new `tests/admin-editorial-b2-gate.test.mjs` (blob `ada6eef2e98554885e41272c3621988bd9876587`); 37 isolated gate mock cases and 387/387 full Node cases across 31 indexed JS files, ESLint and noEmit PASS. Exact commit above. B2 component styling, admin layout/service/actions, auth origin, SQL, lockfile and protected files unchanged.
+- R3: fresh optimized TEST build at the technical checkpoint, compiled B2 opt-in OFF at build; two anonymous read probes HTTP 200 with same observed totals, exit 0, 37/37, 28.38 s, zero known markers. Four old product files preserved byte-for-byte, not a complete old build backup. Two elapsed values are not performance certification.
+- R4: new build, runtime-only B2 opt-in ON, owned IPv4 loopback listener verified, other DEV flags/traffic/workers/mail disabled. 99/99 expected HTTP statuses (70 x 200, 15 x 307, 7 x 400, 7 x 404), zero failed checks, five known qualifications. 42 category links, 13 populated sitemap categories, 29 absent from sitemap, two published sitemap recipes. Sample genuinely empty category and filtered-empty catalogue observed. 43 public assets and 2 compiled assets byte equality. Root canonical normalized PASS; /about canonical and four raw dynamic 404 profiles still OPEN. All dynamic status codes 404, noindex checked separately; raw H1/recovery anchor/early theme element absent for recipe and category under browser and crawler UAs. No equivalence to rendered browser UI. Server stopped, Git, environment and accepted artifacts unchanged; zero category/home/all RPC/search/B2 error markers; manual session 938 s.
+- Operator separately reported FIN-01–09 all PASS, “Todo funciona perfectamente :D”. This confirms the requested normal-user/admin read/navigation, role rejection, Ingredients/Comments editorial views, themes, mobile menu/console and logout in compiled local TEST. The outstanding ADM-03 B2 issue is accepted in this scope. No automated authenticated browser trace, business write/moderation/save, RLS or positive protected-storage delivery certification. Reader configuration availability is not proof of actual positive image access.
+
+Historical registry stays **911/911 accredited, no automatic new credits**. 387 is the current Node regression execution count (350 historical cases + 37 gate tests); repeated HTTP, manual and build checks are observations, not distinct accredited criteria.
+
+### Release conditions retained
+- P16-PER-01 profile automatic background M09 OPEN/DEFERRED; original P16-RPC-01 authenticated/build incident/root cause OPEN (separate from demonstrated earlier local TEST key mismatch/401 recovery). Absence of markers in bounded tests does not establish cause.
+- Route-specific /about canonical OPEN and four raw dynamic 404 HTML profiles OPEN. Root canonical equivalence confirmed, global raw 404 and dynamic status/noindex scoped checks satisfied. No SEO/raw HTML repair authorized here.
+- Real multipage data (>24 published recipes for catalogue and category), genuinely empty unfiltered catalogue, wider data and write/RLS/role isolation tests, positive protected-storage delivery, live Google OAuth/onboarding/auth/security, complete responsive/accessibility/assistive-technology, performance/load, abuse, retention, privacy/legal/consent (actual operator identity/providers/transfer/rights, cookie/storage/analytics inventory and applicable consent) remain release gates. B2 compiled runtime opt-in is local TEST only, not production activation or migration certification.
+- Production bucket/config/cutover/backup/worker verification and prior three failed outbox items (ten pending in earlier snapshot) remain unverified/unresolved; no retries, worker/mail activation, production SQL/migration, deploy, deactivation of legacy keys or other publication authorization. Mobile application and expanded social functionality remain outside this phase.
+
+### Next proposed scope
+After review, explicitly commit/push only the eight documents and verify exact parent, local/tracking/remote equality, clean status and retained evidence. Then prepare a separately approved release-readiness plan and risk-based sequence (security/auth/RLS, accessibility/performance/data, legal/privacy/consent, operational readiness and production cutover). Keep CH-MET-001 proposal/demo/operator feedback/explicit approval for scoped interventions. Preserve the approved interfaces and original logo/visual assets. TEST only until separately authorized; no unsolicited SQL, mail, workers or production action. Repo documentation is the source of truth; retain private evidence locally and never expose credentials or response bodies.
+
+Private evidence resides under `~/.local/state/cocihub/evidence/` on the operator's original VM. The closure script verified the manifests and their referenced artifacts, including R4 response bodies privately; do not commit response bodies, logs, credentials or .env bytes/hashes. The FIN checklist is operator-supplied chat evidence copied as an explicit attestation, not automated evidence. The following report/manifest hashes are calculated locally from actual retained evidence during this append; no placeholder or future checkpoint SHA.
+
+### Verified private report and manifest SHA-256
+
+| Evidence path | SHA-256 |
+|---|---|
+| `phase16-accessibility-checkpoint-v10-m3jvb3vf/report.txt` | `ec3ac2952cdd27bae977cda7db6748de49090ba2febb0338555cdabb054a442e` |
+| `phase16-regression-static-v10-2cszy6zf/node-tests.log` | `2c9c012927cbe14cc3d2511f8f98b372bd79a991cb92a1fead71991a7ae9a164` |
+| `phase16-regression-static-v10-2cszy6zf/report.txt` | `48155bca9c0abda97db328608b979e813fbd5106ef0ca85f576ee4c373404b46` |
+| `phase16-http-canonical-review-v10-jq8b7xn5/report.json` | `c24445d73b10bc99083eee75896a745577362179e6e93f33d1d87e0d4ed49dbd` |
+| `phase16-regression-repair-v10-mlp0fslh/report.txt` | `fcc8beb102cfd83e8b138ffd5c1781173c65bdfcf47282a25745a2ae4414535e` |
+| `phase16-regression-repair-v10-mlp0fslh/manifest.json` | `99f2d07e630cd9bf01887856143c37843574e4de0fecd01b381ec311bb0a6e05` |
+| `phase16-build-test-v10-oz5bd2be/report.txt` | `02eb9cde44998cdd3fb331047a0fb476d2051619450a059a185b85031530fda3` |
+| `phase16-build-test-v10-oz5bd2be/manifest.json` | `701b5cc04cd62953e9abb22740dd9a744c28a8e08c9b918326bbc42c3fe46e58` |
+| `phase16-http-regression-v10-1ejrvttw/report.txt` | `cae089a9ace3ba453f56e0a55d2ba06e9c837e11a0952573fcb7d803fc45e038` |
+| `phase16-http-regression-v10-1ejrvttw/manifest.json` | `0f6083d6ac719fa2509da96c7918214a447ccfc30686554a41e6ea1c1a037ce0` |
+| `phase16-browser-test-v10-k41zcu6o/report.txt` | `aa7101107ef38dde506a5a5d9303485fecb87cb02542400c7aafa723152b9a00` |
+| `phase16-browser-test-v10-k41zcu6o/manifest.json` | `b8ffabed02b38e807714bd40eb3f0a08ec46960ae7d80f606e9fbf26a7a74202` |
+| `phase16-editorial-b2-dev-v10-bs_nmwv5/report.txt` | `8adb8ae57ed54051fc80e6bce4cf1d43d8df1540d76ea3750e659e023b5fc0ca` |
+| `phase16-editorial-b2-dev-v10-bs_nmwv5/manifest.json` | `3cb20d7aa493c98782ecd00af847663ce36ccf0f246290d042dc50b06569a5d5` |
+| `phase16-editorial-b2-compiled-v10-nynkcpn5/report.txt` | `93eecd9ed5510482c159ae363814d897dd34b2cf5958b3bce1d2f31392baaa78` |
+| `phase16-editorial-b2-compiled-v10-nynkcpn5/manifest.json` | `c3b1d5e708f1e833046ab0554227d0dcd0643a95b56edbf9fe695160bf4ebab3` |
+| `phase16-editorial-b2-build-v10-3481c1k5/report.txt` | `468007b628e3c929c5d4ad700c19b462975d6633171af9dbfd06133f36db8674` |
+| `phase16-editorial-b2-build-v10-3481c1k5/manifest.json` | `46b9a30554e13aeaef0314334417db81e3a3eba18c1b00d3151d749a9a3493f3` |
+| `phase16-editorial-b2-final-v10-vqil_zux/report.txt` | `d86183f3bfc413f56108b19f3749b90d69162e13fc0d192c6b5c22f8a504c254` |
+| `phase16-editorial-b2-final-v10-vqil_zux/manifest.json` | `a3a9dd6ad9f18f7b20fecd4cc47f19f5389142296ec7109213e81bbba017d6a6` |
+| `phase16-editorial-b2-final-v10-vqil_zux/results.json` | `dc38126907bb5f041e45124a3669df84f02e709c170a8fed0ef43cd1ff70523f` |
+
+### Current accepted build product SHA-256
+
+| Product | SHA-256 |
+|---|---|
+| `.next/BUILD_ID` | `0b2c10ace95793bdeb72bc945c4ee301f94c237db56c61d683772c5ecad1c8a5` |
+| `.next/prerender-manifest.json` | `83aef4331847fc317af8dccdea09b3579a303430725b63092a431bcc498d5cd2` |
+| `.next/routes-manifest.json` | `2b14c14bcdaecbe8169d29c1b8a01140430971126fb9f40cd91a5ee608f35435` |
+| `.next/server/app-paths-manifest.json` | `207c8edf03a1ac5a9a7c0bc34a33c5df2a6bb3d4d8d3bc6bde1d3f2ff493e09c` |

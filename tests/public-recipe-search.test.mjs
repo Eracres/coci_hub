@@ -772,163 +772,88 @@ test("SEARCH-A11 - Suggestion endpoint failure preserves safe response", async (
 ========================================================= */
 
 test("SEARCH-A12 - Listing pagination preserves filters and limits rating requests", async () => {
-  const rows = Array.from(
-    { length: 73 },
-
-    (_, index) => recipeRow(index + 1),
-  );
-
+  const rows = Array.from({ length: 73 }, (_, index) => recipeRow(index + 1));
   const f = fixture(rows);
-
-  const ratingRequests = [];
-
+  const ratingRequests = [], links = [], traffic = [], orders = [], filterProps = [];
+  const Icon = () => null;
   const page = load(PAGE, {
     "react/jsx-runtime": jsxRuntime,
-
-    "next/link": function MockLink({
-      href,
-      children,
-      prefetch,
-    }) {
-      assert.equal(prefetch, false);
-
-      return React.createElement(
-        "a",
-        { href },
-        children,
-      );
+    "next/link": function MockLink({ href, children, prefetch, rel, ...props }) {
+      if (href !== "/recipes") assert.equal(prefetch, false);
+      links.push({ href, rel, label: props["aria-label"] });
+      return React.createElement("a", { href, rel, ...props }, children);
     },
-
-    "@/components/layout/container": {
-      Container: ({ children }) => children,
+    // Explicit UI-only doubles; telemetry is never initialized in this test.
+    "@/components/analytics/traffic-page-view": {
+      TrafficPageView: ({ kind, contentId }) => { traffic.push({ kind, contentId }); return null; },
     },
-
+    "lucide-react": { AlertTriangle: Icon, ArrowLeft: Icon, ArrowRight: Icon, ChefHat: Icon, Info: Icon, SearchX: Icon },
+    "@/lib/recipes/category-pagination": load("src/lib/recipes/category-pagination.ts"),
+    "@/lib/recipes/catalogue-pagination": load("src/lib/recipes/catalogue-pagination.ts"),
+    "@/components/layout/container": { Container: ({ children }) => children },
     "@/components/recipes/recipe-card": {
-      RecipeCard: ({ recipe }) =>
-        React.createElement(
-          "article",
-          null,
-          recipe.title,
-        ),
+      RecipeCard: ({ recipe }) => React.createElement("article", null, recipe.title),
     },
-
     "@/components/recipes/recipe-filters": {
-      RecipeFilters: () => null,
+      RecipeFilters: ({ filters }) => { filterProps.push(filters); return null; },
     },
-
+    "@/components/recipes/recipe-catalogue-order": {
+      RecipeCatalogueOrder: ({ order }) => { orders.push(order); return null; },
+    },
     "@/services/recipes/public-recipe-list-service": {
       ...f.service,
-
-      getPublicRecipeFilterOptions: async () => ({
-        categories: [],
-
-        recipeTypes: [],
-
-        tags: [],
-      }),
+      getPublicRecipeFilterOptions: async () => ({ categories: [], recipeTypes: [], tags: [] }),
     },
-
     "@/services/recipes/recipe-rating-service": {
-      getRecipeRatingSummaries: async ids => {
-        ratingRequests.push(ids);
-
-        return {};
-      },
+      getRecipeRatingSummaries: async ids => { ratingRequests.push(ids); return {}; },
     },
   });
-
   const params = {
-    search: "arroz",
-
-    category: "tradicional",
-
-    type: "principal",
-
-    difficulty: "easy",
-
-    tag: "rapida",
-
-    order: "time-asc",
-
-    page: "2",
+    search: "arroz", category: "tradicional", type: "principal",
+    difficulty: "easy", tag: "rapida", order: "time-asc", page: "2",
   };
-
-  const element = await page.default({
-    searchParams: Promise.resolve(params),
-  });
-
-  const html = renderToStaticMarkup(
-    element,
-  );
-
-  assert.equal(
-    f.calls[0].parameters.p_page_offset,
-    24,
-  );
-
-  assert.equal(
-    f.calls[0].parameters.p_page_size,
-    24,
-  );
-
-  assert.equal(ratingRequests.length, 1);
-
-  assert.equal(
-    ratingRequests[0].length,
-    24,
-  );
-
-  assert.ok(
-    html.includes("Página 2 de 4"),
-  );
-
-  assert.ok(
-    html.includes("page=3"),
-  );
-
-  for (const pair of [
-    "search=arroz",
-
-    "category=tradicional",
-
-    "type=principal",
-
-    "difficulty=easy",
-
-    "tag=rapida",
-
-    "order=time-asc",
-  ]) {
-    assert.ok(
-      html.includes(pair),
-    );
+  const filters = { search: params.search, category: params.category, recipeType: params.type,
+    difficulty: params.difficulty, tag: params.tag, order: params.order };
+  const expectedRPC = offset => ({ name: "search_published_recipes", parameters: {
+    p_search: params.search, p_category: params.category, p_recipe_type: params.type,
+    p_difficulty: params.difficulty, p_tag: params.tag, p_order: params.order,
+    p_page_size: 24, p_page_offset: offset,
+  } });
+  function assertPageLink(href, target) {
+    const url = new URL(href, "https://example.invalid");
+    assert.equal(url.origin, "https://example.invalid");
+    assert.equal(url.pathname, "/recipes");
+    assert.equal(url.hash, "#resultados-recetas");
+    const expected = { ...params, page: String(target) };
+    if (target === 1) delete expected.page;
+    assert.deepEqual(Object.fromEntries(url.searchParams), expected);
+    assert.equal([...url.searchParams].length, Object.keys(expected).length);
   }
+  const element = await page.default({ searchParams: Promise.resolve(params) });
+  const html = renderToStaticMarkup(element);
+  assert.deepEqual(f.calls, [expectedRPC(24)]);
+  assert.deepEqual(ratingRequests, [rows.slice(24, 48).map(row => row.id)]);
+  assert.deepEqual(filterProps, [filters]);
+  assert.deepEqual(orders, [params.order]);
+  assert.deepEqual(traffic, [{ kind: "recipe_index", contentId: undefined }]);
+  assert.ok(html.includes("Página 2 de 4"));
+  assert.ok(html.includes("Mostrando 25–48 de 73"));
+  assert.ok(html.includes('aria-current="page"'));
+  assert.equal((html.match(/<article>/g) ?? []).length, 24);
+  assert.deepEqual(links.map(link => link.rel ?? link.label), ["prev", "Página 1", "Página 3", "Página 4", "next"]);
+  for (const [index, target] of [1, 1, 3, 4, 3].entries()) assertPageLink(links[index].href, target);
 
-  assert.equal(
-    (html.match(/<article>/g) ?? []).length,
-    24,
-  );
-
-  const outside = await page.default({
-    searchParams: Promise.resolve({
-      ...params,
-
-      page: "1000",
-    }),
-  });
-
-  const outsideHtml = renderToStaticMarkup(
-    outside,
-  );
-
-  assert.ok(
-    outsideHtml.includes(
-      "Esta página no está disponible",
-    ),
-  );
-
-  assert.deepEqual(
-    ratingRequests.at(-1),
-    [],
-  );
+  links.length = 0;
+  const outside = await page.default({ searchParams: Promise.resolve({ ...params, page: "1000" }) });
+  const outsideHtml = renderToStaticMarkup(outside);
+  assert.ok(outsideHtml.includes("Esta página no está disponible"));
+  assert.equal((outsideHtml.match(/<article>/g) ?? []).length, 0);
+  assert.deepEqual(f.calls, [expectedRPC(24), expectedRPC(23976)]);
+  assert.deepEqual(ratingRequests, [rows.slice(24, 48).map(row => row.id), []]);
+  assert.deepEqual(filterProps, [filters, filters]);
+  assert.deepEqual(orders, [params.order, params.order]);
+  assert.equal(links.length, 3); // Last page, first page, clear filters.
+  assertPageLink(links[0].href, 4);
+  assertPageLink(links[1].href, 1);
+  assert.equal(links[2].href, "/recipes");
 });

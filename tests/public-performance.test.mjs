@@ -92,12 +92,87 @@ test("NEXT-A10 Related rejects current recipe, duplicates and over-limit results
   for(const payload of [[seed],[other,other],[other,row(3)],[{...other,private_notes:"secret"}]]) await assert.rejects(fixture(RELATED,payload).service.getRelatedPublishedRecipes({id:seed.id},1));
 });
 test("NEXT-A11 Category detail preserves search contract and uses injected cache wrapper", async () => {
-  let wrappers=0, lookups=0, searches=0;
-  const category={id:"a",name:"A",slug:"a"};
-  const service=load(CATEGORY,{zod,react:{cache(fn){wrappers++;return fn;}},"@/lib/supabase/server":{createClient:async()=>({from(name){assert.equal(name,"categories");return {select(){return this;},eq(key,value){assert.equal(key,"slug");assert.equal(value,"a");return this;},async maybeSingle(){lookups++;return {data:category,error:null};}};}})},"@/services/recipes/public-recipe-list-service":{async searchPublishedRecipes(filters){searches++;assert.deepEqual(filters,{search:"",category:"a",recipeType:"",difficulty:"",tag:"",order:"featured"});return {total:1,recipes:[shared.mapRecipe(row(1))]};}}});
-  assert.equal(wrappers,1);const result=await service.getPublicCategoryBySlug("a");
-  assert.equal(result.total,1);assert.equal(result.category.recipeCount,1);assert.equal(lookups,1);assert.equal(searches,1);
-  // The actual React cache hit count is checked by the production HTTP observer, not by this stub.
+  const wrappers = new Map(), invocations = [], lookups = [], searches = [], pages = [];
+  const category = { id: "a", name: "A", slug: "a" };
+  const filters = { search: "", category: "a", recipeType: "", difficulty: "", tag: "", order: "featured" };
+  const first = shared.mapRecipe(row(1));
+  const second = shared.mapRecipe(row(25));
+  const createClient = async () => ({ from(name) {
+    assert.equal(name, "categories");
+    let slug;
+    return {
+      select() { return this; },
+      eq(key, value) { assert.equal(key, "slug"); slug = value; return this; },
+      async maybeSingle() {
+        lookups.push(slug);
+        return { data: slug === "a" ? category : null, error: null };
+      },
+    };
+  } });
+  const service = load(CATEGORY, {
+    zod,
+    react: { cache(fn) {
+      const wrapped = (...args) => { invocations.push({ name: fn.name, args }); return fn(...args); };
+      assert.ok(!wrappers.has(fn.name), `Duplicate cache registration: ${fn.name}`);
+      wrappers.set(fn.name, wrapped);
+      return wrapped;
+    } },
+    "@/lib/supabase/server": { createClient },
+    "@/services/recipes/public-recipe-list-service": {
+      PUBLIC_RECIPE_PAGE_SIZE: shared.PUBLIC_RECIPE_PAGE_SIZE,
+      async searchPublishedRecipes(input) {
+        searches.push(input);
+        return { total: 1, recipes: [first] };
+      },
+      async searchPublishedRecipePage(input, options) {
+        pages.push({ filters: input, options });
+        return { total: 49, recipes: [second] };
+      },
+    },
+  });
+  assert.deepEqual([...wrappers.keys()].sort(), [
+    "loadPublicCategoryBySlug", "loadPublicCategoryIdentityBySlug", "loadPublicCategoryPageBySlug",
+  ]);
+  assert.equal(service.getPublicCategoryIdentityBySlug, wrappers.get("loadPublicCategoryIdentityBySlug"));
+  assert.equal(service.getPublicCategoryBySlug, wrappers.get("loadPublicCategoryBySlug"));
+  assert.equal(service.getPublicCategoryPageBySlug, wrappers.get("loadPublicCategoryPageBySlug"));
+
+  assert.deepEqual(await service.getPublicCategoryIdentityBySlug("a"), category);
+  assert.deepEqual(lookups, ["a"]);
+  assert.deepEqual(searches, []);
+  assert.deepEqual(pages, []);
+
+  assert.deepEqual(await service.getPublicCategoryBySlug("a"), {
+    category: { ...category, recipeCount: 1 }, recipes: [first], total: 1,
+  });
+  assert.deepEqual(searches, [filters]);
+  assert.deepEqual(lookups, ["a", "a"]);
+  assert.deepEqual(pages, []);
+
+  assert.deepEqual(await service.getPublicCategoryPageBySlug("a", 24), {
+    category: { ...category, recipeCount: 49 }, recipes: [second], total: 49,
+  });
+  assert.deepEqual(pages, [{ filters, options: { pageSize: 24, offset: 24 } }]);
+  assert.deepEqual(searches, [filters]);
+  assert.deepEqual(lookups, ["a", "a", "a"]);
+
+  assert.equal(await service.getPublicCategoryBySlug("missing"), null);
+  assert.equal(await service.getPublicCategoryPageBySlug("missing", 24), null);
+  assert.deepEqual(lookups, ["a", "a", "a", "missing", "missing"]);
+  assert.deepEqual(searches, [filters]);
+  assert.deepEqual(pages, [{ filters, options: { pageSize: 24, offset: 24 } }]);
+  assert.deepEqual(invocations, [
+    { name: "loadPublicCategoryIdentityBySlug", args: ["a"] },
+    { name: "loadPublicCategoryBySlug", args: ["a"] },
+    { name: "loadPublicCategoryIdentityBySlug", args: ["a"] },
+    { name: "loadPublicCategoryPageBySlug", args: ["a", 24] },
+    { name: "loadPublicCategoryIdentityBySlug", args: ["a"] },
+    { name: "loadPublicCategoryBySlug", args: ["missing"] },
+    { name: "loadPublicCategoryIdentityBySlug", args: ["missing"] },
+    { name: "loadPublicCategoryPageBySlug", args: ["missing", 24] },
+    { name: "loadPublicCategoryIdentityBySlug", args: ["missing"] },
+  ]);
+  // The injected wrapper proves registration and delegation, not real React cache hits.
 });
 test("NEXT-A12 Home source consumes bounded selection and exact total", () => {
   const source=readFileSync(PAGE,"utf8");

@@ -1004,3 +1004,64 @@ Private evidence resides under `~/.local/state/cocihub/evidence/` on the operato
 | `.next/prerender-manifest.json` | `83aef4331847fc317af8dccdea09b3579a303430725b63092a431bcc498d5cd2` |
 | `.next/routes-manifest.json` | `2b14c14bcdaecbe8169d29c1b8a01140430971126fb9f40cd91a5ee608f35435` |
 | `.next/server/app-paths-manifest.json` | `207c8edf03a1ac5a9a7c0bc34a33c5df2a6bb3d4d8d3bc6bde1d3f2ff493e09c` |
+
+
+## 2026-12-22 — Phase 17.01.04: release-readiness baseline consolidation
+
+Entry checkpoint `5207e270d120bff4465149aa5c3abccece1fa6a5` on `feat/recipe-interactions`; parent `ebe04667a0bfa577f562ff461e5a43a0e630ec0d`. This dated append supersedes earlier current-status/next-step instructions, not historical evidence. Phase 16 design closure (12/12 main design blocks, qualified DEV/TEST scope) was committed and pushed, then independently matched local/tracking/remote. Phase 17.01 baseline inventory, historical review, targeted navigation and sampled image delivery evidence are accepted within their stated scopes. Documentary consolidation is conditional on review and a separate exact eight-path commit/push with local/tracking/remote verification. Do not invent the future commit SHA. No production or overall readiness percentage.
+
+### Phase 17.01 evidence and disposition
+
+- 17.01.01 read-only baseline inventory PASS: 31 tracked JS test candidates, 301 tracked TS/JS source files, 146 SQL migrations, nine SQL test candidates (counts only). 21 indexed prior evidence files, four accepted build products and 19 Phase 16 closure artifacts verified. 14 proposed release work items, seven P0, six P1, one P2; these are prioritization categories, not demonstrated vulnerabilities. No tests were rerun by inventory. Zero hits in the cookie-consent heuristic do not establish absence or compliance.
+- 17.01.02 historical incident review PASS: 14/14 older indexed artifacts verified; older build logs contain three category and one Home generic RPC marker each, R1 build/runtime logs zero. No causal trace; separately reported authenticated symptom and acquisition-before-try R1 change retained. Literal token counts alone do not prove root cause or absence of failures. P16-RPC-01 remains OPEN (historical cause unverified), now with scoped non-recurrence evidence below. P16-PER-01 original PER-M09 FAIL and deferral remain OPEN/DEFERRED until explicit scope decision; no retest/fix.
+- 17.01.03: controlled compiled TEST at IPv4 loopback 127.0.0.1:3100 and isolated DEV TEST at localhost:3000 (IPv4 loopback), all opt-ins, restricted reader, workers and mail masked. Three anonymous GETs per session (/, /categories, /recipes) returned HTTP 200 with visible marker, zero known diagnostic tokens, both owned servers stopped and Git/build/env/evidence unchanged. Operator reported RPC-01–08 PASS for DEV and compiled (manual navigation only). The original DEV report was not found; the retained later DEV session completed with zero literal markers and operator again reported absent images. Do not attribute a new independent 8/8 checklist to that rerun. No historical root-cause finding, automated authenticated trace, mutation or release certification.
+- 17.01.03.R1: missing photos reproduced in reader-disabled public cards. A/B V1.0 first STOP preserved (two controlled empty 503 responses with protection headers; premature port-availability/cleanup failure, no ON leg); second STOP preserved (same two OFF results, successful ON start, first published image HTTP 200, 982770 bytes, WebP signature and protection checks valid, length_matches false, no second ON image or visual acceptance). Both attempts kept, not reclassified as PASS.
+- V1.1 corrected the external validation script, not application code: bounded 15 s port-release wait; require exact Content-Length when present without conflicting framing, or a complete unambiguous decoded chunked stream without Content-Length. Missing length is recorded as null, not as matched. Reject incorrect/duplicate/conflicting lengths, ambiguous/unsupported framing or encoding, incomplete bodies and out-of-bound response sizes. No weakening of image authorization, cache or storage policy.
+- Retained V1.1 actual TEST evidence: OFF and ON public Home and catalogue HTTP 200 with same two protected published recipe-image references; OFF IMG-01/02 503 with zero bytes and protection headers; ON IMG-01 200 image/webp, 982770 bytes, IMG-02 200 image/jpeg, 80415 bytes, both signature valid, inline disposition, protected response headers and complete chunked transport (identity encoding, Content-Length absent, length_matches null, framing_valid true). Two actual published objects only. Bounded port wait succeeded; owned ON listener stopped; no known RPC/search/401/dynamic-error literal tokens in either leg. No new build, source, SQL, permissions, .env or business-data edits. Technical restricted TEST reader may authenticate/refresh within ON. Reader-disabled contrast explains observed photos in this controlled session, not a diagnosis of production configuration or proof of arbitrary object safety.
+- Operator independently reported visual IMG-01–04 all PASS after V1.1 (Home featured/latest photos and both catalogue card photos, anonymous Firefox private window; 71 s session lifecycle). Four visual observations of two objects, not four distinct authorized object tests or automated decoding evidence. Sampled positive public-image delivery accepted in this local TEST configuration only; P17-AUD-02 remains OPEN/PARTIAL awaiting protected and cross-user negative/positive authorization and broader storage/RLS tests.
+
+Historical registry remains **911/911 accredited (842 historical + 69 distinct), unchanged**. Retain the former 387/387 Node, 99/99 HTTP, FIN-01–09 and 37/37 static generation as historical executions, not rerun here. Do not add RPC, A/B or visual observation counts to the historical registry automatically.
+
+### Next scope and limits
+
+After review, explicitly commit/push only the eight documents and verify exact parent, local/tracking/remote equality, clean status and preserved evidence. Next proposed 17.02.01 is a read-only auth/authorization/storage source and test inventory plus proposed TEST role matrix; obtain separate scope approval for that audit and any later controlled authentication, SQL, fixture, write, mail, OAuth or deployment steps. Existing accounts only when approved; synthetic isolated TEST fixtures for write/negative-access cases with explicit cleanup plan. No production, service-role bypass, publicizing private buckets, disabling RLS, new credentials, mail/worker activation or migration. CH-MET-001 explicit scope and operator approval remain in force. Phase 17 release gates remain open or not started. Preserve the accepted B2 UI and all visual assets, Phase 16 five qualifications, prior evidence and the existing design/accessibility baseline.
+
+Private evidence root: `~/.local/state/cocihub/evidence/` on operator VM. The following SHA-256 values are calculated from actual retained artifacts during application. The original manifests and linked data are verified through the retained chain; old STOPs remain indexed. No raw image bodies/object paths, logs, session credentials, or .env hashes are copied to Git. The manual checklist is operator-supplied, separately stored in the new private closure run. The new closure run manifest records exact proposed blobs and private hashes; never invent future commit SHA.
+
+### Verified evidence references
+
+| Relative path | SHA-256 |
+|---|---|
+| `phase16-closure-v10-t3pu9hg8/report.txt` | `37b39917c7c80e57695347c13d84327b23959c2d1d3b944d2449373fd4a72f59` |
+| `phase16-closure-v10-t3pu9hg8/manifest.json` | `8564d254db7fae011b7ca1c7d4b22180d9bae120ecd6cd3d857cd62cfdbd132c` |
+| `phase17-inventory-v10-ku1aihyj/report.txt` | `2c70ce403fd302b056551f273ed74cc61179079d28de4d23412c252e1f9a7a0e` |
+| `phase17-inventory-v10-ku1aihyj/manifest.json` | `c54ae95679eedd860678cb9752344b09884f1d9648e7a077267fd4dc97bab403` |
+| `phase17-inventory-v10-ku1aihyj/release-gates.json` | `86545f24f96139e3458b6f242bbf9bb352f4c138a0d876909c7213d0aeafc975` |
+| `phase17-inventory-v10-ku1aihyj/source-inventory.json` | `408e60b5250d712529326f7fb87d48396428f367437517b5259c384c806f137f` |
+| `phase17-incident-history-v10-yup1oi31/report.txt` | `34b3734bf5ed937425ad03f05af469f06d8d8e1e98efbf18d0e199e83d745418` |
+| `phase17-incident-history-v10-yup1oi31/manifest.json` | `f8eef0f85f43de26193191dee65137d10437777da4dd79cd5ca3f59a8d825057` |
+| `phase17-incident-history-v10-yup1oi31/history-summary.json` | `c96d4b6d282a41e85734983f77e0714c5673338ae1088699f777af6344ae6b45` |
+| `phase17-rpc-dev-v10-06nejj9r/report.txt` | `61b5a416c11cfe508a0bf513d6f946505c490d0272f7fd30a3f00cf5c967d818` |
+| `phase17-rpc-dev-v10-06nejj9r/manifest.json` | `dda70904a248ed2439a4bb4fd059301bba452a9dd1392fc5387630c212d18182` |
+| `phase17-rpc-dev-v10-06nejj9r/results.json` | `8dc4553582dfb9878414981aa026ebdeef1a15ddfef6be4febef9e5db7863f3d` |
+| `phase17-rpc-compiled-v10-il07sxh8/report.txt` | `087d312a442a90f84859bbfef241b0feab3e95cfa099cb30a2ed243887d67c0b` |
+| `phase17-rpc-compiled-v10-il07sxh8/manifest.json` | `2783c16b05d58f4341b5c6fb63a860b2d1b7f6b3349160b45a8df74c4c8a4b15` |
+| `phase17-rpc-compiled-v10-il07sxh8/results.json` | `67b3466608c217027f6048f9d8a1fe0f718e558b80bdfd8ea24650348e00034e` |
+| `phase17-image-reader-compare-v10-n5l35ha7/report.txt` | `bd04a35595e8991bdb2a59b9b4e7b60fab18654f86bbbebce367b02814711f95` |
+| `phase17-image-reader-compare-v10-n5l35ha7/manifest.json` | `80625312bbcc6ce1fb7ff6799525b2ff8cceabc3cd262552f2179e4e15731101` |
+| `phase17-image-reader-compare-v10-n5l35ha7/results.json` | `493619a4c108d63d03b24c7528790753a7eaa725f4a895d24817fcf89875d25b` |
+| `phase17-image-reader-compare-v10-u35i2m7_/report.txt` | `68fad5145f6274ee02bde023de835b07bb19702518fec12db520ae281116d442` |
+| `phase17-image-reader-compare-v10-u35i2m7_/manifest.json` | `7346df10a12c0a7d00c38c3fbf483b221ecbe0d67019488f95767cc1eed16f11` |
+| `phase17-image-reader-compare-v10-u35i2m7_/results.json` | `ac5977dc92bc637e80f2a1cc61ba572a2752a60cb30fca71da25a3e918a816e4` |
+| `phase17-image-reader-compare-v11-2w_9i63c/report.txt` | `4e904168019f11a864696c681fd309c29b46c5efc03ba60c0e60c8d04a8835f5` |
+| `phase17-image-reader-compare-v11-2w_9i63c/manifest.json` | `99b36d010d5be84f3689afe9135e68a85f5dfa15925ec562772e340ba2951f96` |
+| `phase17-image-reader-compare-v11-2w_9i63c/results.json` | `259b06f5c3d60efb76433d2ca08baeb2911243e3060aec8005b7efd9dc4d3999` |
+
+### Accepted optimized build product SHA-256
+
+| Product | SHA-256 |
+|---|---|
+| `.next/BUILD_ID` | `0b2c10ace95793bdeb72bc945c4ee301f94c237db56c61d683772c5ecad1c8a5` |
+| `.next/prerender-manifest.json` | `83aef4331847fc317af8dccdea09b3579a303430725b63092a431bcc498d5cd2` |
+| `.next/routes-manifest.json` | `2b14c14bcdaecbe8169d29c1b8a01140430971126fb9f40cd91a5ee608f35435` |
+| `.next/server/app-paths-manifest.json` | `207c8edf03a1ac5a9a7c0bc34a33c5df2a6bb3d4d8d3bc6bde1d3f2ff493e09c` |

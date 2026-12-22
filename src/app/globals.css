@@ -439,6 +439,22 @@ a {
   color: inherit;
 }
 
+/* Phase 16.11: scoped primary action; reuse the approved header-action palette. */
+a.cocihub-admin-new-recipe {
+  background: #a63f25;
+  color: #ffffff;
+}
+a.cocihub-admin-new-recipe:hover {
+  background: #84331e;
+}
+:root[data-theme="dark"] a.cocihub-admin-new-recipe {
+  background: #f08b6c;
+  color: #1c1917;
+}
+:root[data-theme="dark"] a.cocihub-admin-new-recipe:hover {
+  background: #ffae94;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-text-primary);
   outline-offset: 3px;

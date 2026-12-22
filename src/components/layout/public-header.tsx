@@ -565,7 +565,7 @@ export async function PublicHeader() {
 
 
               <AutoClosingDetails className="group relative">
-                <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl border border-border bg-surface py-1.5 pl-1.5 pr-3 shadow-sm transition hover:border-brand/30 hover:bg-page-muted [&::-webkit-details-marker]:hidden">
+                <summary aria-label={`Hola, ${displayName}. Menú de cuenta`} className="flex cursor-pointer list-none items-center gap-2 rounded-2xl border border-border bg-surface py-1.5 pl-1.5 pr-3 shadow-sm transition hover:border-brand/30 hover:bg-page-muted [&::-webkit-details-marker]:hidden">
                   <Avatar
                     avatarUrl={
                       avatarUrl

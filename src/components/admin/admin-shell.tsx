@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   Activity, ArrowLeft, BookOpen, ChefHat, CircleUserRound, LayoutDashboard,
   LogOut, Menu, MessageCircle, Tags, Users, X,
@@ -41,7 +41,16 @@ function currentPage(path: string) {
 export function AdminShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
+
+  const handleMenuEscape = (event: KeyboardEvent<HTMLElement>) => {
+    if (!menuOpen || event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeMenu();
+    menuButtonRef.current?.focus();
+  };
 
   const navigation = (
     <>
@@ -95,7 +104,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className="min-w-0">
         <header className="sticky top-0 z-30 border-b border-border bg-surface">
           <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6">
-            <button type="button" className="grid size-11 shrink-0 place-items-center rounded-lg border border-border text-foreground xl:hidden" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Cerrar menú administrativo" : "Abrir menú administrativo"} aria-expanded={menuOpen} aria-controls="admin-mobile-navigation">
+            <button ref={menuButtonRef} type="button" onKeyDown={handleMenuEscape} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border text-foreground xl:hidden" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Cerrar menú administrativo" : "Abrir menú administrativo"} aria-expanded={menuOpen} aria-controls="admin-mobile-navigation">
               {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
             <Link href="/admin" prefetch={false} className="flex shrink-0 items-center gap-2 xl:hidden">
@@ -108,7 +117,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <span className="hidden text-sm font-semibold text-foreground sm:block">Administrador</span>
             </div>
           </div>
-          <nav id="admin-mobile-navigation" aria-label="Menú administrativo móvil" hidden={!menuOpen} className="max-h-[70dvh] overflow-y-auto bg-[#302821] px-4 py-4 xl:hidden" onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}>
+          <nav id="admin-mobile-navigation" aria-label="Menú administrativo móvil" hidden={!menuOpen} className="max-h-[70dvh] overflow-y-auto bg-[#302821] px-4 py-4 xl:hidden" onKeyDown={handleMenuEscape}>
             {navigation}
           </nav>
         </header>

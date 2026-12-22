@@ -52,7 +52,7 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{tr
           <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Centro de control</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">Tráfico, comunidad y operaciones de CociHub, en un solo lugar.</p>
         </div>
-        <Link href="/admin/recipes/new" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-inverse hover:bg-brand-hover"><FilePlus2 size={17} aria-hidden="true" /> Nueva receta</Link>
+        <Link href="/admin/recipes/new" prefetch={false} className="cocihub-admin-new-recipe inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold"><FilePlus2 size={17} aria-hidden="true" /> Nueva receta</Link>
       </header>
 
       <section aria-label="Indicadores del contenido" className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">

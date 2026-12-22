@@ -1794,3 +1794,24 @@ This closes the design scope only, not the substantive legal review or productio
 | Raw HTTP/canonical HTML, final legal review, production build, full cross-browser/a11y/security/performance/regression | Not certified by this report | OPEN |
 
 The previous Firefox microtask/preload and Next smooth-scroll warnings remain earlier observations; do not claim they are resolved or reproduced by this 16.10 acceptance. No new historical distinct-test credits assigned automatically.
+
+
+## 2026-12-22 — Phase 16.11: responsive diagnosis and targeted accessibility V1.0 acceptance
+
+Entry checkpoint `a4ed8f654e36aba28022e88785a7e71fbd8283fb` on `feat/recipe-interactions`. Scoped 16.11 DEV/TEST acceptance: representative responsive diagnosis followed by the approved 16.11.06 intervention under CH-MET-001. Operator supplied the successful apply report (UTC 2026-12-22T08:33:55.506138+00:00) and confirmed in chat, “las pruebas que me pediste estan hechas, funcionan bien”. The exact five implementation/test paths, prior 16-path checkpoint and private evidence are verified by the closure script. This is general operator acceptance of the requested manual checks, not independently observed browser/assistive-technology testing. This dated append supersedes the previous next-step proposal, not historical evidence. Separate explicit commit/push remains required. Do not invent a checkpoint SHA or increase the historical distinct-test counter automatically.
+
+This closes the scoped responsive/accessibility design work only, not full accessibility, security, legal, performance or production certification. All prior release gates remain open, including P16-PER-01, historical P16-RPC-01 incident/root cause, raw dynamic recipe 404 HTML, true multipage data and genuinely empty catalogue, OAuth/onboarding/authenticated workflows, full responsive/accessibility, retention/abuse/privacy/consent, performance, production bucket/configuration/cutover/backup/worker verification and three failed outbox items (ten pending in the prior snapshot). No retries, worker activation or production authorization.
+
+### Test ledger for this increment
+| Area | Evidence | Classification |
+|---|---|---|
+| Node 24, Next 16.5.1; three pinned installed Next guides | Apply report | PASS — prerequisites |
+| A11Y-A01–A05 prior baseline | Existing baseline test log | PASS — 5 source tests |
+| A11Y-A01–A08 proposed isolated tree and updated repository | isolated-tests.log and accessibility-tests.log | PASS — 8 source tests in each, not 16 distinct tests |
+| npm run lint; TypeScript noEmit | Retained report and respective logs | PASS — static |
+| Home, menu, footer/account overview, catalogue, detail, editor and admin sampled responsive regions | Operator screenshots in chat | ACCEPTED — representative visual diagnosis only |
+| Account disclosure 1024 px keyboard; admin disclosure 390 px Tab/Escape focus; new recipe action in light/dark | Operator general confirmation after requested checklist | ACCEPTED — operator DEV/TEST, no new per-case browser artifacts or assistive technology traces |
+| Full scrolling/overflow measurement, 320 footer, compact account in all themes, touch, forms, complete keyboard traversal, screen readers, contrast across other controls, multi-browser/zoom/system-theme and authenticated flows | Not individually verified by this record | OPEN — broader regression/release gate |
+| Raw HTTP/canonical HTML, genuine empty/multi-page data, production build and full legal/security/performance/operational regression | Not certified by this report | OPEN |
+
+Earlier Firefox microtask/preload and Next smooth-scroll warnings remain earlier observations; do not claim resolution or reproduction from screenshots. No new historical distinct-test credits assigned automatically.

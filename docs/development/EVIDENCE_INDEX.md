@@ -1065,3 +1065,44 @@ Private evidence root: `~/.local/state/cocihub/evidence/` on operator VM. The fo
 | `.next/prerender-manifest.json` | `83aef4331847fc317af8dccdea09b3579a303430725b63092a431bcc498d5cd2` |
 | `.next/routes-manifest.json` | `2b14c14bcdaecbe8169d29c1b8a01140430971126fb9f40cd91a5ee608f35435` |
 | `.next/server/app-paths-manifest.json` | `207c8edf03a1ac5a9a7c0bc34a33c5df2a6bb3d4d8d3bc6bde1d3f2ff493e09c` |
+
+
+## 2026-12-23 — Phase 17.02.02.A / A-R1: route authorization evidence checkpoint
+
+Entry checkpoint `aebeb4a5ec5267b2868ffec1ad5351719d5c0e8a` (`feat/recipe-interactions`). This append supersedes the earlier next-step instructions, not historic evidence. Documentation closure conditional on exact eight-document review and separate explicit commit/push; not closure of Phase 17.02 or release readiness.
+
+- 17.02.01: read-only lexical inventory of 492 versioned candidates, 30 page / 13 layout / 12 route file candidates; 8 source observations. No live security proof or vulnerability inference.
+- 17.02.02.A OFF: 18/18 anonymous GET checks (4 public/login, 12 protected route exact login redirects, 2 bounded public search response/projection checks); B2/reader intentionally disabled. Operator N01–N13 and A01–A09 explicitly NOT RUN. Legacy B2 UI and absent protected images expected under OFF configuration.
+- 17.02.02.A-R1 ON: same 18/18 anonymous GET checks, 0 failures, zero known literal diagnostics including B2; compiled B2 and restricted technical reader configured only on local loopback CociHub-TEST, other opt-ins/workers/mail/privileged keys masked; server stopped, ports free, accepted build/source/.env unchanged. Reader may have signed in/refreshed on browser image GETs; no positive object delivery claimed by this route script. 36/36 executions are 18 distinct route criteria repeated under two configurations, not 36 new accredited criteria.
+- Operator global acceptance on 2026-12-23 except Nueva receta and Importar receta con IA aesthetics; no individual N/A/V results submitted for ON and none inferred. Existing screenshot supports the import page access/visual contrast observation only. No submitted actions/saves/moderation, AI analysis or recipe creation tested or certified.
+- Preserve definitive accepted Ingredients/Comments editorial B2 V1.1 design (compact ingredients table, default 8, search/filters/pagination/dialog; comments grouped by recipe, pagination and original controls). B2 remains fail-closed by default and intentionally local TEST opt-in; its definitive hosted activation and independent SQL/RLS/RPC/role parity remain P17-AUD-03 OPEN / LOCAL TEST ONLY (P0). No production gate bypass, env change or premature removal of legacy fallback authorized.
+- Proposed visual V1/V2 redesign of Nueva receta and Importar receta con IA DEFERRED per operator. Record import dark-theme contrast as OPEN visual issue; before release fix/retest or separately disposition under P17-AUD-09, without treating this as a functional or authorization failure. Preserve original actions/flows. No UI change now.
+- SEC-01 inventory only; SEC-02 scoped anonymous route/access partial evidence, authenticated cases not itemized, per-object/endpoint/action/RPC enforcement unresolved. SEC-03–08 remain open, SEC-04 retains historical partial sampled public delivery, SEC-07 retains scoped B2 route/design evidence only. No raw redirect/body secrecy, cross-user access, writes, RLS, session revocation, OAuth, mail, Storage policies or release certified.
+- Prior 911 accredited criteria unchanged. Retain all 14 release work items and five Phase 16 SEO/raw 404 qualifications; P16-RPC-01 cause OPEN, P16-PER-01 OPEN/DEFERRED. No production authorization.
+
+### Route authorization evidence index
+
+The operator-supplied OFF and ON reports and manifests are verified against actual local private artifact bytes at documentary consolidation. Raw logs/config and session evidence remain private; no raw credential, session, object or personal data in Git. See table below.
+
+| Private evidence path (relative to evidence root) | SHA-256 |
+|---|---|
+| `phase17-security-inventory-v10-zbz1ozfq/report.txt` | `c5e70a326809dd9d9143732f2e068cff6040e2c0dbd6181475a4b95d6c89ff4b` |
+| `phase17-security-inventory-v10-zbz1ozfq/manifest.json` | `8994c276d22732b8d59226e2b47bb433b613bf8d289d6cfbe2f58aaec09f4b98` |
+| `phase17-security-inventory-v10-zbz1ozfq/proposed-role-test-matrix.json` | `fdbb628fda5f012f20f0db850d85f59f9dc3c91893bb493521a84908b99fc7b4` |
+| `phase17-security-inventory-v10-zbz1ozfq/release-gates-retained.json` | `136997615970a9169781619897122f3310df246a578274b3b169912b6d0fcb25` |
+| `phase17-security-inventory-v10-zbz1ozfq/reviewed-source-anchors.json` | `851e764e4a4725c131fd7f51cf620e4278ed2a3c8df28d2823576770300b07d2` |
+| `phase17-security-inventory-v10-zbz1ozfq/security-source-inventory.json` | `f1d90838aa3fb6436fe4d4b67d2928494d05bccb74e92d6d8585570817adddd2` |
+| `phase17-authorization-session-v10-9cb2tire/report.txt` | `fdfc9146976c28eb82116b8242ba606cff7f115d76b456324aaa385095be35d1` |
+| `phase17-authorization-session-v10-9cb2tire/manifest.json` | `81f8a3318a56d98510638876657a60c5b47a41ef92b73871e364e24e6f5b8170` |
+| `phase17-authorization-session-v10-9cb2tire/launcher.cjs` | `6b57d21d920789d0f169987c791dc1f29a482bcfe5c9c8853cb33f1952342631` |
+| `phase17-authorization-session-v10-9cb2tire/manual-route-checklist.json` | `87bad52f0e2edf68eeead70c10336c7069934e1a5f1cd87c805482c512a15f2b` |
+| `phase17-authorization-session-v10-9cb2tire/off-runtime-config.json` | `b2605db59749abaadf77823ef42ed04f0f36af31c2732e8733aaf5003e0ebe7c` |
+| `phase17-authorization-session-v10-9cb2tire/off-runtime.log` | `373ad3b1935b8eb6ca568e5f1f2e1d3cb78abae11e11d57157f5f371fcdb7e56` |
+| `phase17-authorization-session-v10-9cb2tire/results.json` | `6da573a65ff0578d8906043312f0b93e2291510a628d175fbc0ad2bd70ea510c` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/report.txt` | `4b3d54ccd943685439b9d30ad954dcdfb64dba8388cf2d0719718e68e2a64017` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/manifest.json` | `6708a68467c37072ceb218c2510e6110ca25659e4f115815fc4fcd077ad1db9e` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/launcher.cjs` | `94550f40b25f77ed42c51fac8d61354fdb1f681a5989221a708e69806c51ed84` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/manual-route-checklist.json` | `a4e96bf8f1e80289ccaccc8d4b46f52b8f63a704b04139b5c760d85198500295` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/on-runtime-config.json` | `afa8ae74cf2efb76aec0ddb073a7415ae9e39fae13d80f6bd0ee60df65caaf2f` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/on-runtime.log` | `3896d0deae3162502bbf39f86eefda66363ba93feaa2656ed00990174a701569` |
+| `phase17-authorization-b2-session-v10-zs6j4d6a/results.json` | `071b1e8b5cca78ad105a2a925d7d510842af5c4ffb3053e3996ff91a7f22d73c` |

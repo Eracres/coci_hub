@@ -1892,3 +1892,30 @@ After review, explicitly commit/push only the eight documents and verify exact p
 | Accredited historical registry | 911/911 unchanged | No new credits or retroactive certification |
 
 Visual labels separate from automated image object identifiers: IMG-01 Home featured, IMG-02 Home latest, IMG-03 catalogue recipe de prueba, IMG-04 catalogue recipe de auditoría. Do not map the two automated image IDs to titles: sample ordering is not a title mapping.
+
+
+## 2026-12-23 — Phase 17.02.02.A / A-R1: route authorization evidence checkpoint
+
+Entry checkpoint `aebeb4a5ec5267b2868ffec1ad5351719d5c0e8a` (`feat/recipe-interactions`). This append supersedes the earlier next-step instructions, not historic evidence. Documentation closure conditional on exact eight-document review and separate explicit commit/push; not closure of Phase 17.02 or release readiness.
+
+- 17.02.01: read-only lexical inventory of 492 versioned candidates, 30 page / 13 layout / 12 route file candidates; 8 source observations. No live security proof or vulnerability inference.
+- 17.02.02.A OFF: 18/18 anonymous GET checks (4 public/login, 12 protected route exact login redirects, 2 bounded public search response/projection checks); B2/reader intentionally disabled. Operator N01–N13 and A01–A09 explicitly NOT RUN. Legacy B2 UI and absent protected images expected under OFF configuration.
+- 17.02.02.A-R1 ON: same 18/18 anonymous GET checks, 0 failures, zero known literal diagnostics including B2; compiled B2 and restricted technical reader configured only on local loopback CociHub-TEST, other opt-ins/workers/mail/privileged keys masked; server stopped, ports free, accepted build/source/.env unchanged. Reader may have signed in/refreshed on browser image GETs; no positive object delivery claimed by this route script. 36/36 executions are 18 distinct route criteria repeated under two configurations, not 36 new accredited criteria.
+- Operator global acceptance on 2026-12-23 except Nueva receta and Importar receta con IA aesthetics; no individual N/A/V results submitted for ON and none inferred. Existing screenshot supports the import page access/visual contrast observation only. No submitted actions/saves/moderation, AI analysis or recipe creation tested or certified.
+- Preserve definitive accepted Ingredients/Comments editorial B2 V1.1 design (compact ingredients table, default 8, search/filters/pagination/dialog; comments grouped by recipe, pagination and original controls). B2 remains fail-closed by default and intentionally local TEST opt-in; its definitive hosted activation and independent SQL/RLS/RPC/role parity remain P17-AUD-03 OPEN / LOCAL TEST ONLY (P0). No production gate bypass, env change or premature removal of legacy fallback authorized.
+- Proposed visual V1/V2 redesign of Nueva receta and Importar receta con IA DEFERRED per operator. Record import dark-theme contrast as OPEN visual issue; before release fix/retest or separately disposition under P17-AUD-09, without treating this as a functional or authorization failure. Preserve original actions/flows. No UI change now.
+- SEC-01 inventory only; SEC-02 scoped anonymous route/access partial evidence, authenticated cases not itemized, per-object/endpoint/action/RPC enforcement unresolved. SEC-03–08 remain open, SEC-04 retains historical partial sampled public delivery, SEC-07 retains scoped B2 route/design evidence only. No raw redirect/body secrecy, cross-user access, writes, RLS, session revocation, OAuth, mail, Storage policies or release certified.
+- Prior 911 accredited criteria unchanged. Retain all 14 release work items and five Phase 16 SEO/raw 404 qualifications; P16-RPC-01 cause OPEN, P16-PER-01 OPEN/DEFERRED. No production authorization.
+
+### Executed route checks
+
+| Evidence | Actual outcome | Scope |
+|---|---|---|
+| 17.02.02.A OFF | 18/18 | G01–G18, anonymous only |
+| 17.02.02.A-R1 ON | 18/18 | same G01–G18, anonymous only |
+| OFF N01–N13 / A01–A09 | NOT RUN | operator submitted |
+| ON N01–N13 / A01–A09 / V01–V06 | global acceptance with two visual exceptions; no individual statuses | operator statement only |
+| Creation/import via AI | NOT RUN | not submitted; design deferred |
+| SEC-03 through SEC-08 | OPEN / no new complete live suite | prior partial evidence retained |
+
+No 911-criterion recertification, no test execution in documentary closure. No summing repeated route cases into distinct criteria.

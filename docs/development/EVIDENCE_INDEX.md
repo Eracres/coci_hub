@@ -1106,3 +1106,17 @@ The operator-supplied OFF and ON reports and manifests are verified against actu
 | `phase17-authorization-b2-session-v10-zs6j4d6a/on-runtime-config.json` | `afa8ae74cf2efb76aec0ddb073a7415ae9e39fae13d80f6bd0ee60df65caaf2f` |
 | `phase17-authorization-b2-session-v10-zs6j4d6a/on-runtime.log` | `3896d0deae3162502bbf39f86eefda66363ba93feaa2656ed00990174a701569` |
 | `phase17-authorization-b2-session-v10-zs6j4d6a/results.json` | `071b1e8b5cca78ad105a2a925d7d510842af5c4ffb3053e3996ff91a7f22d73c` |
+
+
+## Fase 17.02.02.B — consolidación GOLD (propuesta documental; no release approval)
+
+- Checkpoint técnico/documental de entrada: `ac0c6726a028526cb4d6d7bf5ff2c5acb8e47f05`. Se conservan 911 criterios históricos y las 14 puertas de publicación sin recontar casos ni declarar cierre general.
+- GOLD-0: favoritos fuera del alcance inicial por decisión del operador; N/A, no PASS ni prueba de ausencia.
+- GOLD-1: 22 casos core ejecutados (6 INFO, 6 PREP, 4 TIME, 6 ALLERGEN) y 8 restauraciones lógicas. Tags no ejecutados (6+2), sin control visible; sincronización automática de alérgenos pendiente.
+- GOLD-2: 30 casos PASS y 2 QUALIFIED por P0002/HTTP500 exacto al comentar borradores. STOP original y evidencia de recuperación conservados. G2-07..10 NOT RUN; ciclo de vida/notifications no certificados.
+- GOLD-3.1: 28 PASS/5 QUALIFIED, lecturas y metadatos limitados. GOLD-3.2: 45 PASS/10 QUALIFIED, fixtures de imágenes y sesión acotada. GOLD-3.3: 23/23, rutas HTTP y cookies SSR con PNG exacto; sin revocación global o JWT obsoleto. GOLD-3.4: 59 casos aislados del código con mocks + 16 reales (31 peticiones, cero escrituras de negocio). No confundir mocks con integración de workers/proveedor.
+- GOLD-4: plan de alcance exacto aprobado localmente y confirmado mediante fingerprint SHA256 de snapshot actual. Eliminación lógica de C, archivo y eliminación de PC, eliminación de A/B y comprobaciones de ausencia/cascada y metadatos efectuadas. No continuidad histórica de UUID acreditada. No borrado físico de Storage, ni consulta directa de colas, catálogo efectivo o ejecución de workers; candidatos de limpieza esperados por código únicamente, pendientes de verificación.
+- Evidencia privada de plan: `phase17-gold4-plan-v10-byi92_j4/report.txt`; aplicación: `phase17-gold4-apply-v10-jrunw0mr/report.txt`. Conservar STOPs, informes, manifests y calificaciones originales sin reescribirlos.
+- SEC-01 inventario; SEC-02 parcial. SEC-03 sigue OPEN por tags no vacíos, alérgenos automáticos, ciclo de vida restante y contrato HTTP500. SEC-04 parcial, reservas/upload/delete negativos y catálogo/Storage/limpieza física pendientes. SEC-05 parcial, expiración real, JWT obsoleto y revocación global pendientes. SEC-06 proveedor real/registro/recuperación/correo NOT RUN. SEC-07 worker habilitado/claim y acciones restantes OPEN. SEC-08 catálogo efectivo SQL/grants/RLS/mutaciones y roles técnicos OPEN.
+- P17-AUD-02 OPEN/PARTIAL y P16-RPC-01 OPEN; P16-PER-01 OPEN/DEFERRED; conservar calificaciones SEO/raw 404 y B2 producción no autorizada, contraste de importación y estética de creación/importación diferidos.
+- Siguiente: revisión de propuestas de los ocho documentos, commit/push documental solo con autorización específica, y decisión de cobertura/riesgo de los gates pendientes. No release ni activación de producción aprobadas.

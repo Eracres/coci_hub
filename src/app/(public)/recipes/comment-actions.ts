@@ -104,7 +104,7 @@ function getCommentErrorMessage(error: unknown) {
     return "No tienes permisos para realizar esta acción.";
   }
 
-  if (errorHasCode(error, "P0002")) {
+  if (errorHasCode(error, "P0002") || errorHasCode(error, "PT404")) {
     return "No se encontró la receta, el comentario o tu perfil.";
   }
 

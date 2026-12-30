@@ -21,6 +21,10 @@ import {
 
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/about",
+  },
+
   title:
     "Sobre CociHub",
 

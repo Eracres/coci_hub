@@ -17,7 +17,7 @@ export function RecipeCatalogueOrder({ order }: { order: PublicRecipeOrder }) {
         form="recipe-catalogue-filters"
         defaultValue={order}
         aria-describedby="recipe-order-hint"
-        className="cocihub-field min-w-0 flex-1 sm:w-auto sm:flex-none"
+        className="cocihub-field min-w-0 flex-1 sm:w-auto! sm:flex-none"
         onChange={event => event.currentTarget.form?.requestSubmit()}
       >
         <option value="featured">Destacadas primero</option>

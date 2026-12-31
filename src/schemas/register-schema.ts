@@ -98,9 +98,13 @@ export const registerSchema =
             8,
             "La contraseña debe tener al menos 8 caracteres.",
           )
-          .max(
-            72,
-            "La contraseña no puede superar los 72 caracteres.",
+          .refine(
+            (value) => new TextEncoder().encode(value).byteLength <= 72,
+            "La contraseña no puede superar los 72 bytes.",
+          )
+          .refine(
+            (value) => !value.includes("\u0000"),
+            "La contraseña no puede contener caracteres nulos.",
           ),
 
       confirmPassword:

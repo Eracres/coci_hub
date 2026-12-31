@@ -107,9 +107,9 @@ export async function resendConfirmationAction(
 
 
   if (error) {
+    // Keep provider response details out of application logs.
     console.error(
-      "RESEND CONFIRMATION EMAIL ERROR:",
-      error,
+      "RESEND CONFIRMATION EMAIL ERROR",
     );
 
 

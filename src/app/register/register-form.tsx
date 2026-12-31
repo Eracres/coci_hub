@@ -431,7 +431,7 @@ export function RegisterForm() {
 
           <p className="mt-2 text-xs text-muted-foreground">
             Utiliza al menos
-            8 caracteres (máximo 72).
+            8 caracteres (máximo 72 bytes).
           </p>
         </div>
 
